@@ -159,6 +159,16 @@ symbol .n{fill:none}
 #who-pic img{width:auto;max-width:calc(100% - 56px);max-height:min(300px,38vh);border-radius:14px}
 #who-pic figcaption{padding:6px 0 0;font-size:.8rem;color:var(--soft)}
 .views{max-width:420px}
+.meanings{list-style:none;margin:0 0 14px;padding:4px 16px;background:var(--card);border-radius:16px}
+.meanings li{display:flex;gap:14px;padding:14px 0}
+.meanings li+li{border-top:1px solid var(--line)}
+.meanings .n{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--tint);color:var(--accent);font-weight:700;font-size:.9rem}
+.meanings .core .n{background:var(--accent);color:var(--on);box-shadow:0 0 0 3px var(--gold)}
+.meanings [lang=te]{color:var(--accent);margin-left:6px}
+.meanings p{margin:4px 0 0;color:var(--soft)}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+.times .doc{margin:0}
+.times dl{margin:0}.times dt{margin-top:10px;color:var(--soft);font-size:.9rem}.times dd{margin:0}
 #stories{max-width:640px}
 .story{scroll-margin-top:12px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .story summary{position:relative;list-style:none;padding-right:32px!important;color:var(--ink)!important;font-weight:400!important}
@@ -267,6 +277,11 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </section>
 
 <section id="sandhya" data-title="Sandhyāvandanam" hidden>
+<div class="switch views" role="group" aria-label="Show">
+<button type="button" data-view="sv-practice" aria-pressed="true">Practice</button>
+<button type="button" data-view="sv-overview" aria-pressed="false">Overview</button>
+</div>
+<div id="sv-practice">
 <div class="doc"><div class="what"><b>Guided practice</b><span>Every step for morning, noon and evening, with chanting, mantras and hand positions</span></div>
 <div class="links"><a href="sandhyavandanam/">Start</a></div></div>
 <h2>Video and book</h2>
@@ -278,6 +293,58 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </ul>
 <div class="doc"><div class="what"><b>Yajurveda Kālatraya Sandhyāvandanam</b><span>Book by Sunder Kidambi, prapatti.com, 117 pages</span></div>
 <div class="links"><a href="https://www.prapatti.com/slokas/english/sandhyaavandanam.pdf" target="_blank" rel="noopener" aria-label="Yajurveda Kālatraya Sandhyāvandanam, Open PDF PDF">Open PDF</a></div></div>
+</div>
+<div id="sv-overview" hidden>
+<p class="lead">Sandhyā means a joining: night with day, morning with afternoon, day with night. At these three times we worship Nārāyaṇa within the sun. Two acts are at the centre, <strong>arghyam</strong> and <strong>Gāyatrī japam</strong>. The rest prepares for them or completes them.</p>
+<h2>Prepare</h2>
+<p class="lead">Settle the body, breath and mind, and be clear about whose worship this is.</p>
+<ol class="meanings" start="1">
+<li><span class="n" aria-hidden="true">1</span><div><b>Ācamanam</b> <span lang="te">ఆచమనం</span><p>Sip water and touch twelve places with the Lord’s names. It purifies you before you begin.</p></div></li>
+<li><span class="n" aria-hidden="true">2</span><div><b>Guru vandanam</b> <span lang="te">గురు వందనం</span><p>Salute your teachers. We come to the Lord through them.</p></div></li>
+<li><span class="n" aria-hidden="true">3</span><div><b>Prāṇāyāmam</b> <span lang="te">ప్రాణాయామం</span><p>Steady the breath while reciting Gāyatrī in the mind. This is inner purification.</p></div></li>
+<li><span class="n" aria-hidden="true">4</span><div><b>Saṅkalpam</b> <span lang="te">సంకల్పం</span><p>State what you are about to do: this sandhyā, by the Lord’s command and for his pleasure.</p></div></li>
+<li><span class="n" aria-hidden="true">5</span><div><b>Sāttvika tyāgam</b> <span lang="te">సాత్త్విక త్యాగం</span><p>Give up “I am doing this, and its fruit is mine.” The Lord does his own worship through you, his servant. This step is distinctly Śrīvaiṣṇava.</p></div></li>
+</ol>
+<h2>Purify</h2>
+<p class="lead">Clean outside with sprinkled water, and inside with water you sip.</p>
+<ol class="meanings" start="6">
+<li><span class="n" aria-hidden="true">6</span><div><b>Prōkṣaṇam</b> <span lang="te">ప్రోక్షణం</span><p>Sprinkle water with <i>āpō hi ṣṭhā</i>. It is a bath by mantra, asking the waters for strength and joy.</p></div></li>
+<li><span class="n" aria-hidden="true">7</span><div><b>Prāśanam</b> <span lang="te">ప్రాశనం</span><p>Sip water with a prayer to be freed of wrongs done in thought, word and deed.</p></div></li>
+<li><span class="n" aria-hidden="true">8</span><div><b>Punaḥ prōkṣaṇam</b> <span lang="te">పునః ప్రోక్షణం</span><p>Sprinkle again, to complete the purification.</p></div></li>
+</ol>
+<h2>Offer water</h2>
+<p class="lead">The first of the two central acts.</p>
+<ol class="meanings" start="9">
+<li class=core><span class="n" aria-hidden="true">9</span><div><b>Arghyam</b> <span lang="te">అర్ఘ్యం</span><p>Offer water with Gāyatrī to Nārāyaṇa within the sun. It is said to destroy the Mandēhas, demons who attack the sun. Inwardly, they are the darkness that clouds our own light.</p></div></li>
+<li><span class="n" aria-hidden="true">10</span><div><b>Prāyaścitta arghyam</b> <span lang="te">ప్రాయశ్చిత్త అర్ఘ్యం</span><p>One more offering, to make up for being late.</p></div></li>
+<li><span class="n" aria-hidden="true">11</span><div><b>Kēśavādi tarpaṇam</b> <span lang="te">కేశవాది తర్పణం</span><p>Pour water for each of the Lord’s twelve names, Kēśava to Dāmōdara, in thanks for what we have received.</p></div></li>
+</ol>
+<h2>Meditate</h2>
+<p class="lead">The second central act, and what leads into and out of it.</p>
+<ol class="meanings" start="12">
+<li><span class="n" aria-hidden="true">12</span><div><b>Āsanam</b> <span lang="te">ఆసనం</span><p>Prepare your place, and ask the Earth to hold you steady.</p></div></li>
+<li><span class="n" aria-hidden="true">13</span><div><b>Nyāsam and saṅkalpam</b> <span lang="te">న్యాసం, సంకల్పం</span><p>Honour the seer, metre and deity of each mantra, then resolve to do the japam.</p></div></li>
+<li><span class="n" aria-hidden="true">14</span><div><b>Gāyatrī āvāhanam</b> <span lang="te">గాయత్రీ ఆవాహనం</span><p>Invite Gāyatrī into your heart.</p></div></li>
+<li class=core><span class="n" aria-hidden="true">15</span><div><b>Gāyatrī japam</b> <span lang="te">గాయత్రీ జపం</span><p>Repeat Gāyatrī silently, meditating on Nārāyaṇa in the sun: “May he guide our understanding.”</p></div></li>
+<li><span class="n" aria-hidden="true">16</span><div><b>Upasthānam</b> <span lang="te">ఉపస్థానం</span><p>Take leave of Gāyatrī, then stand and praise the Lord in the sun.</p></div></li>
+</ol>
+<h2>Salute and offer it all</h2>
+<p class="lead">Bow to everyone who took part, and keep nothing for yourself.</p>
+<ol class="meanings" start="17">
+<li><span class="n" aria-hidden="true">17</span><div><b>Dēvatā vandanam</b> <span lang="te">దేవతా వందనం</span><p>Bow to the deities of the sandhyā, turning in each direction.</p></div></li>
+<li><span class="n" aria-hidden="true">18</span><div><b>Abhivādanam</b> <span lang="te">అభివాదనం</span><p>Introduce yourself by your ṛṣis, gōtram, sūtram, Vēda and name, and prostrate.</p></div></li>
+<li><span class="n" aria-hidden="true">19</span><div><b>Dik vandanam</b> <span lang="te">దిగ్వందనం</span><p>Salute the directions and the worlds, and Viṣṇu who pervades them all.</p></div></li>
+<li><span class="n" aria-hidden="true">20</span><div><b>Closing</b> <span lang="te">సమర్పణం</span><p>Say the sāttvika tyāgam again, now that it is done, and offer everything to Nārāyaṇa. End by remembering the Lord of Śrīraṅgam, Tirumala, Kāñcī and Mēlkōṭe.</p></div></li>
+</ol>
+<h2>What changes with the time of day</h2>
+<div class="times">
+<div class="doc"><b>Morning</b><dl><div><dt>Prāśanam asks</dt><dd>The Sun, to remove the wrongs of the night</dd></div><div><dt>Arghyam</dt><dd>3 times</dd></div><div><dt>Gāyatrī japam</dt><dd>Standing</dd></div><div><dt>Upasthānam praises</dt><dd>Mitra</dd></div></dl></div>
+<div class="doc"><b>Madhyāhnika</b><dl><div><dt>Prāśanam asks</dt><dd>The waters, to purify all</dd></div><div><dt>Arghyam</dt><dd>2 times</dd></div><div><dt>Gāyatrī japam</dt><dd>Standing</dd></div><div><dt>Upasthānam praises</dt><dd>Savitā, the Sun</dd></div></dl></div>
+<div class="doc"><b>Evening</b><dl><div><dt>Prāśanam asks</dt><dd>Agni, to remove the wrongs of the day</dd></div><div><dt>Arghyam</dt><dd>3 times</dd></div><div><dt>Gāyatrī japam</dt><dd>Sitting</dd></div><div><dt>Upasthānam praises</dt><dd>Varuṇa</dd></div></dl></div>
+</div>
+<p class="lead">Mitra, Savitā and Varuṇa are praised here as names of the Lord within the sun.</p>
+<div class="links"><a href="sandhyavandanam/">Start the guided practice</a></div>
+</div>
 </section>
 
 <section id="upavitam" data-title="Yajñōpavīta Dhāraṇam" hidden>
@@ -979,12 +1046,13 @@ const tales = {"Poygai Āzhvār": "three", "Bhūtattāzhvār": "three", "Pēyāz
 // The Divya Prabandham story is written once, in the Nityānusandhānam tab, and shown here too
 document.getElementById('prabandham-copy').replaceWith(document.querySelector('.prabandham-story').cloneNode(true));
 const views = document.querySelectorAll('.views button');
-const view = id => views.forEach(b => {
+const view = id => document.querySelectorAll(`.views:has([data-view="${id}"]) button`).forEach(b => {
   const on = b.dataset.view === id;
   b.setAttribute('aria-pressed', on);
   document.getElementById(b.dataset.view).hidden = !on;
 });
 views.forEach(b => b.onclick = () => view(b.dataset.view));
+if (new URLSearchParams(location.search).has('overview')) view('sv-overview'); // linked from the guided practice
 const who = document.getElementById('who');
 document.querySelectorAll('button.who').forEach(b => b.addEventListener('click', () => {
   const d = people[b.textContent], te = b.closest('li').querySelector('[lang=te]');
