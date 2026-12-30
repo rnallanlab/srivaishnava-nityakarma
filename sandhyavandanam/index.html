@@ -373,6 +373,7 @@ header h1{flex:1;font-size:1.3rem;line-height:1.25;margin:0;white-space:nowrap;o
 .crumbs a{flex:none}.crumbs span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:400px){.crumbs{font-size:.82rem;column-gap:6px}.crumbs>*+*::before{margin-right:6px}}
 @media(max-width:1000px){body .back.up{display:none}}
+#stepTitle small{font-size:.8em;font-weight:400;color:var(--soft)}
 .centerhead .crumbs{margin:-8px 0 2px}
 header svg,#nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header svg{stroke-width:2.2}
@@ -944,6 +945,8 @@ function renderChant(){
 function chantFailed(resume){
   loadClip(clipKeyForStep(st().n,S.t),resume);
 }
+// What each step's name means, in the same words as the Overview
+const STEP_MEANS=["sipping water", "saluting the teachers", "restraining the breath", "resolve", "pure giving up of “I” and “mine”", "sprinkling water", "taking in water", "sprinkling again", "respectful offering of water", "offering to make amends", "pleasing Kēśava and the other names with water", "āsanam, the place to sit", "placing by touch, and resolve", "inviting Gāyatrī", "quiet repetition of Gāyatrī", "coming near in worship", "saluting the deities", "respectful greeting", "saluting the directions", "handing it all over"];
 const MODE_TITLES={
   m:'Prātaḥ Sandhyāvandanam',
   n:'Mādhyāhnika Sandhyāvandanam',
@@ -1282,7 +1285,7 @@ function render(scrollTop=false){
   cur_l=s.l(S.t);
   S.l=Math.min(Math.max(0,S.l),cur_l.length-1);
   $('modeTitle').textContent=MODE_TITLES[S.t];
-  $('stepTitle').textContent=s.n;
+  $('stepTitle').innerHTML=esc(s.n)+' <small>('+STEP_MEANS[S.i]+')</small>';
   $('stepSub').textContent=s.w;
   $('stepCount').textContent=`STEP ${S.i+1} OF ${steps.length}`;
   $('script').value=S.script;
