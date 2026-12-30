@@ -159,6 +159,19 @@ symbol .n{fill:none}
 #who-pic img{width:auto;max-width:calc(100% - 56px);max-height:min(300px,38vh);border-radius:14px}
 #who-pic figcaption{padding:6px 0 0;font-size:.8rem;color:var(--soft)}
 .views{max-width:420px}
+/* The five stages as a path of pictures */
+.path{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 16px;padding:18px 8px 14px;background:var(--card);border-radius:16px}
+.path li{position:relative;--d:min(104px,100% - 8px)}
+.path li+li::before{content:"";position:absolute;z-index:0;top:calc(min(104px,(100vw - 48px)/5 - 8px)/2 + 1px);left:-50%;width:100%;border-top:3px solid var(--gold)}
+.path button{position:relative;z-index:1;display:block;width:100%;padding:0;border:0;background:none;text-align:center;border-radius:12px}
+.path img{display:block;width:var(--d);height:auto;aspect-ratio:1;margin:0 auto 8px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.path .core img{box-shadow:0 0 0 3px var(--gold)}
+.path b{display:block;font-size:clamp(.78rem,3.4vw,1rem);line-height:1.2}
+.path .core b{color:var(--accent)}
+.path span{display:block;font-size:.75rem;color:var(--soft);margin-top:2px}
+.path span i{font-style:normal}
+@media(max-width:520px){.path span i{display:none}.path span{font-size:.85rem}}
+.path button:hover b{text-decoration:underline}
 .meanings{list-style:none;margin:0 0 14px;padding:4px 16px;background:var(--card);border-radius:16px}
 .meanings li{display:flex;gap:14px;padding:14px 0}
 .meanings li+li{border-top:1px solid var(--line)}
@@ -295,8 +308,15 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div class="links"><a href="https://www.prapatti.com/slokas/english/sandhyaavandanam.pdf" target="_blank" rel="noopener" aria-label="Yajurveda Kālatraya Sandhyāvandanam, Open PDF PDF">Open PDF</a></div></div>
 </div>
 <div id="sv-overview" hidden>
+<ol class="path" aria-label="The five stages. Choose one to read about it.">
+<li><button type="button" data-stage="st-prepare"><img src="images/stages/prepare.webp" alt="" width="104" height="104"><b>Prepare</b><span><i>Steps </i>1–5</span></button></li>
+<li><button type="button" data-stage="st-purify"><img src="images/stages/purify.webp" alt="" width="104" height="104"><b>Purify</b><span><i>Steps </i>6–8</span></button></li>
+<li class=core><button type="button" data-stage="st-offer"><img src="images/stages/offer.webp" alt="" width="104" height="104"><b>Offer</b><span><i>Steps </i>9–11</span></button></li>
+<li class=core><button type="button" data-stage="st-meditate"><img src="images/stages/meditate.webp" alt="" width="104" height="104"><b>Meditate</b><span><i>Steps </i>12–16</span></button></li>
+<li><button type="button" data-stage="st-salute"><img src="images/stages/salute.webp" alt="" width="104" height="104"><b>Salute</b><span><i>Steps </i>17–20</span></button></li>
+</ol>
 <p class="lead">Sandhyā means a joining: night with day, morning with afternoon, day with night. At these three times we worship Nārāyaṇa within the sun. Two acts are at the centre, <strong>arghyam</strong> and <strong>Gāyatrī japam</strong>. The rest prepares for them or completes them.</p>
-<h2>Prepare</h2>
+<h2 id="st-prepare">Prepare</h2>
 <p class="lead">Settle the body, breath and mind, and be clear about whose worship this is.</p>
 <ol class="meanings" start="1">
 <li><span class="n" aria-hidden="true">1</span><div><b>Ācamanam</b> <span lang="te">ఆచమనం</span><p>Sip water and touch twelve places with the Lord’s names. It purifies you before you begin.</p></div></li>
@@ -305,21 +325,21 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li><span class="n" aria-hidden="true">4</span><div><b>Saṅkalpam</b> <span lang="te">సంకల్పం</span><p>State what you are about to do: this sandhyā, by the Lord’s command and for his pleasure.</p></div></li>
 <li><span class="n" aria-hidden="true">5</span><div><b>Sāttvika tyāgam</b> <span lang="te">సాత్త్విక త్యాగం</span><p>Give up “I am doing this, and its fruit is mine.” The Lord does his own worship through you, his servant. This step is distinctly Śrīvaiṣṇava.</p></div></li>
 </ol>
-<h2>Purify</h2>
+<h2 id="st-purify">Purify</h2>
 <p class="lead">Clean outside with sprinkled water, and inside with water you sip.</p>
 <ol class="meanings" start="6">
 <li><span class="n" aria-hidden="true">6</span><div><b>Prōkṣaṇam</b> <span lang="te">ప్రోక్షణం</span><p>Sprinkle water with <i>āpō hi ṣṭhā</i>. It is a bath by mantra, asking the waters for strength and joy.</p></div></li>
 <li><span class="n" aria-hidden="true">7</span><div><b>Prāśanam</b> <span lang="te">ప్రాశనం</span><p>Sip water with a prayer to be freed of wrongs done in thought, word and deed.</p></div></li>
 <li><span class="n" aria-hidden="true">8</span><div><b>Punaḥ prōkṣaṇam</b> <span lang="te">పునః ప్రోక్షణం</span><p>Sprinkle again, to complete the purification.</p></div></li>
 </ol>
-<h2>Offer water</h2>
+<h2 id="st-offer">Offer water</h2>
 <p class="lead">The first of the two central acts.</p>
 <ol class="meanings" start="9">
 <li class=core><span class="n" aria-hidden="true">9</span><div><b>Arghyam</b> <span lang="te">అర్ఘ్యం</span><p>Offer water with Gāyatrī to Nārāyaṇa within the sun. It is said to destroy the Mandēhas, demons who attack the sun. Inwardly, they are the darkness that clouds our own light.</p></div></li>
 <li><span class="n" aria-hidden="true">10</span><div><b>Prāyaścitta arghyam</b> <span lang="te">ప్రాయశ్చిత్త అర్ఘ్యం</span><p>One more offering, to make up for being late.</p></div></li>
 <li><span class="n" aria-hidden="true">11</span><div><b>Kēśavādi tarpaṇam</b> <span lang="te">కేశవాది తర్పణం</span><p>Pour water for each of the Lord’s twelve names, Kēśava to Dāmōdara, in thanks for what we have received.</p></div></li>
 </ol>
-<h2>Meditate</h2>
+<h2 id="st-meditate">Meditate</h2>
 <p class="lead">The second central act, and what leads into and out of it.</p>
 <ol class="meanings" start="12">
 <li><span class="n" aria-hidden="true">12</span><div><b>Āsanam</b> <span lang="te">ఆసనం</span><p>Prepare your place, and ask the Earth to hold you steady.</p></div></li>
@@ -328,7 +348,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li class=core><span class="n" aria-hidden="true">15</span><div><b>Gāyatrī japam</b> <span lang="te">గాయత్రీ జపం</span><p>Repeat Gāyatrī silently, meditating on Nārāyaṇa in the sun: “May he guide our understanding.”</p></div></li>
 <li><span class="n" aria-hidden="true">16</span><div><b>Upasthānam</b> <span lang="te">ఉపస్థానం</span><p>Take leave of Gāyatrī, then stand and praise the Lord in the sun.</p></div></li>
 </ol>
-<h2>Salute and offer it all</h2>
+<h2 id="st-salute">Salute and offer it all</h2>
 <p class="lead">Bow to everyone who took part, and keep nothing for yourself.</p>
 <ol class="meanings" start="17">
 <li><span class="n" aria-hidden="true">17</span><div><b>Dēvatā vandanam</b> <span lang="te">దేవతా వందనం</span><p>Bow to the deities of the sandhyā, turning in each direction.</p></div></li>
@@ -1045,6 +1065,7 @@ const symbols = {"Poygai Āzhvār": "conch", "Bhūtattāzhvār": "mace", "Pēyā
 const tales = {"Poygai Āzhvār": "three", "Bhūtattāzhvār": "three", "Pēyāzhvār": "three", "Tirumazhisai Āzhvār": "mazhisai", "Nammāzhvār": "namm", "Madhurakavi Āzhvār": "madhura", "Kulaśēkhara Āzhvār": "kula", "Periyāzhvār": "periya", "Āṇḍāḷ": "andal", "Toṇḍaraḍippoḍi Āzhvār": "tondar", "Tiruppāṇ Āzhvār": "pan", "Tirumaṅgai Āzhvār": "mangai"};
 // The Divya Prabandham story is written once, in the Nityānusandhānam tab, and shown here too
 document.getElementById('prabandham-copy').replaceWith(document.querySelector('.prabandham-story').cloneNode(true));
+document.querySelectorAll('.path button').forEach(b => b.onclick = () => document.getElementById(b.dataset.stage).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}));
 const views = document.querySelectorAll('.views button');
 const view = id => document.querySelectorAll(`.views:has([data-view="${id}"]) button`).forEach(b => {
   const on = b.dataset.view === id;
