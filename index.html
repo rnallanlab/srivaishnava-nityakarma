@@ -260,6 +260,10 @@ symbol .n{fill:none}
 .steps li{background:var(--card);border-radius:16px;padding:20px}
 .steps li>b{display:block;font-size:1.2rem;line-height:1.3;margin-bottom:6px;outline:0}
 .steps p{margin:0 0 12px}
+.pic{margin:4px 0 16px}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 25%;border-radius:12px}
+.steps .pic figcaption{margin:6px 0 0;padding:0;font-size:.9rem;color:var(--soft)}
+@media(min-width:800px){.pic{float:right;width:300px;margin:0 0 16px 20px}.steps li>span{clear:both}}
 .steps .do{color:var(--soft);margin-bottom:18px}
 .steps em{font-style:normal;font-weight:600;color:var(--accent)}
 .steps [lang=te]{font-size:1.25rem;line-height:1.7;margin-bottom:6px}
@@ -445,16 +449,19 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div class="guide" id="thread">
 <ol class="steps">
 <li><b>Saṅkalpam (intention)</b>
+<figure class="pic"><img src="images/thread/sankalpam.webp" alt="Seated cross-legged on a mat, right hand over the left on the right thigh" width="640" height="480" loading="lazy"><figcaption>Sit for the saṅkalpam</figcaption></figure>
 <p class="do">Say the day’s tithi in place of the dots. On Upākarma day it is <b><span lang="te" class="w">పౌర్ణమాస్యాం</span><span lang="sa-Latn" class="w">paurṇamāsyāṃ</span></b>. “Pūrvōkta” assumes you have already recited the day’s full saṅkalpam.</p>
 <p lang="te">అద్య పూర్వోక్త ఏవం గుణ విశేషణ విశిష్టాయాం అస్యాం … శుభ తిథౌ శ్రీ భగవదాజ్ఞయా శ్రీమన్ నారాయణ ప్రీత్యర్థం శ్రౌతస్మార్త&shy;విహిత&shy;నిత్యకర్మానుష్ఠాన&shy;యోగ్యతా&shy;సిద్ధ్యర్థం బ్రహ్మతేజః అభివృద్ధ్యర్థం యజ్ఞోపవీతధారణం కరిష్యే।</p>
 <p lang="sa-Latn">adya pūrvōkta ēvaṃ guṇa viśēṣaṇa viśiṣṭāyām asyāṃ … śubha tithau śrī bhagavadājñayā śrīman nārāyaṇa prītyartham śrautasmārta&shy;vihita&shy;nityakarmānuṣṭhāna&shy;yōgyatā&shy;siddhyarthaṃ brahmatējaḥ abhivṛddhyarthaṃ yajñōpavītadhāraṇaṃ kariṣyē</p>
 <span>By the Lord’s command and for his pleasure, I will wear the sacred thread, to be fit for the daily rites and to grow in spiritual radiance.</span></li>
 <li><b>Sāttvika tyāgam (offering the act)</b>
+<figure class="pic"><img src="images/thread/palms.webp" alt="Palms joined at the chest" width="640" height="480" loading="lazy"><figcaption>Palms joined</figcaption></figure>
 <p class="do">Join your palms in namaste.</p>
 <p lang="te">భగవానేవ స్వనియామ్య స్వరూపస్థితి ప్రవృత్తి స్వశేషతైకరసేన అనేన ఆత్మనా కర్త్రా స్వకీయైశ్చోపకరణైః స్వారాధనైక ప్రయోజనాయ పరమ పురుషః సర్వశేషీ శ్రియఃపతిః స్వశేష భూతమిదం యజ్ఞోపవీతధారణాఖ్యం కర్మ స్వస్మై స్వప్రీతయే స్వయమేవ కారయతి॥</p>
 <p lang="sa-Latn">bhagavānēva svaniyāmya svarūpasthiti pravṛtti svaśēṣataikarasēna anēna ātmanā kartrā svakīyaiścōpakaraṇaiḥ svārādhanaika prayōjanāya parama puruṣaḥ sarvaśēṣī śriyaḥpatiḥ svaśēṣa bhūtamidaṃ yajñōpavītadhāraṇākhyaṃ karma svasmai svaprītayē svayamēva kārayati</p>
 <span>The Lord, to whom everything belongs, has this act done through me, for himself and for his own pleasure.</span></li>
 <li><b>Hold the new thread</b>
+<figure class="pic"><img src="images/thread/acamanam.webp" alt="Squatting in kukkuṭāsana, sipping water from the right palm" width="640" height="480" loading="lazy"><figcaption>First, ācamanam in kukkuṭāsana</figcaption></figure>
 <p class="do">Sit in kukkuṭāsana facing east. Do ācamanam, then prāṇāyāmam. Hold the thread between your palms, right palm facing up and left palm facing down. The top of the knot rests on your right palm, facing right.</p>
 <p><em>Touch your scalp with your right fingers</em></p>
 <p lang="te">యజ్ఞోపవీత ధారణ మంత్రస్య బ్రహ్మా ఋషిః</p>
@@ -472,6 +479,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <p lang="sa-Latn">yajñōpavītaṃ paramaṃ pavitraṃ prajāpatēryatsahajaṃ purastāt<br>āyuṣyamagryaṃ pratimuñca śubhraṃ yajñōpavītaṃ balamastu tējaḥ</p>
 <span>The sacred thread is supremely pure, born of old together with Prajāpati. Put on this bright, foremost thread that gives long life. May it bring strength and radiance.</span></li>
 <li><b>Second thread (married men only)</b>
+<figure class="pic"><img src="images/thread/sankalpam.webp" alt="Seated cross-legged on a mat, right hand over the left on the right thigh" width="640" height="480" loading="lazy"><figcaption>Sit for the saṅkalpam</figcaption></figure>
 <p class="do">If you are unmarried, go to the next step. Otherwise do prāṇāyāmam and recite this saṅkalpam.</p>
 <p lang="te">అద్య పూర్వోక్త ఏవం గుణ విశేషణ విశిష్టాయాం అస్యాం … శుభ తిథౌ శ్రీ భగవదాజ్ఞయా శ్రీమన్ నారాయణ ప్రీత్యర్థం గార్హస్థ్యార్థం ద్వితీయ యజ్ఞోపవీత ధారణం కరిష్యే।</p>
 <p lang="sa-Latn">adya pūrvōkta ēvaṃ guṇa viśēṣaṇa viśiṣṭāyām asyāṃ … śubha tithau śrī bhagavadājñayā śrīman nārāyaṇa prītyartham gārhasthyārthaṃ dvitīya yajñōpavīta dhāraṇaṃ kariṣyē</p>
@@ -483,6 +491,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <p lang="sa-Latn">upavītaṃ chinnatantuṃ (bhinnatantuṃ) jīrṇaṃ kaśmala dūṣitam<br>visṛjāmi punarbrahman varcō dīrghāyurastu mē</p>
 <span>I give up this thread, which is broken, worn and soiled. May I have radiance and long life.</span></li>
 <li><b>Closing</b>
+<figure class="pic"><img src="images/thread/acamanam.webp" alt="Squatting in kukkuṭāsana, sipping water from the right palm" width="640" height="480" loading="lazy"><figcaption>First, ācamanam</figcaption></figure>
 <p class="do">Do ācamanam, then recite the sāttvika tyāgam once more. Only the last word changes.</p>
 <p lang="te">భగవానేవ స్వనియామ్య స్వరూపస్థితి ప్రవృత్తి స్వశేషతైకరసేన అనేన ఆత్మనా కర్త్రా స్వకీయైశ్చోపకరణైః స్వారాధనైక ప్రయోజనాయ పరమ పురుషః సర్వశేషీ శ్రియఃపతిః స్వశేష భూతమిదం యజ్ఞోపవీతధారణాఖ్యం కర్మ స్వస్మై స్వప్రీతయే స్వయమేవ కారితవాన్॥</p>
 <p lang="sa-Latn">bhagavānēva svaniyāmya svarūpasthiti pravṛtti svaśēṣataikarasēna anēna ātmanā kartrā svakīyaiścōpakaraṇaiḥ svārādhanaika prayōjanāya parama puruṣaḥ sarvaśēṣī śriyaḥpatiḥ svaśēṣa bhūtamidaṃ yajñōpavītadhāraṇākhyaṃ karma svasmai svaprītayē svayamēva kāritavān</p>
