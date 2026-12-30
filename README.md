@@ -1,8 +1,8 @@
-# Vedic Practice
+# Śrīvaiṣṇava Nityakarma
 
 A small app for daily Srivaishnava (Vaḍagalai) practice: dhyāna ślokams, sandhyāvandanam, yajñōpavītam, nityānusandhānam, ārādhanam, bhōjanam and the guru paramparā.
 
-On a Mac, double-click `Vedic Practice.command`. Anywhere else, run `python3 -m http.server 8791` in this folder and open http://localhost:8791/
+On a Mac, double-click `Srivaishnava Nityakarma.command`. Anywhere else, run `python3 -m http.server 8791` in this folder and open http://localhost:8791/
 
 The ārādhanam video and the pictures taken from it are not included, so that tab shows the ślokas without them.
 

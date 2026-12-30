@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vedic Practice</title>
+<title>Śrīvaiṣṇava Nityakarma</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
@@ -30,6 +30,7 @@ h1{flex:1;min-width:0;font-size:1.3rem;line-height:1.25;margin:0;outline:0;white
 .lang button{min-width:40px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:#fff;font-size:.95rem;font-weight:600}
 .lang [aria-pressed=true]{background:#fff;color:#0b4f44}
 @media(max-width:560px){.lang span{display:none}.lang button{padding:0 6px}header{gap:10px}}
+@media(max-width:400px){h1{font-size:1.1rem}}
 @media(max-width:480px){header:has(.lang:not([hidden])) h1{font-size:1rem}header:has(.lang:not([hidden])){gap:8px;padding-inline:16px}.lang button{min-width:34px}}
 @media(max-width:380px){header:has(.lang:not([hidden])) h1{font-size:.92rem}}
 /* Home */
@@ -282,7 +283,7 @@ symbol .n{fill:none}
 body{grid-template:"nav head" auto "nav player" auto "nav main" minmax(0,1fr) / 244px minmax(0,1fr)}
 #menu,body.menu::after{display:none}
 nav,body.menu nav{grid-area:nav;display:flex;flex-direction:column;gap:4px;align-self:stretch;justify-self:stretch;width:auto;max-height:none;margin:0;padding:0 12px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none}
-.brand{display:block;font-weight:700;font-size:1.1rem;color:var(--accent);padding:16px 12px}
+.brand{display:block;font-weight:700;font-size:.98rem;color:var(--accent);padding:16px 12px;white-space:nowrap}
 header{padding:16px 28px}
 main{padding:26px 28px 36px}
 .screen{top:-26px;margin:-26px -28px 12px}
@@ -307,11 +308,11 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </head>
 <body>
 <header><a class="homebtn" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500l8-7 8 7M6 10v9.500h12V10M10 19.500v-5.500h4v5.500"/></svg></a>
-<h1 id="title" tabindex="-1">Vedic Practice</h1>
+<h1 id="title" tabindex="-1">Śrīvaiṣṇava Nityakarma</h1>
 <div class="lang" id="lang" role="group" aria-label="Show the verses in" hidden><button type="button" data-script="te" lang="te" aria-label="Telugu">తె<span>లుగు</span></button><button type="button" data-script="en" aria-label="English">En<span>glish</span></button></div>
 <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <nav id="nav" aria-label="Practices">
-<a class="brand" href="#home">Vedic Practice</a>
+<a class="brand" href="#home">Śrīvaiṣṇava Nityakarma</a>
 <a href="#dhyanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c2.6 2.6 3.6 5.400 0 11-3.600-5.600-2.600-8.400 0-11zM12 15c-1-4-4-6-8-6 0 5 3 8 8 8s8-3 8-8c-4 0-7 2-8 6M7 20h10"/></svg><span>Dhyānam</span></a>
 <a href="#sandhya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 0 1 10 0M3 16h18M7 20h10M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2"/></svg><span>Sandhyāvandanam</span></a>
 <a href="#upavitam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c-4 5-3 11 3 13.500M7 4c5 1 10 6 9 11.500M16 15.500c-1.500 2.500-4 3-6 2"/><circle cx="11.500" cy="18" r="1.800"/><path d="M11 20l-1 2M12.500 20l1 2"/></svg><span>Yajñōpavītam</span></a>
@@ -324,7 +325,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div id="player" hidden></div>
 <main id="main" tabindex="-1">
 <!-- One <section> per tab. To add a video, copy an <li> inside a list. -->
-<section id="home" data-title="Vedic Practice" hidden>
+<section id="home" data-title="Śrīvaiṣṇava Nityakarma" hidden>
 <div class="tiles"></div>
 <div class="credits">
 <h2>For personal use</h2>
@@ -1191,7 +1192,7 @@ function recital(tab, root, videoId){
       steps = (await (await fetch("slokas.json")).json()).sections;
       jump.replaceChildren(...steps.map((s,i) => new Option(`${i + 1}. ${s.title_en}`, i)));
       draw();
-    } catch { text.replaceChildren(make("p", "The slokas could not be loaded. Open the app with Vedic Practice.command.")); }
+    } catch { text.replaceChildren(make("p", "The slokas could not be loaded. Open the app with Srivaishnava Nityakarma.command.")); }
   });
 }
 
