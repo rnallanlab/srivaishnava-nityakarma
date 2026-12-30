@@ -2327,9 +2327,7 @@ function updateYtLink(){
   requestAnimationFrame(frame);
 })();
 
-// Default time of day from local clock
-const hr=new Date().getHours();
-S.t=hr<11?'m':hr<16?'n':'e';
+// Always start on Morning (S.t is 'm')
 render(false);
 })();
 </script>

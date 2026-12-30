@@ -1791,8 +1791,7 @@ function recital(tab, root, videoId){
     });
   };
   times.forEach(b => b.onclick = () => fill(b.dataset.time));
-  const hour = new Date().getHours();
-  fill(hour < 11 ? "m" : hour < 16 ? "n" : "e");
+  fill("m"); // always start on Morning
 }
 
 // Nityanusandhanam: one hymn and one video at a time
