@@ -4,8 +4,6 @@ A small app for daily Srivaishnava (Vaḍagalai) practice: dhyāna ślokams, san
 
 On a Mac, double-click `Srivaishnava Nityakarma.command`. Anywhere else, run `python3 -m http.server 8791` in this folder and open http://localhost:8791/
 
-The ārādhanam video and the pictures taken from it are not included, so that tab shows the ślokas without them.
-
 Most mantra texts follow the PDFs at [prapatti.com](https://www.prapatti.com/), which the app links to. They have not been proofread by a scholar, so always follow your own ācārya.
 
 ## Credits and use

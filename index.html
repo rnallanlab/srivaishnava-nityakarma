@@ -295,6 +295,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 }
 @container(min-width:760px){
 .reader{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.reader.text-only{display:block;max-width:640px;margin:0 auto}
 .screen{top:0;margin:0;background:none}
 #film{border-radius:16px}
 .wait{padding:0 4px}
@@ -541,8 +542,8 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 
 <section id="aradhanam" data-title="Tiruvārādhanam" hidden>
 <!-- Video with its slokas. The text and step times come from slokas.json. -->
-<div class="reader" id="reader">
-<div class="screen">
+<div class="reader text-only" id="reader">
+<div class="screen" hidden>
 <video id="film" controls playsinline preload="metadata" poster="aradhana-poster.webp" aria-label="Laghu Bhagavad Ārādhana Kramam, picture guide"></video>
 <label class="wait"><input type="checkbox" id="wait" checked> Pause the video after each step</label>
 </div>
@@ -563,8 +564,8 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <span class="what"><b>Śrīvaiṣṇava Ārādhana Kramam</b><span>Performed by Thirumalachar and H.N. Jayaram</span></span><span class="len">35:37</span>
 </a></li>
 </ul>
-<figure>
-<a href="vessels.webp" target="_blank" aria-label="Open the vessel picture full size"><img onerror="this.closest('figure').hidden=true" src="vessels.webp" width="1280" height="720" alt="Pātraparikalpanam. Pūrṇakumbham (1) stands left of the plate. On the plate: ācamanīya (4) top left, snānīya (5) top right, sarvārthatōya (6) centre, pādya (3) bottom left, arghya (2) bottom right. Pratigraha pātram (7) stands to the right."></a>
+<figure hidden>
+<a href="vessels.webp" target="_blank" aria-label="Open the vessel picture full size"><img onload="this.closest('figure').hidden=false" src="vessels.webp" width="1280" height="720" alt="Pātraparikalpanam. Pūrṇakumbham (1) stands left of the plate. On the plate: ācamanīya (4) top left, snānīya (5) top right, sarvārthatōya (6) centre, pādya (3) bottom left, arghya (2) bottom right. Pratigraha pātram (7) stands to the right."></a>
 <figcaption><b>Arranging the vessels</b>Tap the picture to enlarge it.</figcaption>
 </figure>
 <div class="doc"><div class="what"><b>Laghu Bhagavad Ārādhana Kramam</b><span>Short form in 36 steps, Sunder Kidambi, prapatti.com</span></div>
@@ -1175,8 +1176,10 @@ function recital(tab, root, videoId){
     follow(stepAt(t));
   };
   film.onseeked = () => { if (!steps.length) return; follow(stepAt(film.currentTime)); if (film.currentTime < steps[cur].video_end - 1) held = false; };
-  // The video is not in the public copy of this app, so show the text alone if it is missing
-  film.onerror = () => { film.hidden = true; wait.closest("label").hidden = true; };
+  // Show the place for the video only once the file is found
+  const screen = film.parentElement, found = yes => { screen.hidden = !yes; root.classList.toggle("text-only", !yes); };
+  film.onloadedmetadata = () => found(true);
+  film.onerror = () => found(false);
   film.onplay = () => { if (playing) stop(); };
   jump.onchange = () => go(+jump.value);
   next.onclick = () => go((cur + 1) % steps.length);
@@ -1187,7 +1190,7 @@ function recital(tab, root, videoId){
     if (loaded) return;
     loaded = true;
     // Loaded whole: the simple local server cannot send parts of a file, which jumping needs.
-    fetch("aradhana-video-small.mp4").then(r => r.ok ? r.blob() : Promise.reject()).then(b => film.src = URL.createObjectURL(b)).catch(() => film.src = "aradhana-video-small.mp4");
+    fetch("aradhana-video-small.mp4").then(r => { found(r.ok); return r.ok ? r.blob() : Promise.reject(); }).then(b => film.src = URL.createObjectURL(b)).catch(() => film.src = "aradhana-video-small.mp4");
     try {
       steps = (await (await fetch("slokas.json")).json()).sections;
       jump.replaceChildren(...steps.map((s,i) => new Option(`${i + 1}. ${s.title_en}`, i)));
