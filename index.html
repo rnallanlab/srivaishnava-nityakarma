@@ -258,6 +258,23 @@ symbol .n{fill:none}
 .crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
 .crumbs>*+*::before{content:"›";margin-right:8px;color:var(--soft);font-weight:400;display:inline-block}
+.crumbs:has(.find){position:relative;padding-right:36px;flex-wrap:nowrap;white-space:nowrap}
+.crumbs a{flex:none}.crumbs span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){.crumbs{font-size:.82rem;column-gap:6px}.crumbs>*+*::before{margin-right:6px}}
+.crumbs .find{position:absolute;top:0;right:-8px;display:grid;place-items:center;width:44px}
+.crumbs .find::before{display:none}
+.crumbs .find svg,.askbox svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.askbox{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:0 6px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--soft)}
+.askbox:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.askbox input{flex:1;min-width:0;height:50px;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:1rem}
+.askbox button{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:10px;background:none;color:var(--accent)}
+.found{list-style:none;margin:0;padding:0}
+.found button{display:block;width:100%;margin-bottom:10px;padding:14px 16px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.found button:hover{background:var(--tint)}
+.found b{display:block}.found small{color:var(--soft)}
+.found p{margin:6px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.found mark,.askbox mark{background:var(--tint);color:var(--accent);font-weight:700;border-radius:4px}
+.hit{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
 .crumbs{max-width:640px;margin:-12px auto 4px}
 .switch{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:14px}
 .switch button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:600;color:var(--soft)}
@@ -381,8 +398,15 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div id="player" hidden></div>
 <main id="main" tabindex="-1">
 <div class="crumbs" id="crumbs" role="navigation" aria-label="Breadcrumb" hidden></div>
+<section id="search" data-title="Search" hidden>
+<form class="askbox" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search this website" placeholder="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></form>
+<p class="lead">Search in English letters or Telugu. You can leave out the accents: “azhwar” finds Āzhvār.</p>
+<p id="found-count" role="status"></p>
+<ul class="found" id="found"></ul>
+</section>
 <!-- One <section> per tab. To add a video, copy an <li> inside a list. -->
 <section id="home" data-title="Śrīvaiṣṇava Nityakarma" hidden>
+<form class="askbox" role="search"><input id="home-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search this website" placeholder="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></form>
 <div class="tiles"></div>
 <div class="credits">
 <h2>Please read: only for my personal use</h2>
@@ -1572,15 +1596,19 @@ const store = { get(k){ try { return localStorage.getItem(k); } catch { return n
 // Tabs. The address keeps the tab (#hymns), so the browser's Back button works.
 $(".tiles").append(...$$("nav a:not(.brand)").map(a => a.cloneNode(true)));
 const sections = $$("section");
+// The page's name and, for a sub-page, its own: ["Tiruvārādhanam", "Sāttumuṟai"]
+const pageName = s => {
+  const at = $(`#nav a[href="#${s.dataset.nav || s.id}"] span`), sub = s.dataset.nav && s.querySelector(".switch [aria-current]");
+  return [at ? at.textContent : s.dataset.title, ...(sub ? [(sub.querySelector("b") || sub).textContent] : [])];
+};
 function show(moveFocus){
   const id = location.hash.slice(1), cur = sections.find(s => s.id === id) || sections.find(s => s.id === store.get("tab")) || sections[0];
   sections.forEach(s => s.hidden = s !== cur);
   $$("nav a").forEach(a => a.hash === "#" + (cur.dataset.nav || cur.id) ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("#title").textContent = cur.dataset.title;
-  $("#lang").hidden = cur.id === "home"; // nothing to choose there
+  $("#lang").hidden = cur.id === "home" || cur.id === "search"; // nothing to choose there
   // Breadcrumb: Home › page › sub-page
-  const at = $(`#nav a[href="#${cur.dataset.nav || cur.id}"] span`), sub = cur.dataset.nav && cur.querySelector(".switch [aria-current]");
-  const trail = [["Home", "#home"], ...(at ? [[at.textContent, "#" + (cur.dataset.nav || cur.id)]] : []), ...(sub ? [[(sub.querySelector("b") || sub).textContent, ""]] : [])];
+  const trail = [["Home", "#home"], ...pageName(cur).map((name, i) => [name, i ? "" : "#" + (cur.dataset.nav || cur.id)])];
   $("#crumbs").hidden = cur.id === "home";
   $("#crumbs").replaceChildren(...trail.map(([text, href], i) => {
     const last = i === trail.length - 1, e = document.createElement(last ? "span" : "a");
@@ -1588,8 +1616,9 @@ function show(moveFocus){
     if (last) e.setAttribute("aria-current", "page"); else e.href = href;
     return e;
   }));
+  if (cur.id !== "search") $("#crumbs").insertAdjacentHTML("beforeend", `<a class="find" href="#search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></a>`);
   $("#main").scrollTop = 0;
-  store.set("tab", cur.id);
+  if (cur.id !== "search") store.set("tab", cur.id);
   dispatchEvent(new CustomEvent("tab", {detail: cur.id}));
   if (moveFocus) $("#title").focus({preventScroll:true});
 }
@@ -1758,6 +1787,9 @@ function recital(tab, root, videoId){
     label: i => i === 0 ? "the taniyan" : i === cards.length - 1 ? "the closing verse" : "verse " + i});
 }
 
+let openHymn, openSloka; // for the search: each shows one passage
+const mantraSteps = {names: [], open: null};
+
 // Sandhyavandanam mantras: stages and steps come from the overview, the text from mantras.js
 {
   const NOTES = {1: "Do the whole set twice.", 3: "Recite the held part three times in the mind. Never strain the breath.", 5: "The wording varies slightly by maṭham.", 7: "Do one ācamanam afterwards.",
@@ -1772,7 +1804,7 @@ function recital(tab, root, videoId){
     let list = head; while (list.tagName !== "OL") list = list.nextElementSibling;
     [...list.children].forEach(li => {
       const step = el("details", "story step", `<summary>${li.querySelector(".n").outerHTML}<span><b>${li.querySelector("b").textContent}</b>${li.querySelector("[lang=te]").outerHTML}</span></summary>`), body = el("div", "", "");
-      bodies.push(body); step.append(body); stage.append(step);
+      mantraSteps.names.push(li.querySelector("b").textContent); bodies.push(body); step.append(body); stage.append(step);
     });
     box.append(stage);
   });
@@ -1792,6 +1824,7 @@ function recital(tab, root, videoId){
   };
   times.forEach(b => b.onclick = () => fill(b.dataset.time));
   fill("m"); // always start on Morning
+  mantraSteps.open = (i, t, k) => { fill(t); bodies[i].parentElement.open = true; return k < 0 ? bodies[i] : bodies[i].querySelectorAll(".mantra[lang=te]")[k]; };
 }
 
 // Nityanusandhanam: one hymn and one video at a time
@@ -1815,7 +1848,9 @@ function recital(tab, root, videoId){
     $("#hymn-te").href = pdf("telugu"); $("#hymn-en").href = pdf("english"); $("#hymn-yt").href = "https://www.youtube.com/watch?v=" + h.video;
     show({id: h.id, name: h.name, video: h.video, cards, label: i => labels[i], next: n + 1 < HYMNS.length ? () => { open(n + 1, true); $("#main").scrollTo({top: pick.offsetTop - 16}); } : null}, play);
     store.set("hymn", h.id);
+    return cards;
   }
+  openHymn = n => open(n);
   pick.append(...HYMNS.map((h, n) => { const b = document.createElement("button"); b.type = "button"; b.textContent = h.name; b.onclick = () => open(n); return b; }));
   open(Math.max(0, HYMNS.findIndex(h => h.id === store.get("hymn"))));
 }
@@ -1883,13 +1918,15 @@ function latin(text, tamil){
   film.onseeked = () => { if (!steps.length) return; follow(stepAt(film.currentTime)); if (film.currentTime < steps[cur].video_end - 1) held = false; };
   // Show the place for the video only once the file is found
   const screen = film.parentElement, found = yes => { screen.hidden = !yes; root.classList.toggle("text-only", !yes); };
-  film.onloadedmetadata = () => found(true);
+  film.onloadedmetadata = () => { found(true); if (cur) film.currentTime = steps[cur].video_start + .05; };
   film.onerror = () => found(false);
   film.onplay = () => { if (playing) stop(); };
   jump.onchange = () => go(+jump.value);
   next.onclick = () => go((cur + 1) % steps.length);
   back.onclick = () => go(cur - 1);
 
+  let ready; const slokas = new Promise(yes => ready = yes);
+  openSloka = async i => { await slokas; go(i); };
   addEventListener("tab", async e => {
     if (e.detail !== "aradhanam") { film.pause(); return; }
     if (loaded) return;
@@ -1899,7 +1936,7 @@ function latin(text, tamil){
     try {
       steps = (await (await fetch("slokas.json")).json()).sections;
       jump.replaceChildren(...steps.map((s,i) => new Option(`${i + 1}. ${s.title_en}`, i)));
-      draw();
+      draw(); ready();
     } catch { text.replaceChildren(make("p", "The slokas could not be loaded. Open the app with Srivaishnava Nityakarma.command.")); }
   });
 }
@@ -1923,6 +1960,7 @@ for (const guide of $$(".guide")) {
       const m = $("#main"); m.scrollTop += guide.getBoundingClientRect().top - m.getBoundingClientRect().top - 16;
     }
   };
+  guide.goTo = e => { lists.forEach((l, i) => { const n = [...l.children].findIndex(li => li.contains(e)); if (n >= 0) { part = i; step = n; } }); draw(false); };
   tabs.forEach((t,i) => t.onclick = () => { part = i; step = 0; draw(false); });
   next.onclick = () => { if (step < items().length - 1) step++; else { part = (part + 1) % lists.length; step = 0; } draw(true); };
   back.onclick = () => { if (step > 0) step--; else { part--; step = items().length - 1; } draw(true); };
@@ -2017,6 +2055,121 @@ who.addEventListener('click', e => {
   }
   if (e.target === who || e.target.closest('.shut, a[href^="#"]')) who.close(); });
 window.addEventListener('hashchange', () => who.close());
+
+// Search. The index is made in the browser at the first search of a visit, from the page itself
+// and its text files, so there is nothing to update when the text changes.
+{
+  const ask = $("#q"), out = $("#found"), say = $("#found-count"), letters = /[\p{L}\p{M}\p{N}’']+/gu;
+  // One spelling for all: no accents, and sh = s, th = t, zh = l, w = v, ch = c and so on, so "azhwar" finds Āzhvār.
+  const fold = s => s.toLowerCase().normalize("NFC").replace(/ṛ/g, "ri").normalize("NFD").replace(/[\u0300-\u036f\u200b-\u200d’']/g, "")
+    .replace(/zh/g, "l").replace(/x/g, "ks").replace(/([bcdgjkpst])h/g, "$1").replace(/w/g, "v").replace(/ee/g, "i").replace(/oo/g, "u").replace(/gn/g, "jn")
+    .replace(/m(?=[cdgjkt])/g, "n").replace(/([a-z])\1+/g, "$1").replace(/[ఙఞణనమ]్(?=[క-హ])/g, "ం");
+  const words = s => (s.match(letters) || []).map(fold).filter(Boolean);
+  const plain = s => s.replace(/<[^>]+>/g, "").replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
+  let index;
+
+  async function build(){
+    const all = [], add = (page, title, parts, open, whole) => {
+      parts = parts.map(plain).filter(Boolean); title = plain(title);
+      all.push({page, title, parts, open, whole, head: " " + words(title).join(" ") + " ", body: " " + words(parts.join(" ")).join(" ") + " "});
+    };
+    const text = e => { const c = e.cloneNode(true); c.querySelectorAll("button,svg,small a,.n").forEach(x => x.remove()); c.querySelectorAll("span,br,p,dt,dd,li,div,small,a").forEach(x => x.after(" ")); return c.textContent; };
+    for (const s of sections) {
+      if (s.id === "home" || s.id === "search") continue;
+      const name = pageName(s), page = name.join(" › ");
+      add(page, name.at(-1), [s.querySelector(".lead")?.textContent || ""], () => $("#main").scrollTop = 0, true);
+      const taken = [...s.querySelectorAll(".lead")].slice(0, 1);
+      s.querySelectorAll("li, .verse, .doc, .gist > *, details, p").forEach(e => {
+        if (taken.some(t => t.contains(e)) || e.closest(".src, .switch, #acharyas .tree:not(#stories), #mantra-stages, #hymn, #reader, .follow, .btns, [role=group]") || (s.id === "acharyas" && e.closest(".prabandham-story"))) return;
+        taken.push(e);
+        let h = e.querySelector("b, h2, h3, dt");
+        if (!h || e.matches(".verse, p")) { let p = e; while (p && p !== s && !h?.matches?.("h2, h3")) { p = p.previousElementSibling || p.parentElement; if (p && p.matches("h2, h3")) h = p; } }
+        const blocks = [...e.querySelectorAll("p, dd, li, small")].filter(b => !b.querySelector("p, li") && !/^\s*Source/.test(b.textContent));
+        add(page, h && h !== s ? text(h) : name.at(-1), (blocks.length ? [...(e.querySelector("[lang=te]")?.closest("p") ? [] : [...e.querySelectorAll("[lang=te]")]), ...blocks] : [e]).map(text), () => reveal(e));
+      });
+    }
+    const hymnPage = "Nityānusandhānam";
+    HYMNS.forEach((h, n) => {
+      add(hymnPage, h.name, [h.by], () => openHymn(n), true);
+      let v = 0; h.verses.forEach(([k, te, en], i) => add(hymnPage, h.name + (k === "t" ? ", taniyan" : ", verse " + ++v), [te.join(" "), en.join(" ")], () => reveal(openHymn(n)[i])));
+    });
+    const seen = new Set();
+    mantraSteps.names.forEach((name, i) => (Array.isArray(MANTRAS[i]) ? [["m", MANTRAS[i]]] : Object.entries(MANTRAS[i])).forEach(([t, lines]) => {
+      let k = -1; lines.forEach(([act, te, en, means]) => {
+        if (te) k++;
+        const at = k, id = i + te + act; if (seen.has(id)) return; seen.add(id);
+        add("Sandhyāvandanam › Mantras", name, [te, en, means, act], () => reveal(mantraSteps.open(i, t, te ? at : -1)));
+      });
+    }));
+    Object.entries(people).forEach(([name, d]) => add("Guru Paramparā", name, [...d.about, ...d.rows.map(r => r.join(": ")), d.hymn || ""],
+      () => { view("family"); const b = [...$$("button.who")].find(b => b.textContent === name); b?.scrollIntoView({block: "center"}); b?.click(); }));
+    try {
+      (await (await fetch("slokas.json")).json()).sections.forEach((s, i) => s.cards.forEach((c, k) =>
+        add("Tiruvārādhanam", s.title_en, [c.lines.join(" "), latin(c.lines.join(" "), /Tamil/.test(s.title_en)), c.part || "", s.title_te], async () => { await openSloka(i); reveal($$("#slokas p.card[lang=te]")[k], $$("#slokas p.card:not([lang=te])")[k]); })));
+    } catch { index = null; }
+    return all;
+  }
+
+  // Bring a found passage into view: open what hides it, then mark it for a moment
+  function reveal(e, other){
+    if (!e) return;
+    const guide = e.closest(".guide"); if (guide) guide.goTo(e);
+    if (e.closest("#stories")) view("stories");
+    for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    if (!e.offsetParent && other) e = other;
+    if (!e.offsetParent && e.nextElementSibling?.offsetParent) e = e.nextElementSibling;
+    const m = $("#main"), screen = e.closest("#hymn, #recital, #reader")?.querySelector(".screen"), v = screen?.getBoundingClientRect(), r = e.getBoundingClientRect();
+    m.scrollTop += r.top - m.getBoundingClientRect().top - (v && v.width && v.right > r.left ? v.height + 12 : 16);
+    e.classList.add("hit"); setTimeout(() => e.classList.remove("hit"), 2600);
+  }
+
+  const score = (e, q) => {
+    let n = e.whole ? 3 : 0;
+    for (const w of q) {
+      const s = e.head.includes(` ${w} `) ? 12 : e.head.includes(" " + w) ? 8 : e.body.includes(` ${w} `) ? 4 : e.body.includes(" " + w) ? 3 : w.length > 3 && e.head.includes(w) ? 2 : w.length > 3 && e.body.includes(w) ? 1 : 0;
+      if (!s) return 0; n += s;
+    }
+    if (e.head.trim() === q.join(" ")) n += 8;
+    return n + (q.length > 1 && (e.head + e.body).includes(q.join(" ")) ? 6 : 0);
+  };
+  // The part of a passage that holds the words, with those words marked
+  function snippet(e, q){
+    const hits = s => [...s.matchAll(letters)].filter(m => { const f = fold(m[0]); return q.some(w => f.startsWith(w) || (w.length > 3 && f.includes(w))); });
+    const best = e.parts.map(p => [p, hits(p)]).sort((a, b) => b[1].length - a[1].length)[0], p = document.createElement("p");
+    if (!best) return p;
+    let [s, found] = best, from = found.length ? Math.max(0, found[0].index - 45) : 0;
+    if (from) from = s.indexOf(" ", from) + 1;
+    let to = Math.min(s.length, from + 150); if (to < s.length) to = Math.max(s.lastIndexOf(" ", to), from + 60);
+    let at = from; if (from) p.append("… ");
+    for (const m of found) { if (m.index < at || m.index + m[0].length > to) continue; const k = document.createElement("mark"); k.textContent = m[0]; p.append(s.slice(at, m.index), k); at = m.index + m[0].length; }
+    p.append(s.slice(at, to) + (to < s.length ? " …" : ""));
+    return p;
+  }
+  let turn = 0, scrolled = 0;
+  async function run(){
+    const mine = ++turn, q = [...new Set(words(ask.value))].filter(w => w.length > 1).map(w => w.length > 4 ? w.replace(/(a)[nm]$/, "$1") : w); // Dēśikan and Dēśika, mantram and mantra
+    if (!q.length) { out.replaceChildren(); say.textContent = ""; return; }
+    index ??= build();
+    const got = (await index).map(e => [score(e, q), e]).filter(x => x[0]).sort((a, b) => b[0] - a[0]);
+    if (mine !== turn) return;
+    say.textContent = !got.length ? "Nothing found. Try a shorter word, or another spelling." : got.length > 40 ? `First 40 of ${got.length} results` : got.length + (got.length === 1 ? " result" : " results");
+    out.replaceChildren(...got.slice(0, 40).map(([, e]) => {
+      const li = document.createElement("li"), b = document.createElement("button"), t = document.createElement("b"), w = document.createElement("small");
+      b.type = "button"; t.textContent = e.title; w.textContent = e.page; b.append(t, w, snippet(e, q)); li.append(b);
+      b.onclick = () => {
+        scrolled = $("#main").scrollTop;
+        const id = sections.find(s => pageName(s).join(" › ") === e.page).id;
+        addEventListener("hashchange", () => e.open(), {once: true}); location.hash = id;
+      };
+      return li;
+    }));
+  }
+  let wait;
+  ask.oninput = () => { clearTimeout(wait); wait = setTimeout(run, 120); };
+  $("#search form").onsubmit = e => { e.preventDefault(); clearTimeout(wait); run(); ask.blur(); };
+  $("#home form").onsubmit = e => { e.preventDefault(); ask.value = $("#home-q").value; $("#home-q").value = ""; scrolled = 0; location.hash = "search"; run(); };
+  addEventListener("tab", e => { if (e.detail !== "search") return; if (out.children.length) setTimeout(() => $("#main").scrollTop = scrolled); else if (!ask.value) setTimeout(() => ask.focus()); });
+}
 
 show(false);
 </script>

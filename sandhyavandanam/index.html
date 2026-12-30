@@ -369,6 +369,12 @@ header h1{flex:1;font-size:1.3rem;line-height:1.25;margin:0;white-space:nowrap;o
 .crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
 .crumbs>*+*::before{content:"›";margin-right:8px;color:var(--soft);font-weight:400;display:inline-block}
+.crumbs:has(.find){position:relative;padding-right:36px;flex-wrap:nowrap;white-space:nowrap}
+.crumbs a{flex:none}.crumbs span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){.crumbs{font-size:.82rem;column-gap:6px}.crumbs>*+*::before{margin-right:6px}}
+.crumbs .find{position:absolute;top:0;right:-8px;display:grid;place-items:center;width:44px}
+.crumbs .find::before{display:none}
+.crumbs .find svg,.askbox svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .centerhead .crumbs{margin:-8px 0 2px}
 header svg,#nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header svg{stroke-width:2.2}
@@ -511,7 +517,7 @@ header{padding:16px 28px}
 
   <main class="panel center">
     <div class="centerhead">
-      <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="../#home">Home</a><a href="../#sandhya">Sandhyāvandanam</a><span aria-current="page">Practice</span></div>
+      <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="../#home">Home</a><a href="../#sandhya">Sandhyāvandanam</a><span aria-current="page">Practice</span><a class="find" href="../#search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></a></div>
       <div class="eyebrow" id="modeTitle">Prātaḥ Sandhyāvandanam</div>
       <h1 id="stepTitle">Achamanam</h1>
       <div class="muted" id="stepSub"></div>
