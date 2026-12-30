@@ -447,6 +447,13 @@ header{padding:16px 28px}
 .dock{left:244px}
 .dock{padding-inline:14px}
 }
+/* All lines on a phone: the picture stays under the header and the lines scroll below it */
+@media(max-width:1099px) and (min-height:560px){
+.all-lines .center{overflow:clip}
+.all-lines .centerhead{position:relative;z-index:6}
+.all-lines .demo{position:sticky;top:calc(var(--head,62px) + 10px);z-index:5;box-shadow:0 -2px 0 12px var(--card)}
+.all-lines .lyric{scroll-margin:calc(var(--head,62px) + var(--pic,200px) + 28px) 0 calc(var(--dock,110px) + 10px)}
+}
 </style>
 </head>
 <body>
@@ -1146,6 +1153,7 @@ function renderLyrics(scrollActive=false){
   const box=$('lyrics');
   if(!box||!cur_l.length)return;
   box.classList.toggle('focus-mode',S.focusMode);
+  document.body.classList.toggle('all-lines',!S.focusMode);
   $('focusToggle').setAttribute('aria-pressed',String(S.focusMode));
   $('lineCount').textContent=`Line ${S.l+1} of ${cur_l.length}`;
   $('vPrev').disabled=S.l<=0;
@@ -1377,6 +1385,12 @@ $('mTrack').addEventListener('change',e=>{
 
 $('vPrev').addEventListener('click',()=>setLine(S.l-1,true));
 $('vNext').addEventListener('click',()=>setLine(S.l+1,true));
+// Sizes the fixed picture and line scrolling depend on
+{
+  const size=()=>[['head','header'],['pic','.demo'],['dock','.dock']].forEach(([n,q])=>document.documentElement.style.setProperty('--'+n,document.querySelector(q).offsetHeight+'px'));
+  const ro=new ResizeObserver(size);
+  ['header','.demo','.dock'].forEach(q=>ro.observe(document.querySelector(q)));
+}
 $('focusToggle').addEventListener('click',()=>{
   S.focusMode=!S.focusMode;
   renderLyrics(true);
