@@ -681,7 +681,7 @@ const pran=[L('','Fold index and middle fingers. Close the left nostril and brea
  L(VY,'Close both nostrils, hold, and recite in the mind','nose:hold','The seven worlds, each opened with pranava.'),L('oṃ tat savitur vareṇyaṃ bhargo devasya dhīmahi dhiyo yo naḥ pracodayāt |','Keep holding, recite in the mind','nose:hold',GAM),L('om āpo jyotī raso \'mṛtaṃ brahma bhūr bhuvas suvar om ||','Keep holding, finish the mantra','nose:hold','He is the waters, light, essence, the immortal, Brahman, the three worlds.'),
  L('','Release the thumb. Breathe out slowly through the right nostril','nose:exR'),L('oṃ','Touch the right ear','touch:earR')];
 const nya=(r,c,d,v)=>[L(r,'Touch the top of the head: the rishi','nya:head'),L(c,'Touch the nose tip: the metre','nya:nose'),L(d,'Touch the heart: the deity','nya:chest'),L(v,'Join the palms: the purpose','anj')];
-const apo=[['āpo hi ṣṭhā mayo bhuvaḥ','Waters, you are truly the source of joy.'],['tā na ūrje dadhātana','Grant us strength'],['mahe raṇāya cakṣase','for the great and delightful vision.'],['yo vaś śivatamo rasaḥ','Your most auspicious essence,'],['tasya bhājayateha naḥ','let us share in it here,'],['uśatīr iva mātaraḥ','like loving mothers.'],['tasmā araṃ gamāma vaḥ','May we come to you fully for that'],['yasya kṣayāya jinvatha','in whose dwelling you delight.'],['āpo janayathā ca naḥ','Waters, give us new life.']].map((a,i)=>i===7?L('oṃ '+a[0],'Sprinkle the feet','spr:feet',a[1]):L('oṃ '+a[0],'Sprinkle the head','spr:head',a[1])).concat(L('oṃ bhūr bhuvas suvaḥ','Circle water clockwise around the head','spr:round'));
+const apo=[['āpo hi ṣṭhā mayo bhuvaḥ','Waters, you are truly the source of joy.'],['tā na ūrje dadhātana','Grant us strength'],['mahe raṇāya cakṣase','for the great and delightful vision.'],['yo vaś śivatamo rasaḥ','Your most auspicious essence,'],['tasya bhājayateha naḥ','let us share in it here,'],['uśatīr iva mātaraḥ','like loving mothers.'],['tasmā araṃ gamāma vaḥ','May we come to you fully for that'],['yasya kṣayāya jinvatha','in whose dwelling you delight.'],['āpo janayathā ca naḥ','Waters, give us new life.']].map((a,i)=>i===7?L('oṃ '+a[0],'Sprinkle the knees','spr:knees',a[1]):L('oṃ '+a[0],'Sprinkle the head','spr:head',a[1])).concat(L('oṃ bhūr bhuvas suvaḥ','Circle water clockwise around the head','spr:round'));
 const prs={
  m:[...nya('{sūryaś} cety anuvākasya {agnir} ṛṣiḥ','{gāyatrī} chandaḥ','{sūryo} devatā','apāṃ prāśane viniyogaḥ'),
   L('{sūryaś} ca mā manyuś ca manyupatayaś ca manyukṛtebhyaḥ | pāpebhyo rakṣantām |','Hold a little water in the hollow of the right palm','cup','May the Sun, and anger and its lords, protect me from wrongs done in anger.'),
@@ -2052,8 +2052,8 @@ function updateYtLink(){
       rMode='anj'; lMode='anj';
     }else if(g.startsWith('spr:')){
       const dip=Math.sin(phase*Math.PI*2);
-      const targetY=g==='spr:feet'?baseY-10:g==='spr:seat'?baseY-16:headY-24;
-      const targetX=g==='spr:round'?headX+Math.cos(phase*Math.PI*2)*24:headX;
+      const targetY=g==='spr:knees'?(hipY+baseY)/2-14:g==='spr:seat'?baseY-16:headY-24;
+      const targetX=g==='spr:round'?headX+Math.cos(phase*Math.PI*2)*24:g==='spr:knees'?headX-28:headX;
       rx=dip>0?lerp(shX-14,targetX,dip):shX+18;
       ry=dip>0?lerp(shY+16,targetY,dip):hipY-6;
       lx=shX+28; ly=hipY-4;
