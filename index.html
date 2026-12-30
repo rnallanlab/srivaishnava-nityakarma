@@ -319,6 +319,26 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .src-page .doc p:last-child{margin-bottom:0}
 .theme{border-left:4px solid var(--gold);font-size:1.15rem;font-weight:600;line-height:1.5}
 .meanings strong{color:var(--ink)}
+/* Mantras: stage, then step */
+.stage>summary{display:flex;align-items:center;gap:14px}
+.stage>summary img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover}
+.stage>summary::after{top:50%!important;margin-top:-7px}
+.stage{padding:0 16px}
+.stage>summary{padding:12px 32px 12px 0}
+.step{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.step summary{padding:12px 32px 12px 0}
+.story .step:not([open])>summary::after{transform:rotate(45deg)}
+.stage:not([open])>summary::after{transform:rotate(45deg)}
+.step>div{padding-bottom:16px}
+.step summary{display:flex;align-items:center;gap:12px;padding-left:0!important}
+.step summary .n{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--tint);color:var(--accent);font-weight:700;font-size:.9rem}
+.step summary::after{top:50%!important;margin-top:-7px}
+.step .do{margin:16px 0 4px;color:var(--soft);font-size:.95rem}
+.step .do:first-child{margin-top:0}
+.step .mantra{margin:0 0 4px;font-size:1.1rem;line-height:1.7}
+.step .mantra[lang=te]{font-size:1.25rem}
+.step .note{padding:10px 14px;border-radius:12px;background:var(--tint);font-size:.95rem}
+#mantras mark{padding:0 3px;border-radius:4px;background:var(--tint);color:var(--accent);font-weight:600}
 .go{display:flex;flex-wrap:wrap;gap:8px}
 .meanings .go{margin-top:10px}
 .go a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600;font-size:.95rem;text-decoration:none}
@@ -514,8 +534,9 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </section>
 
 <section id="sandhya" data-title="Sandhyāvandanam" hidden>
-<div class="switch">
+<div class="switch three">
 <span aria-current="page">Overview</span>
+<a href="#mantras">Mantras</a>
 <a href="sandhyavandanam/">Practice</a>
 </div>
 <div id="sv-overview">
@@ -586,8 +607,20 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div class="doc"><b>Evening</b><dl><div><dt>Prāśanam asks</dt><dd>Agni, to remove the wrongs of the day</dd></div><div><dt>Arghyam</dt><dd>3 times</dd></div><div><dt>Gāyatrī japam</dt><dd>Sitting</dd></div><div><dt>Upasthānam praises</dt><dd>Varuṇa</dd></div></dl></div>
 </div>
 <p class="lead">Mitra, Savitā and Varuṇa are praised here as names of the Lord within the sun.</p>
-<div class="links"><a href="sandhyavandanam/">Start the guided practice</a></div>
+<div class="links"><a href="#mantras">Read the mantras</a><a href="sandhyavandanam/">Start the guided practice</a></div>
 </div>
+</section>
+<section id="mantras" data-nav="sandhya" data-title="Sandhyāvandanam" hidden>
+<div class="switch three">
+<a href="#sandhya">Overview</a>
+<span aria-current="page">Mantras</span>
+<a href="sandhyavandanam/">Practice</a>
+</div>
+<p class="lead">Open a stage, then a step, to see its mantras and what to do with each.</p>
+<div class="switch three" id="mantra-time" role="group" aria-label="Time of day"><button type="button" data-time="m">Morning</button><button type="button" data-time="n">Madhyāhnika</button><button type="button" data-time="e">Evening</button></div>
+<p class="lead"><mark>Marked words</mark> change with the time of day. In prāśanam (at noon) and upasthānam, the whole mantra changes.</p>
+<div id="mantra-stages"></div>
+<p class="src">Same text as the guided practice, compared with <a href="https://www.prapatti.com/slokas/english/sandhyaavandanam.pdf" target="_blank" rel="noopener">Yajurveda Kālatraya Sandhyāvandanam</a>, Sunder Kidambi, prapatti.com. The book has some more verses, and wording differs a little between maṭhams. Follow your ācārya.</p>
 </section>
 
 <section id="upavitam" data-title="Yajñōpavīta Dhāraṇam" hidden>
@@ -1228,6 +1261,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </section>
 </main>
 <script src="hymns.js"></script>
+<script src="mantras.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -1409,6 +1443,43 @@ function recital(tab, root, videoId){
   const cards = [...document.querySelectorAll("#recital .verse")];
   recital("nyasa", $("#recital"), "recital-video")({id: "nyasa", name: "Nyasa Dasakam", video: "4pG2JfrIU5E", cards,
     label: i => i === 0 ? "the taniyan" : i === cards.length - 1 ? "the closing verse" : "verse " + i});
+}
+
+// Sandhyavandanam mantras: stages and steps come from the overview, the text from mantras.js
+{
+  const NOTES = {1: "Do the whole set twice.", 3: "Recite the held part three times in the mind. Never strain the breath.", 5: "The wording varies slightly by maṭham.", 7: "Do one ācamanam afterwards.",
+    9: {m: "Offer three times, with the mantra each time.", n: "Offer twice. Some maṭhams offer once, with a second only if you are late.", e: "Offer three times, with the mantra each time."},
+    13: "For 28 repetitions, say <i>aṣṭāviṃśati</i> in place of <i>aṣṭōttara śata</i>.", 15: "Repeat 108, 28 or 10 times, as you resolved in the saṅkalpam.",
+    16: {n: "Never look straight at the sun. Keep the eyes lowered."}, 18: "Say your own ṛṣis, gōtram, sūtram, Vēda and name in the marked places. If your pravaram has five ṛṣis, say <i>pañcārṣēya</i> in place of <i>trayārṣēya</i>."};
+  const box = $("#mantra-stages"), times = [...document.querySelectorAll("#mantra-time button")], bodies = [];
+  const html = s => s.replace(/\{/g, "<mark>").replace(/\}/g, "</mark>").replace(/([|।]) /g, "$1<br>");
+  const el = (tag, cls, inner) => { const e = document.createElement(tag); e.className = cls; e.innerHTML = inner; return e; };
+  document.querySelectorAll("#sv-overview .path button").forEach(b => {
+    const head = $("#" + b.dataset.stage), stage = el("details", "story stage", `<summary>${b.querySelector("img").outerHTML}<span><b>${head.textContent}</b><small>${b.querySelector("span").textContent}</small></span></summary>`);
+    let list = head; while (list.tagName !== "OL") list = list.nextElementSibling;
+    [...list.children].forEach(li => {
+      const step = el("details", "story step", `<summary>${li.querySelector(".n").outerHTML}<span><b>${li.querySelector("b").textContent}</b>${li.querySelector("[lang=te]").outerHTML}</span></summary>`), body = el("div", "", "");
+      bodies.push(body); step.append(body); stage.append(step);
+    });
+    box.append(stage);
+  });
+  const fill = t => {
+    times.forEach(b => b.setAttribute("aria-pressed", b.dataset.time === t));
+    bodies.forEach((body, i) => {
+      const note = NOTES[i + 1], text = note && (typeof note === "string" ? note : note[t]);
+      let last = "", out = "";
+      (MANTRAS[i][t] || MANTRAS[i]).forEach(([act, te, en, means]) => {
+        if (act !== last) out += `<p class="do">${act}</p>`;
+        last = act;
+        if (te) out += `<p class="mantra" lang="te">${html(te)}</p><p class="mantra" lang="sa-Latn">${html(en)}</p>`;
+        if (means) out += `<p>${means}</p>`;
+      });
+      body.innerHTML = (text ? `<p class="note">${text}</p>` : "") + out;
+    });
+  };
+  times.forEach(b => b.onclick = () => fill(b.dataset.time));
+  const hour = new Date().getHours();
+  fill(hour < 11 ? "m" : hour < 16 ? "n" : "e");
 }
 
 // Nityanusandhanam: one hymn and one video at a time
