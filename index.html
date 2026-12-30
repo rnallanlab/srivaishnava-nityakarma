@@ -38,6 +38,16 @@ h1{flex:1;min-width:0;font-size:1.3rem;line-height:1.25;margin:0;outline:0;white
 @media(max-width:400px){h1{font-size:1.1rem}}
 @media(max-width:480px){header:has(.lang:not([hidden])) h1{font-size:1rem}header:has(.lang:not([hidden])){gap:8px;padding-inline:16px}.lang button{min-width:34px}}
 @media(max-width:380px){header:has(.lang:not([hidden])) h1{font-size:min(.92rem,3.75vw)}}
+.topask{display:flex;align-items:center;width:260px;flex:none;margin:-6px 0;border-radius:12px;background:rgb(255 255 255/.16)}
+.topask[hidden]{display:none}
+.topask:focus-within{outline:2px solid #fff}
+.topask input{flex:1;min-width:0;height:46px;padding:0 0 0 14px;border:0;outline:0;background:none;color:#fff;font:inherit;font-size:1rem}
+.topask input::placeholder{color:rgb(255 255 255/.85)}
+.topask input::-webkit-search-cancel-button{display:none}
+.topask button{display:grid;place-items:center;width:42px;height:46px;flex:none;border:0;background:none;color:#fff}
+.topask svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* On phones the box takes the place of the title, which the breadcrumb shows */
+@media(max-width:640px){.topask{flex:1;width:auto;min-width:0}header:has(.topask:not([hidden])) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Home */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:28px}
 .tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:16px 8px;background:var(--card);border-radius:16px;font-weight:600;font-size:.95rem;text-align:center;color:var(--ink)}
@@ -194,6 +204,7 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 #who dl div{padding:9px 0;border-top:1px solid var(--line)}
 #who dt{color:var(--soft);font-size:.85rem}
 #who dd{margin:0;line-height:1.45}
+#who dd a{color:var(--accent);font-weight:600;text-decoration:underline}
 #who .shut{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);font-size:1rem;cursor:pointer}
 .sym{width:40px;height:40px;flex:none;color:var(--accent);fill:color-mix(in srgb,var(--gold) 45%,var(--card));stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 symbol .n{fill:none}
@@ -258,12 +269,10 @@ symbol .n{fill:none}
 .crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
 .crumbs>*+*::before{content:"›";margin-right:8px;color:var(--soft);font-weight:400;display:inline-block}
-.crumbs:has(.find){position:relative;padding-right:36px;flex-wrap:nowrap;white-space:nowrap}
+.crumbs{flex-wrap:nowrap;white-space:nowrap}
 .crumbs a{flex:none}.crumbs span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:400px){.crumbs{font-size:.82rem;column-gap:6px}.crumbs>*+*::before{margin-right:6px}}
-.crumbs .find{position:absolute;top:0;right:-8px;display:grid;place-items:center;width:44px}
-.crumbs .find::before{display:none}
-.crumbs .find svg,.askbox svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.askbox svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .askbox{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:0 6px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--soft)}
 .askbox:focus-within{outline:2px solid var(--accent);outline-offset:1px}
 .askbox input{flex:1;min-width:0;height:50px;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:1rem}
@@ -334,7 +343,8 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 @container(min-width:700px){
 .azhvars{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fork{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;align-items:start}
-.houses{grid-template-columns:repeat(3,minmax(0,1fr))}
+.houses{grid-template-columns:repeat(2,minmax(0,1fr))}
+.branch+.branch .houses{grid-template-columns:none}
 }
 .meanings small{display:block;margin-top:4px;color:var(--soft);font-size:12px}
 .meanings small a{color:inherit}
@@ -378,6 +388,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <body>
 <header><a class="homebtn" href="#home" aria-label="Home"><picture><source media="(min-width:800px)" srcset="images/home-wide.webp" width="90" height="36"><img src="images/home.webp" alt="" width="36" height="36"></picture></a>
 <h1 id="title" tabindex="-1">Śrīvaiṣṇava Nityakarma</h1>
+<form class="topask" id="topask" role="search" hidden><input id="top-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search this website" placeholder="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></form>
 <div class="lang" id="lang" role="group" aria-label="Show the verses in" hidden><button type="button" data-script="te" lang="te" aria-label="Telugu">తె<span>లుగు</span></button><button type="button" data-script="en" aria-label="English">En<span>glish</span></button></div>
 <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <nav id="nav" aria-label="Practices">
@@ -1319,6 +1330,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li><b><button type="button" class="who">Parakāla Maṭha</button></b><small>Begun by Brahmatantra Svatantra Jīyar</small></li>
 <li><b><button type="button" class="who">Ahōbila Maṭha</button></b><small>Begun by Ādivaṇ Śaṭhakōpa Jīyar</small></li>
 <li><b><button type="button" class="who">Āṇḍavan Āśramams</button></b><small>Munitraya line, through Tirukkuḍandai Dēśikan (1700–1782). Your Upākarma book is from here.</small></li>
+<li><b><button type="button" class="who">Pauṇḍarīkapuram Āṇḍavan Āśramam</button></b><small>Begun for Śrīnivāsa Mahādēśikan (1847–1934)</small></li>
 </ul>
 </div>
 <div class="branch"><h3>Teṅgalai</h3>
@@ -1332,6 +1344,14 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li class=""><b><button type="button" class="who">Tiruvāymozhi Piḷḷai</button></b><span lang="te">తిరువాయ్‌మొళి పిళ్ళై</span></li>
 <li class="top"><img class="face" src="images/mamunigal.webp" alt="" loading="lazy" width="72" height="72"><b><button type="button" class="who">Maṇavāḷa Māmunigaḷ</button></b><span lang="te">మణవాళ మామునులు</span><small>1370–1443</small></li>
 </ol>
+<h4 class="now">Main Teṅgalai institutions</h4>
+<ul class="houses">
+<li><b><button type="button" class="who">Vānamāmalai Maṭha</button></b><small>Begun by Ponnaḍikkāl Jīyar</small></li>
+<li><b><button type="button" class="who">Yadugiri Yatirāja Maṭha</button></b><small>At Mēlkōṭe, begun by Rāmānuja</small></li>
+<li><b><button type="button" class="who">Śrīraṅga Nārāyaṇa Jīyar Maṭha</button></b><small>Rāmānuja’s maṭham at Śrīraṅgam</small></li>
+<li><b><button type="button" class="who">Tirumala Jīyar Maṭhas</button></b><small>Pedda and Chinna Jīyars of Tirumala</small></li>
+<li><b><button type="button" class="who">Maṇavāḷa Māmunigaḷ Jīyar Maṭha</button></b><small>At Śrīvilliputtūr</small></li>
+</ul>
 </div>
 </div>
 </div>
@@ -1606,6 +1626,7 @@ function show(moveFocus){
   sections.forEach(s => s.hidden = s !== cur);
   $$("nav a").forEach(a => a.hash === "#" + (cur.dataset.nav || cur.id) ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("#title").textContent = cur.dataset.title;
+  $("#topask").hidden = cur.id === "home" || cur.id === "search"; // these have their own search box
   $("#lang").hidden = cur.id === "home" || cur.id === "search"; // nothing to choose there
   // Breadcrumb: Home › page › sub-page
   const trail = [["Home", "#home"], ...pageName(cur).map((name, i) => [name, i ? "" : "#" + (cur.dataset.nav || cur.id)])];
@@ -1616,7 +1637,6 @@ function show(moveFocus){
     if (last) e.setAttribute("aria-current", "page"); else e.href = href;
     return e;
   }));
-  if (cur.id !== "search") $("#crumbs").insertAdjacentHTML("beforeend", `<a class="find" href="#search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></a>`);
   $("#main").scrollTop = 0;
   if (cur.id !== "search") store.set("tab", cur.id);
   dispatchEvent(new CustomEvent("tab", {detail: cur.id}));
@@ -1999,9 +2019,9 @@ const people = {"Śrīman Nārāyaṇa":{"about":["The first ācārya. Every Sri
 "Vēdānta Dēśika":{"about":["The great ācārya of the Vaḍagalai tradition. He wrote over 100 works in Sanskrit, Tamil and Maṇipravāḷam.","He recited the Garuḍa mantra at Tiruvahīndrapuram, and Garuḍa gave him the Hayagrīva mantra. He is said to have written the 1,000 verses of the Pādukā Sahasram in one night."],"rows":[["Birthplace","Tūppul, Kāñcīpuram"],["Month and star","Puraṭṭāsi (Sep–Oct), Śravaṇam"],["Aṃśa of","The bell (ghaṇṭā) of the Lord of Tirumala"],["Also called","Swami Dēśikan, Vēṅkaṭanātha, Kavitārkika Siṃha, Sarvatantra Svatantra"],["Teacher","Kiḍāmbi Appuḷḷār"],["Works","Rahasya Traya Sāram, Pādukā Sahasram, Hayagrīva Stōtram, Dayā Śatakam, Garuḍa Daṇḍakam, Tattva Muktā Kalāpam and many more"]]},
 "Nainārācārya":{"about":["Dēśika’s son and disciple, who taught across the country. The praise of Dēśika sung at the close of worship is his."],"rows":[["Birthplace","Kāñcīpuram"],["Month and star","Āvaṇi (Aug–Sep), Rōhiṇī"],["Also called","Kumāra Varadācārya, Varadanātha"],["Teacher","Vēdānta Dēśika"],["Works","Piḷḷai Andādi, Dēśika Prapatti, Dēśika Maṅgaḷam"]]},
 "Brahmatantra Svatantra Jīyar":{"about":["A devoted disciple of Dēśika and the first head of the Parakāla Maṭha."],"rows":[["Birthplace","Tirumala"],["Month and star","Puraṭṭāsi (Sep–Oct), Śravaṇam"],["Also called","Pēraruḷāḷa Jīyar"],["Teacher","Vēdānta Dēśika and Nainārācārya"]]},
-"Parakāla Maṭha":{"about":["Its first head was Brahmatantra Svatantra Jīyar, Dēśika’s disciple. It is based in Mysore and worships Lakṣmī Hayagrīva."],"rows":[]},
-"Ahōbila Maṭha":{"about":["Begun by Ādivaṇ Śaṭhakōpa Jīyar, who was given sannyāsa in 1398 by Lord Lakṣmī Nṛsiṃha himself. He restored the Āzhvār Tirunagari temple and Nammāzhvār’s image there. Its heads are called Azhagiya Siṅgar."],"rows":[]},
-"Āṇḍavan Āśramams":{"about":["They come from Tirukkuḍandai Dēśikan, a householder ācārya with three sannyāsi disciples. That is why the line is called Munitraya, “three sages”.","One disciple greeted him with Nammāzhvār’s words “you have ruled me”. His teacher replied that he would now be the one to rule, or <i>āṇḍavan</i>."],"rows":[]},
+"Parakāla Maṭha":{"about":["Its first head was Brahmatantra Svatantra Jīyar, Dēśika’s disciple. It is based in Mysore and worships Lakṣmī Hayagrīva."],"rows":[["Official website", "<a href='https://www.parakalamatham.org/' target='_blank' rel='noopener'>parakalamatham.org</a>"], ["Headquarters", "Krishnavilasa Road, Devaraja Mohalla, near Jaganmohana Palace, Mysuru 570004, Karnataka"], ["Source", "<a href='https://www.parakalamatham.org/branches/mysuru/' target='_blank' rel='noopener'>the maṭha’s Mysuru page</a>"]]},
+"Ahōbila Maṭha":{"about":["Begun by Ādivaṇ Śaṭhakōpa Jīyar, who was given sannyāsa in 1398 by Lord Lakṣmī Nṛsiṃha himself. He restored the Āzhvār Tirunagari temple and Nammāzhvār’s image there. Its heads are called Azhagiya Siṅgar."],"rows":[["Official website", "<a href='https://ahobilamutt.org/' target='_blank' rel='noopener'>ahobilamutt.org</a>"], ["Contact address", "8-A Aarthi Nagar, behind Selaiyur Police Station, East Tambaram, Chennai 600059"], ["Source", "<a href='https://ahobilamutt.org/contact-us/' target='_blank' rel='noopener'>the maṭha’s contact page</a>"]]},
+"Āṇḍavan Āśramams":{"about":["They come from Tirukkuḍandai Dēśikan, a householder ācārya with three sannyāsi disciples. That is why the line is called Munitraya, “three sages”.","One disciple greeted him with Nammāzhvār’s words “you have ruled me”. His teacher replied that he would now be the one to rule, or <i>āṇḍavan</i>."],"rows":[["Official website", "<a href='https://www.andavan.org/' target='_blank' rel='noopener'>andavan.org</a>"], ["Headquarters", "Periyāśramam, Melur Road, Kollidam Karai, Srirangam 620006, Tamil Nadu"], ["Chennai office", "31 Desikachari Road, Mylapore, Chennai 600004"], ["Source", "<a href='https://www.andavan.org/our-branches/' target='_blank' rel='noopener'>the āśramam’s branches page</a>"]]},
 "Embār":{"about":["Rāmānuja’s cousin, known as his shadow. As a young man he saved Rāmānuja from a plot on his life."],"rows":[["Birthplace","Madhuramaṅgalam"],["Month and star","Tai (Jan–Feb), Punarvasu"],["Also called","Gōvinda Bhaṭṭar"],["Teacher","Tirumalai Nambi, and Rāmānuja"],["Works","Vijñāna Stuti, Emperumānār Vaḍivazhagu Pāśuram"]]},
 "Parāśara Bhaṭṭar":{"about":["Son of Kūrattāzhvān, brought up as the child of Raṅganātha and Raṅganāyakī. He was a brilliant debater even as a boy. Vaḍagalais revere him too."],"rows":[["Birthplace","Śrīraṅgam"],["Month and star","Vaikāsi (May–Jun), Anūrādhā"],["Teacher","Embār"],["Works","Bhagavad Guṇa Darpaṇam (on the Viṣṇu Sahasranāma), Śrī Guṇaratna Kōśam, Śrīraṅgarāja Stavam, Aṣṭaślōkī"]]},
 "Nañjīyar":{"about":["An Advaita scholar until Bhaṭṭar defeated him in debate at Mēlkōṭe. He then became Bhaṭṭar’s devoted disciple."],"rows":[["Birthplace","Tirunārāyaṇapuram (one list says Śrīraṅgam)"],["Month and star","Paṅguni (Mar–Apr), Uttara Phalgunī"],["Also called","Vēdānti"],["Teacher","Parāśara Bhaṭṭar"],["Works","Oṉbadināyirappaḍi (9,000), on the Tiruvāymozhi"]]},
@@ -2009,7 +2029,13 @@ const people = {"Śrīman Nārāyaṇa":{"about":["The first ācārya. Every Sri
 "Vaḍakku Tiruvīdhi Piḷḷai":{"about":["He wrote down Nampiḷḷai’s talks as the Īḍu, the best-known commentary on the Tiruvāymozhi. He is the father of Piḷḷai Lōkācārya."],"rows":[["Birthplace","Śrīraṅgam"],["Month and star","Āni (Jun–Jul), Svātī"],["Also called","Śrī Kṛṣṇapāda"],["Teacher","Nampiḷḷai"],["Works","Īḍu 36,000 Paḍi"]]},
 "Piḷḷai Lōkācārya":{"about":["The leading early teacher of the Teṅgalai tradition. During the Muslim invasion he carried Śrīraṅgam’s Namperumāḷ to safety, while Dēśika saved the Śrutaprakāśikā. Lists give different dates for him."],"rows":[["Birthplace","Śrīraṅgam"],["Month and star","Aippasi (Oct–Nov), Śravaṇam (one list says Āvaṇi, Rōhiṇī)"],["Teacher","Vaḍakku Tiruvīdhi Piḷḷai"],["Works","Mumukṣuppaḍi, Tattva Trayam, Śrīvacana Bhūṣaṇam; 18 rahasya works in all"]]},
 "Tiruvāymozhi Piḷḷai":{"about":["He gave his life to Nammāzhvār and the Tiruvāymozhi, and rebuilt worship at Āzhvār Tirunagari."],"rows":[["Birthplace","Kuntīnagaram, Pāṇḍya country"],["Month and star","Vaikāsi (May–Jun), Viśākhā"],["Also called","Śrīśailēśa"],["Teacher","Piḷḷai Lōkācārya"],["Works","Svāpadēśam on Periyāzhvār Tirumozhi"]]},
-"Maṇavāḷa Māmunigaḷ":{"about":["Honoured by Teṅgalais as Rāmānuja come again. He taught the Īḍu before Raṅganātha for ten months, and tradition says the Lord then took him as his own ācārya."],"rows":[["Birthplace","Āzhvār Tirunagari"],["Month and star","Aippasi (Oct–Nov), Mūlā"],["Also called","Ramyajāmātṛ Muni, Periya Jīyar"],["Teacher","Tiruvāymozhi Piḷḷai"],["Works","Upadēśa Ratnamālai, Yatirāja Viṃśati and commentaries"]]}};
+"Maṇavāḷa Māmunigaḷ":{"about":["Honoured by Teṅgalais as Rāmānuja come again. He taught the Īḍu before Raṅganātha for ten months, and tradition says the Lord then took him as his own ācārya."],"rows":[["Birthplace","Āzhvār Tirunagari"],["Month and star","Aippasi (Oct–Nov), Mūlā"],["Also called","Ramyajāmātṛ Muni, Periya Jīyar"],["Teacher","Tiruvāymozhi Piḷḷai"],["Works","Upadēśa Ratnamālai, Yatirāja Viṃśati and commentaries"]]},
+"Pauṇḍarīkapuram Āṇḍavan Āśramam":{"about":["Also of the Munitraya line. Śrīnivāsa Mahādēśikan of Pauṇḍarīkapuram (1847–1934) lived at the Āṇḍavan Āśramam in Śrīraṅgam. When he thought of leaving, his disciples asked him to stay and set up this separate āśramam."],"rows":[["Address", "43-A/13, Asramam Road, Srirangam, Trichy 620006, Tamil Nadu"], ["Website", "I found no official website that opens"], ["Source", "<a href='https://www.nyrsabha.org/contact' target='_blank' rel='noopener'>its US branch</a>, <a href='https://ibiblio.org/sripedia/oppiliappan/archives/aug08/msg00101.html' target='_blank' rel='noopener'>a disciple’s account</a>"]]},
+"Vānamāmalai Maṭha":{"about":["Begun by Ponnaḍikkāl Jīyar, the first disciple of Maṇavāḷa Māmunigaḷ, on his teacher’s orders. It is also called Tōtādri Maṭha."],"rows":[["Official website", "<a href='https://vanamamalai.in/' target='_blank' rel='noopener'>vanamamalai.in</a>"], ["Headquarters", "Sri Vanamamalai Mutt, Nanguneri 627108, Tamil Nadu"], ["Source", "<a href='https://vanamamalai.in/' target='_blank' rel='noopener'>the maṭha’s website</a>"]]},
+"Yadugiri Yatirāja Maṭha":{"about":["By its own account, Rāmānuja himself began it about 1,000 years ago, during his 12 years at Mēlkōṭe."],"rows":[["Official website", "<a href='https://www.yathirajamutt.com/' target='_blank' rel='noopener'>yathirajamutt.com</a>"], ["Original seat", "Tirunarayanapuram, Melukote 571431, Karnataka"], ["Bengaluru", "198, 11th Cross, Sampige Road, Malleshwaram, Bengaluru 560003"], ["Source", "<a href='https://www.yathirajamutt.com/' target='_blank' rel='noopener'>the maṭha’s website</a>"]]},
+"Śrīraṅga Nārāyaṇa Jīyar Maṭha":{"about":["Rāmānuja’s own maṭham at Śrīraṅgam. Just after his time it was given to Kūra Nārāyaṇa Jīyar, and it is named after him. Its Jīyars take part in the temple’s services."],"rows":[["Place", "Srirangam, Tamil Nadu"], ["Website and address", "I found none I could confirm"], ["Source", "<a href='https://acharyas.koyil.org/index.php/2013/12/30/kura-narayana-jiyar-english/' target='_blank' rel='noopener'>koyil.org</a>"]]},
+"Tirumala Jīyar Maṭhas":{"about":["The Pedda (senior) and Chinna (junior) Jīyars of Tirumala come in a line from Rāmānuja. They watch over the customs and worship of the temple."],"rows":[["Pedda Jīyar Maṭha", "Next to Vahana Mandapam, Tirumala"], ["Chinna Jīyar Maṭha", "South Mada Street, Tirumala"], ["Website", "I found no official website"], ["Source", "<a href='https://news.tirumala.org/pontifs-jeeyangars-the-ombudsman-of-tirumala-temple-rituals/' target='_blank' rel='noopener'>TTD News</a>"]]},
+"Maṇavāḷa Māmunigaḷ Jīyar Maṭha":{"about":["Begun by Maṇavāḷa Māmunigaḷ when the people of Śrīvilliputtūr asked him to teach there."],"rows":[["Place", "Srivilliputtur, Tamil Nadu"], ["Website and address", "I found none I could confirm"], ["Source", "<a href='https://en.wikipedia.org/wiki/Sri_Andal_Jeeyar_Mutt_Srivilliputtur' target='_blank' rel='noopener'>Wikipedia</a>"]]}};
 // Pictures from Wikimedia Commons: file, caption, photographer or artist, page, licence, licence page
 const pics = {"Nammāzhvār": ["nammazhvar", "Under the tamarind tree", "Ssriram mt", "https://commons.wikimedia.org/wiki/File:Manavala_mamunigal_03.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
 "Nāthamuni": ["nathamuni", "At Kāṭṭumannārkōyil", "Komandur Elayavalli", "https://commons.wikimedia.org/wiki/File:NathamuniAalavandar.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
@@ -2101,7 +2127,7 @@ window.addEventListener('hashchange', () => who.close());
         add("Sandhyāvandanam › Mantras", name, [te, en, means, act], () => reveal(mantraSteps.open(i, t, te ? at : -1)));
       });
     }));
-    Object.entries(people).forEach(([name, d]) => add("Guru Paramparā", name, [...d.about, ...d.rows.map(r => r.join(": ")), d.hymn || ""],
+    Object.entries(people).forEach(([name, d]) => add("Guru Paramparā", name, [...d.about, ...d.rows.filter(r => r[0] !== "Source").map(r => r.join(": ")), d.hymn || ""],
       () => { view("family"); const b = [...$$("button.who")].find(b => b.textContent === name); b?.scrollIntoView({block: "center"}); b?.click(); }));
     try {
       (await (await fetch("slokas.json")).json()).sections.forEach((s, i) => s.cards.forEach((c, k) =>
@@ -2167,8 +2193,10 @@ window.addEventListener('hashchange', () => who.close());
   let wait;
   ask.oninput = () => { clearTimeout(wait); wait = setTimeout(run, 120); };
   $("#search form").onsubmit = e => { e.preventDefault(); clearTimeout(wait); run(); ask.blur(); };
-  $("#home form").onsubmit = e => { e.preventDefault(); ask.value = $("#home-q").value; $("#home-q").value = ""; scrolled = 0; location.hash = "search"; run(); };
+  // The boxes on Home and in the top bar open the search page with what was typed
+  [["#home form", "#home-q"], ["#topask", "#top-q"]].forEach(([form, box]) => $(form).onsubmit = e => { e.preventDefault(); ask.value = $(box).value; $(box).value = ""; scrolled = 0; out.replaceChildren(); location.hash = "search"; run(); });
   addEventListener("tab", e => { if (e.detail !== "search") return; if (out.children.length) setTimeout(() => $("#main").scrollTop = scrolled); else if (!ask.value) setTimeout(() => ask.focus()); });
+  addEventListener("load", () => setTimeout(() => { if (location.hash === "#search") ask.focus(); }, 50)); // arriving from the practice page
 }
 
 show(false);
