@@ -94,6 +94,20 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 #player button,#player a{background:none;border:0;color:#fff;font-size:.9rem;font-weight:600;padding:0 10px;min-height:44px;display:inline-flex;align-items:center}
 
 /* Tree of teachers */
+#nyasa{max-width:1120px;container-type:inline-size}
+#nyasa>:not(.reader){max-width:640px;margin-left:auto;margin-right:auto}
+.tube{aspect-ratio:16/9;min-height:200px;max-height:42dvh;width:100%;background:#000}
+.tube iframe{display:block;width:100%;height:100%;border:0}
+.follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.follow p{flex:1 1 180px;margin:0;font-size:.95rem;color:var(--soft)}
+.follow .btns{display:flex;gap:8px}
+.follow button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600}
+.follow .main{background:var(--accent);color:var(--on);padding:0 20px}
+#recital .screen{margin-top:0}
+#recital .verse{position:relative;border:2px solid transparent;transition:border-color .2s}
+#recital .verse.now{border-color:var(--gold)}
+#recital .verse p[lang=te]{padding-right:44px}
+.from{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:var(--tint);color:var(--accent);font-size:.85rem}
 #acharyas{max-width:900px;container-type:inline-size}
 .stage{margin-bottom:28px}
 .stage>.lead{margin-top:-6px}
@@ -538,6 +552,15 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 
 <section id="nyasa" data-title="Nyāsa Daśakam" hidden>
 <p class="lead">Ten verses of surrender by Vēdānta Dēśika, spoken to Varadarāja of Kāñcī. <i>Nyāsa</i> means placing: we place ourselves, and the burden of protecting us, at the Lord’s feet. It is commonly recited during daily tiruvārādhanam.</p>
+<div class="reader" id="recital">
+<div class="screen">
+<div class="tube"><div id="recital-video"></div></div>
+<div class="follow">
+<p role="status"></p>
+<div class="btns"></div>
+</div>
+</div>
+<div class="lines">
 <h2>Begin with the taniyan</h2>
 <div class="verse">
 <p lang="te">శ్రీమాన్ వేంకటనాథార్యః కవితార్కికకేసరీ।<br>వేదాంతాచార్యవర్యో మే సన్నిధత్తాం సదా హృది॥</p>
@@ -601,6 +624,10 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <p lang="sa-Latn">kavitārkikasiṃhāya kalyāṇaguṇaśālinē<br>śrīmatē vēṅkaṭēśāya vēdāntaguravē namaḥ</p>
 <p class="mean">Homage to the glorious Vēṅkaṭēśa, teacher of Vēdānta, lion among poets and logicians, full of good qualities.</p>
 </div>
+</div>
+</div>
+<div class="doc"><div class="what"><b>Recital</b><span>Nagai Veeraraghavachariar, Amutham Music, 3:51</span></div>
+<div class="links"><a href="https://www.youtube.com/watch?v=4pG2JfrIU5E" target="_blank" rel="noopener">Open on YouTube</a></div></div>
 <div class="doc"><div class="what"><b>Nyāsa Daśakam</b><span>Sunder Kidambi, prapatti.com</span></div>
 <div class="links"><a href="https://www.prapatti.com/slokas/telugu/desika-stotramaala/nyaasadashakam.pdf" target="_blank" rel="noopener" lang=te aria-label="Nyāsa Daśakam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/desika-stotramaala/nyaasadashakam.pdf" target="_blank" rel="noopener" aria-label="Nyāsa Daśakam, English PDF">English</a></div></div>
 </section>
@@ -935,6 +962,89 @@ if (location.protocol !== "file:") $("#main").addEventListener("click", e => {
   e.preventDefault();
   if (link !== playing) play(link);
 });
+
+// Nyasa Dasakam recital. The verses follow the video. The first time, the listener taps
+// as each verse begins; those times are kept on this device. To give everyone the same
+// times, put them in TIMES (seconds, one per card in page order, null if not recited).
+{
+  const TIMES = null, KEY = "nyasa-times", root = $("#recital");
+  const cards = [...root.querySelectorAll(".verse")], say = root.querySelector(".follow p"), btns = root.querySelector(".btns");
+  const name = i => i === 0 ? "the taniyan" : i === cards.length - 1 ? "the closing verse" : "verse " + i;
+  const ok = t => Array.isArray(t) && t.length === cards.length && t.some(x => x != null);
+  let times = TIMES; try { const t = JSON.parse(store.get(KEY)); if (ok(t)) times = t; } catch {}
+  let marks = null, yt = null, ready = false, cur = -1, timer, asked = false;
+  const button = (label, act, main) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = act; if (main) b.className = "main"; return b; };
+  function light(i){
+    if (i === cur) return; cur = i;
+    cards.forEach((c, n) => { c.classList.toggle("now", n === i); n === i ? c.setAttribute("aria-current", "true") : c.removeAttribute("aria-current"); });
+    if (i < 0) return;
+    const m = $("#main"), v = root.querySelector(".screen").getBoundingClientRect(), c = cards[i].getBoundingClientRect(), side = v.right <= c.left;
+    const top = side ? m.getBoundingClientRect().top + 20 : v.bottom + 10;
+    m.scrollBy({top: c.top - top, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  }
+  function start(from){ stop(); if (ready) { if (from != null) yt.seekTo(from, true); yt.playVideo(); } }
+  function setTimes(){ marks = cards.map(() => null); light(-1); draw(); start(0); }
+  function take(i){ // the listener says verse i begins now; allow for the time it takes to tap
+    marks[i] = Math.max(0, Math.round((yt.getCurrentTime() - .4) * 10) / 10);
+    for (let n = i + 1; n < marks.length; n++) marks[n] = null;
+    light(i); draw();
+    if (i === cards.length - 1) finish();
+  }
+  function finish(){
+    if (!marks) return;
+    if (ok(marks)) { times = marks; store.set(KEY, JSON.stringify(times)); }
+    marks = null; draw();
+  }
+  function draw(){
+    const next = cur + 1;
+    if (marks) {
+      say.textContent = next < cards.length ? `Tap when ${name(next)} begins. If it is not recited, tap ▶ on the verse you hear.` : "";
+      btns.replaceChildren(button("Next verse", () => take(cur + 1), true), button("Cancel", () => { marks = null; light(-1); yt.pauseVideo(); draw(); }));
+    } else if (times) {
+      say.textContent = "The verses follow the recital. Tap ▶ to hear from a verse.";
+      btns.replaceChildren(button("Set again", setTimes));
+      if (times !== TIMES) btns.append(button("Copy timing", async e => {
+        const b = e.currentTarget, t = "Nyasa Dasakam timing: " + JSON.stringify(times);
+        try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { prompt("Copy this:", t); }
+      }));
+    } else {
+      say.textContent = "First time: listen once and tap as each verse begins. After that the page follows by itself.";
+      btns.replaceChildren(button("Set timing", setTimes, true));
+    }
+    btns.querySelectorAll("button").forEach(b => b.disabled = !ready);
+    cards.forEach((c, i) => {
+      const b = c.querySelector(".from");
+      b.hidden = !ready || !(marks || (times && times[i] != null));
+      b.setAttribute("aria-label", marks ? `Now reciting ${name(i)}` : `Play from ${name(i)}`);
+    });
+  }
+  cards.forEach((c, i) => { const b = button("▶", () => marks ? take(i) : start(times[i])); b.className = "from"; c.append(b); });
+  function tick(){
+    if (marks || !times || !ready) return;
+    const t = yt.getCurrentTime(); let i = -1;
+    times.forEach((x, n) => { if (x != null && t >= x) i = n; });
+    light(i);
+  }
+  function load(){
+    if (asked || location.protocol === "file:") return; asked = true;
+    window.onYouTubeIframeAPIReady = () => {
+      yt = new YT.Player("recital-video", {videoId: "4pG2JfrIU5E", width: "100%", height: "100%", playerVars: {playsinline: 1, rel: 0}, events: {
+        onReady: () => { ready = true; draw(); },
+        onError: () => { say.textContent = "The video could not play here. Use Open on YouTube below."; },
+        onStateChange: e => {
+          clearInterval(timer);
+          if (e.data === 1) { stop(); timer = setInterval(tick, 250); tick(); }
+          if (e.data === 0) finish();
+        }
+      }});
+    };
+    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = () => { asked = false; say.textContent = "The video needs an internet connection."; };
+    document.head.append(s);
+  }
+  draw();
+  addEventListener("tab", e => { if (e.detail === "nyasa") load(); else if (ready) yt.pauseVideo(); });
+}
 
 // Aradhana video with slokas. The video has no chanting, so its scenes are shorter than
 // the recitation: it pauses at the end of each step until Next (or play) is pressed.
