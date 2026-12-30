@@ -154,6 +154,10 @@ symbol .n{fill:none}
 .story summary .syms{display:flex;gap:10px;margin-bottom:6px}
 #who-sym .sym{width:72px;height:72px;margin-bottom:6px}
 #who-sym:empty{display:none}
+.face{display:block;width:72px;height:72px;margin:2px auto 8px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--gold);background:var(--card)}
+#who-pic{margin:0 0 14px;border-radius:0;background:none;overflow:visible}
+#who-pic img{width:auto;max-width:calc(100% - 56px);max-height:min(300px,38vh);border-radius:14px}
+#who-pic figcaption{padding:6px 0 0;font-size:.8rem;color:var(--soft)}
 .views{max-width:420px}
 #stories{max-width:640px}
 .story{scroll-margin-top:12px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
@@ -539,13 +543,13 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div class="stage"><h2>3. The ācāryas, up to Rāmānuja</h2>
 <p class="lead">The same for every Srivaishnava.</p>
 <ol class="chain ">
-<li class="link"><b><button type="button" class="who">Nammāzhvār</button></b><span lang="te">నమ్మాళ్వార్</span><small>Śaṭhakōpa. Long after his time, he taught Nāthamuni in a yogic vision.</small></li>
-<li class="gap"><b><button type="button" class="who">Nāthamuni</button></b><span lang="te">నాథమునులు</span><small>Recovered and arranged the 4,000 hymns</small></li>
-<li class=""><b><button type="button" class="who">Uyyakkoṇḍār</button></b><span lang="te">ఉయ్యక్కొండార్</span><small>Puṇḍarīkākṣa</small></li>
+<li class="link"><img class="face" src="images/nammazhvar.webp" alt="" loading="lazy" width="72" height="72"><b><button type="button" class="who">Nammāzhvār</button></b><span lang="te">నమ్మాళ్వార్</span><small>Śaṭhakōpa. Long after his time, he taught Nāthamuni in a yogic vision.</small></li>
+<li class="gap"><img class="face" src="images/nathamuni.webp" alt="" loading="lazy" width="72" height="72"><b><button type="button" class="who">Nāthamuni</button></b><span lang="te">నాథమునులు</span><small>Recovered and arranged the 4,000 hymns</small></li>
+<li class=""><img class="face" src="images/uyyakkondar.webp" alt="" loading="lazy" width="72" height="72"><b><button type="button" class="who">Uyyakkoṇḍār</button></b><span lang="te">ఉయ్యక్కొండార్</span><small>Puṇḍarīkākṣa</small></li>
 <li class=""><b><button type="button" class="who">Maṇakkāl Nambi</button></b><span lang="te">మణక్కాల్ నంబి</span><small>Rāma Miśra</small></li>
-<li class=""><b><button type="button" class="who">Āḷavandār</button></b><span lang="te">ఆళవందార్</span><small>Yāmunācārya, Nāthamuni’s grandson</small></li>
+<li class=""><img class="face" src="images/alavandar.webp" alt="" loading="lazy" width="72" height="72"><b><button type="button" class="who">Āḷavandār</button></b><span lang="te">ఆళవందార్</span><small>Yāmunācārya, Nāthamuni’s grandson</small></li>
 <li class=""><b><button type="button" class="who">Periya Nambi</button></b><span lang="te">పెరియ నంబి</span><small>Mahāpūrṇa</small></li>
-<li class="top"><b><button type="button" class="who">Rāmānuja</button></b><span lang="te">శ్రీ రామానుజులు</span><small>1017–1137. Emperumānār, Bhāṣyakāra</small></li>
+<li class="top"><img class="face" src="images/ramanuja.webp" alt="" loading="lazy" width="72" height="72"><b><button type="button" class="who">Rāmānuja</button></b><span lang="te">శ్రీ రామానుజులు</span><small>1017–1137. Emperumānār, Bhāṣyakāra</small></li>
 </ol>
 </div>
 <div class="stage"><h2>4. After Rāmānuja, two branches</h2>
@@ -569,7 +573,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </div>
 <ol class="chain ">
 <li class="join"><b><button type="button" class="who">Kiḍāmbi Appuḷḷār</button></b><span lang="te">కిడాంబి అప్పుళ్ళార్</span><small>Both lines meet in him. Deśika’s uncle and teacher</small></li>
-<li class="top"><b><button type="button" class="who">Vēdānta Dēśika</button></b><span lang="te">శ్రీ వేదాంత దేశికులు</span><small>1268–1369</small></li>
+<li class="top"><img class="face" src="images/desika.webp" alt="" loading="lazy" width="72" height="72"><b><button type="button" class="who">Vēdānta Dēśika</button></b><span lang="te">శ్రీ వేదాంత దేశికులు</span><small>1268–1369</small></li>
 <li class=""><b><button type="button" class="who">Nainārācārya</button></b><span lang="te">నైనారాచార్య</span><small>Kumāra Varadācārya, his son</small></li>
 <li class=""><b><button type="button" class="who">Brahmatantra Svatantra Jīyar</button></b><span lang="te">బ్రహ్మతంత్ర స్వతంత్ర జీయర్</span></li>
 </ol>
@@ -589,7 +593,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li class=""><b><button type="button" class="who">Vaḍakku Tiruvīdhi Piḷḷai</button></b><span lang="te">వడక్కు తిరువీధి పిళ్ళై</span></li>
 <li class=""><b><button type="button" class="who">Piḷḷai Lōkācārya</button></b><span lang="te">పిళ్ళై లోకాచార్య</span></li>
 <li class=""><b><button type="button" class="who">Tiruvāymozhi Piḷḷai</button></b><span lang="te">తిరువాయ్‌మొళి పిళ్ళై</span></li>
-<li class="top"><b><button type="button" class="who">Maṇavāḷa Māmunigaḷ</button></b><span lang="te">మణవాళ మామునులు</span><small>1370–1443</small></li>
+<li class="top"><img class="face" src="images/mamunigal.webp" alt="" loading="lazy" width="72" height="72"><b><button type="button" class="who">Maṇavāḷa Māmunigaḷ</button></b><span lang="te">మణవాళ మామునులు</span><small>1370–1443</small></li>
 </ol>
 </div>
 </div>
@@ -686,7 +690,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </div>
 <dialog id="who" aria-labelledby="who-name">
 <button type="button" class="shut" aria-label="Close">✕</button>
-<div id="who-sym"></div><h2 id="who-name"></h2><p id="who-te" lang="te"></p>
+<figure id="who-pic" hidden></figure><div id="who-sym"></div><h2 id="who-name"></h2><p id="who-te" lang="te"></p>
 <div id="who-body"></div>
 </dialog>
 </section>
@@ -889,6 +893,14 @@ const people = {"Śrīman Nārāyaṇa":{"about":["The first ācārya. Every Sri
 "Piḷḷai Lōkācārya":{"about":["The leading early teacher of the Teṅgalai tradition. During the Muslim invasion he carried Śrīraṅgam’s Namperumāḷ to safety, while Dēśika saved the Śrutaprakāśikā. Lists give different dates for him."],"rows":[["Birthplace","Śrīraṅgam"],["Month and star","Aippasi (Oct–Nov), Śravaṇam (one list says Āvaṇi, Rōhiṇī)"],["Teacher","Vaḍakku Tiruvīdhi Piḷḷai"],["Works","Mumukṣuppaḍi, Tattva Trayam, Śrīvacana Bhūṣaṇam; 18 rahasya works in all"]]},
 "Tiruvāymozhi Piḷḷai":{"about":["He gave his life to Nammāzhvār and the Tiruvāymozhi, and rebuilt worship at Āzhvār Tirunagari."],"rows":[["Birthplace","Kuntīnagaram, Pāṇḍya country"],["Month and star","Vaikāsi (May–Jun), Viśākhā"],["Also called","Śrīśailēśa"],["Teacher","Piḷḷai Lōkācārya"],["Works","Svāpadēśam on Periyāzhvār Tirumozhi"]]},
 "Maṇavāḷa Māmunigaḷ":{"about":["Honoured by Teṅgalais as Rāmānuja come again. He taught the Īḍu before Raṅganātha for ten months, and tradition says the Lord then took him as his own ācārya."],"rows":[["Birthplace","Āzhvār Tirunagari"],["Month and star","Aippasi (Oct–Nov), Mūlā"],["Also called","Ramyajāmātṛ Muni, Periya Jīyar"],["Teacher","Tiruvāymozhi Piḷḷai"],["Works","Upadēśa Ratnamālai, Yatirāja Viṃśati and commentaries"]]}};
+// Pictures from Wikimedia Commons: file, caption, photographer or artist, page, licence, licence page
+const pics = {"Nammāzhvār": ["nammazhvar", "Under the tamarind tree", "Ssriram mt", "https://commons.wikimedia.org/wiki/File:Manavala_mamunigal_03.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+"Nāthamuni": ["nathamuni", "At Kāṭṭumannārkōyil", "Komandur Elayavalli", "https://commons.wikimedia.org/wiki/File:NathamuniAalavandar.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+"Uyyakkoṇḍār": ["uyyakkondar", "Temple sculpture", "Ssriram mt", "https://commons.wikimedia.org/wiki/File:Manavala_mamunigal_07.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+"Āḷavandār": ["alavandar", "At Kāṭṭumannārkōyil", "Komandur Elayavalli", "https://commons.wikimedia.org/wiki/File:Aalavandar.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+"Rāmānuja": ["ramanuja", "At the Śrīraṅgam temple", "Todayindian", "https://commons.wikimedia.org/wiki/File:Shri_Ramanujar_pics_2.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"],
+"Vēdānta Dēśika": ["desika", "Painting", "N. Desikacharya", "https://commons.wikimedia.org/wiki/File:Srimad_Vedanta_Desika_Swami.jpg", "public domain", ""],
+"Maṇavāḷa Māmunigaḷ": ["mamunigal", "At Narayana Tirumala", "Rajasekhar1961", "https://commons.wikimedia.org/wiki/File:NarayanaTirumala3.JPG", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]};
 const symbols = {"Poygai Āzhvār": "conch", "Bhūtattāzhvār": "mace", "Pēyāzhvār": "sword", "Tirumazhisai Āzhvār": "discus", "Nammāzhvār": "staff", "Madhurakavi Āzhvār": "garuda", "Kulaśēkhara Āzhvār": "gem", "Periyāzhvār": "garuda", "Āṇḍāḷ": "lotus", "Toṇḍaraḍippoḍi Āzhvār": "garland", "Tiruppāṇ Āzhvār": "srivatsa", "Tirumaṅgai Āzhvār": "bow"};
 const tales = {"Poygai Āzhvār": "three", "Bhūtattāzhvār": "three", "Pēyāzhvār": "three", "Tirumazhisai Āzhvār": "mazhisai", "Nammāzhvār": "namm", "Madhurakavi Āzhvār": "madhura", "Kulaśēkhara Āzhvār": "kula", "Periyāzhvār": "periya", "Āṇḍāḷ": "andal", "Toṇḍaraḍippoḍi Āzhvār": "tondar", "Tiruppāṇ Āzhvār": "pan", "Tirumaṅgai Āzhvār": "mangai"};
 // The Divya Prabandham story is written once, in the Nityānusandhānam tab, and shown here too
@@ -904,6 +916,9 @@ const who = document.getElementById('who');
 document.querySelectorAll('button.who').forEach(b => b.addEventListener('click', () => {
   const d = people[b.textContent], te = b.closest('li').querySelector('[lang=te]');
   document.getElementById('who-name').textContent = b.textContent;
+  const pic = pics[b.textContent], box = document.getElementById('who-pic');
+  box.hidden = !pic;
+  box.innerHTML = pic ? `<img src="images/${pic[0]}.webp" alt="${b.textContent}"><figcaption>${pic[1]}. By <a href="${pic[3]}" target="_blank" rel="noopener">${pic[2]}</a>, ${pic[5] ? `<a href="${pic[5]}" target="_blank" rel="noopener">${pic[4]}</a>, resized` : pic[4]}</figcaption>` : '';
   const sym = symbols[b.textContent];
   document.getElementById('who-sym').innerHTML = sym ? `<svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${sym}"/></svg>` : '';
   document.getElementById('who-te').textContent = te ? te.textContent : '';
@@ -920,7 +935,7 @@ who.addEventListener('click', e => {
     const s = document.getElementById('s-' + t.dataset.tale);
     s.open = true; s.firstElementChild.focus({preventScroll: true}); s.scrollIntoView();
   }
-  if (e.target === who || e.target.closest('.shut, a')) who.close(); });
+  if (e.target === who || e.target.closest('.shut, a[href^="#"]')) who.close(); });
 window.addEventListener('hashchange', () => who.close());
 
 show(false);
