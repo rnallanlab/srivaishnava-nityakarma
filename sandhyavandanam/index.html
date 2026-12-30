@@ -412,6 +412,7 @@ body.menu header{z-index:36}
 .lyric .sa,.lyric .sa.tel,.lyric .sa.dev,.lyric .sa.kan,.lyric .sa.tam,.lyric .sa.iast{font-family:"Kohinoor Telugu","Kohinoor Devanagari","Noto Sans Telugu","Avenir Next",sans-serif;font-size:1.25rem;line-height:1.7}
 .lyric .ro{font:1rem/1.5 "Avenir Next","Segoe UI",Roboto,sans-serif;color:var(--ink)}
 .lyric .me{font-size:.95rem}
+@media(min-width:800px) and (max-width:1099px){.layout{max-width:none!important;padding:14px!important}}
 @media(min-width:1100px) and (max-width:1439px){.layout{grid-template-columns:240px minmax(0,1fr)}}
 @media(max-width:1099px){
 .layout{max-width:672px;padding:14px 16px 12px;gap:14px}
@@ -430,7 +431,8 @@ body.menu header{z-index:36}
 }
 @media(max-width:1099px){
 .dock-modes button.active{box-shadow:none}
-.chapter{font-size:.95rem;height:42px}
+.chapters{padding:0;scroll-snap-type:none}
+.chapter{font-size:.95rem;height:42px;flex:0 0 auto;max-width:220px;padding:0 16px}
 }
 @media(min-width:800px){
 #menu,body.menu::after{display:none}
@@ -439,7 +441,7 @@ header{padding:16px 28px}
 #nav,body.menu #nav{display:flex;flex-direction:column;gap:4px;left:0;right:auto;top:0;bottom:0;width:244px;max-height:none;padding:0 12px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none}
 #nav .home{display:block;font-weight:700;font-size:1.1rem;color:var(--accent);padding:16px 12px}
 .dock{left:244px}
-.dock-row{max-width:640px;margin-inline:auto}
+.dock{padding-inline:14px}
 }
 </style>
 </head>
@@ -610,7 +612,7 @@ header{padding:16px 28px}
 
 <footer class="dock" role="navigation" aria-label="Step and time selector">
   <div class="dock-row">
-    <div class="chapters" id="chapters" aria-label="Chapters, swipe to change"></div>
+    <div class="chapters" id="chapters" aria-label="Steps"></div>
   </div>
   <div class="dock-row">
     <div class="dock-modes" id="mobileModes">
@@ -1311,32 +1313,12 @@ $('steps').addEventListener('click',e=>{
   const b=e.target.closest('[data-step]');
   if(b)goStep(Number(b.dataset.step));
 });
-// Chapter strip: tap a chapter, or slide and let one settle in the middle
-(()=>{
-  const strip=$('chapters');
-  let byUser=false, touching=false, timer;
-  const settle=()=>{
-    clearTimeout(timer);
-    timer=setTimeout(()=>{
-      if(!byUser||touching)return;
-      byUser=false;
-      const mid=strip.scrollLeft+strip.clientWidth/2;
-      const gap=c=>Math.abs(c.offsetLeft+c.offsetWidth/2-mid);
-      const best=[...strip.children].reduce((a,b)=>gap(b)<gap(a)?b:a);
-      const i=Number(best.dataset.step);
-      if(i!==S.i)goStep(i);
-    },160);
-  };
-  strip.addEventListener('touchstart',()=>{byUser=touching=true;clearTimeout(timer);},{passive:true});
-  ['touchend','touchcancel'].forEach(ev=>strip.addEventListener(ev,()=>{touching=false;settle();},{passive:true}));
-  strip.addEventListener('wheel',()=>{byUser=true;},{passive:true});
-  strip.addEventListener('scroll',settle,{passive:true});
-  strip.addEventListener('click',e=>{
-    const b=e.target.closest('[data-step]');
-    if(b){byUser=false;goStep(Number(b.dataset.step));}
-  });
-  window.addEventListener('resize',centerChapter);
-})();
+// Chapter strip: slide to browse, tap to choose
+$('chapters').addEventListener('click',e=>{
+  const b=e.target.closest('[data-step]');
+  if(b)goStep(Number(b.dataset.step));
+});
+window.addEventListener('resize',centerChapter);
 $('prevBtn').addEventListener('click',()=>goStep(S.i-1));
 $('nextBtn').addEventListener('click',()=>{S.done[S.i]=1;goStep(S.i<steps.length-1?S.i+1:0);});
 
