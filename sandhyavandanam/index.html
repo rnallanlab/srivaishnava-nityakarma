@@ -448,12 +448,14 @@ header{padding:16px 28px}
 .dock{padding-inline:14px}
 }
 /* All lines on a phone: the picture stays under the header and the lines scroll below it */
-@media(max-width:1099px) and (min-height:560px){
-.all-lines .center{overflow:clip}
+@media(max-width:1099px) and (orientation:portrait){
+.all-lines .center{overflow:visible}
 .all-lines .centerhead{position:relative;z-index:6}
+.all-lines .demo{position:-webkit-sticky}
 .all-lines .demo{position:sticky;top:calc(var(--head,62px) + 10px);z-index:5;box-shadow:0 -2px 0 12px var(--card)}
 .all-lines .lyric{scroll-margin:calc(var(--head,62px) + var(--pic,200px) + 28px) 0 calc(var(--dock,110px) + 10px)}
 }
+@media(max-width:1099px) and (orientation:portrait) and (max-height:520px){.all-lines .demo-media{height:118px;min-height:0}}
 </style>
 </head>
 <body>
