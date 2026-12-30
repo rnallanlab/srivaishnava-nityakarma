@@ -39,7 +39,6 @@ h1{flex:1;min-width:0;font-size:1.3rem;line-height:1.25;margin:0;outline:0;white
 @media(max-width:480px){header:has(.lang:not([hidden])) h1{font-size:1rem}header:has(.lang:not([hidden])){gap:8px;padding-inline:16px}.lang button{min-width:34px}}
 @media(max-width:380px){header:has(.lang:not([hidden])) h1{font-size:min(.92rem,3.75vw)}}
 .topask{display:flex;align-items:center;width:260px;flex:none;margin:-6px 0;border-radius:12px;background:rgb(255 255 255/.16)}
-.topask[hidden]{display:none}
 .topask:focus-within{outline:2px solid #fff}
 .topask input{flex:1;min-width:0;height:46px;padding:0 0 0 14px;border:0;outline:0;background:none;color:#fff;font:inherit;font-size:1rem}
 .topask input::placeholder{color:rgb(255 255 255/.85)}
@@ -47,8 +46,10 @@ h1{flex:1;min-width:0;font-size:1.3rem;line-height:1.25;margin:0;outline:0;white
 .topask button{display:grid;place-items:center;width:42px;height:46px;flex:none;border:0;background:none;color:#fff}
 .topask svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 /* On phones the box takes the place of the title, which the breadcrumb shows */
-@media(max-width:640px){.topask{flex:1;width:auto;min-width:0}header:has(.topask:not([hidden])) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:640px){.topask{flex:1;width:auto;min-width:0}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Home */
+.sitename{display:none;margin:0 0 14px;font-size:1.25rem;font-weight:700;text-align:center;color:var(--accent)}
+@media(max-width:640px){.sitename{display:block}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:28px}
 .tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:16px 8px;background:var(--card);border-radius:16px;font-weight:600;font-size:.95rem;text-align:center;color:var(--ink)}
 .tiles a:hover{background:var(--tint)}
@@ -272,17 +273,12 @@ symbol .n{fill:none}
 .crumbs{flex-wrap:nowrap;white-space:nowrap}
 .crumbs a{flex:none}.crumbs span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:400px){.crumbs{font-size:.82rem;column-gap:6px}.crumbs>*+*::before{margin-right:6px}}
-.askbox svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.askbox{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:0 6px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--soft)}
-.askbox:focus-within{outline:2px solid var(--accent);outline-offset:1px}
-.askbox input{flex:1;min-width:0;height:50px;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:1rem}
-.askbox button{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:10px;background:none;color:var(--accent)}
 .found{list-style:none;margin:0;padding:0}
 .found button{display:block;width:100%;margin-bottom:10px;padding:14px 16px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .found button:hover{background:var(--tint)}
 .found b{display:block}.found small{color:var(--soft)}
 .found p{margin:6px 0 0;line-height:1.5;overflow-wrap:anywhere}
-.found mark,.askbox mark{background:var(--tint);color:var(--accent);font-weight:700;border-radius:4px}
+.found mark{background:var(--tint);color:var(--accent);font-weight:700;border-radius:4px}
 .hit{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
 .crumbs{max-width:640px;margin:-12px auto 4px}
 .switch{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:14px}
@@ -388,7 +384,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <body>
 <header><a class="homebtn" href="#home" aria-label="Home"><picture><source media="(min-width:800px)" srcset="images/home-wide.webp" width="90" height="36"><img src="images/home.webp" alt="" width="36" height="36"></picture></a>
 <h1 id="title" tabindex="-1">Śrīvaiṣṇava Nityakarma</h1>
-<form class="topask" id="topask" role="search" hidden><input id="top-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search this website" placeholder="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></form>
+<form class="topask" id="topask" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search this website" placeholder="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></form>
 <div class="lang" id="lang" role="group" aria-label="Show the verses in" hidden><button type="button" data-script="te" lang="te" aria-label="Telugu">తె<span>లుగు</span></button><button type="button" data-script="en" aria-label="English">En<span>glish</span></button></div>
 <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <nav id="nav" aria-label="Practices">
@@ -410,14 +406,13 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <main id="main" tabindex="-1">
 <div class="crumbs" id="crumbs" role="navigation" aria-label="Breadcrumb" hidden></div>
 <section id="search" data-title="Search" hidden>
-<form class="askbox" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search this website" placeholder="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></form>
 <p class="lead">Search in English letters or Telugu. You can leave out the accents: “azhwar” finds Āzhvār.</p>
 <p id="found-count" role="status"></p>
 <ul class="found" id="found"></ul>
 </section>
 <!-- One <section> per tab. To add a video, copy an <li> inside a list. -->
 <section id="home" data-title="Śrīvaiṣṇava Nityakarma" hidden>
-<form class="askbox" role="search"><input id="home-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search this website" placeholder="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></form>
+<p class="sitename" aria-hidden="true">Śrīvaiṣṇava Nityakarma</p>
 <div class="tiles"></div>
 <div class="credits">
 <h2>Please read: only for my personal use</h2>
@@ -1626,7 +1621,6 @@ function show(moveFocus){
   sections.forEach(s => s.hidden = s !== cur);
   $$("nav a").forEach(a => a.hash === "#" + (cur.dataset.nav || cur.id) ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("#title").textContent = cur.dataset.title;
-  $("#topask").hidden = cur.id === "home" || cur.id === "search"; // these have their own search box
   $("#lang").hidden = cur.id === "home" || cur.id === "search"; // nothing to choose there
   // Breadcrumb: Home › page › sub-page
   const trail = [["Home", "#home"], ...pageName(cur).map((name, i) => [name, i ? "" : "#" + (cur.dataset.nav || cur.id)])];
@@ -2191,10 +2185,12 @@ window.addEventListener('hashchange', () => who.close());
     }));
   }
   let wait;
-  ask.oninput = () => { clearTimeout(wait); wait = setTimeout(run, 120); };
-  $("#search form").onsubmit = e => { e.preventDefault(); clearTimeout(wait); run(); ask.blur(); };
-  // The boxes on Home and in the top bar open the search page with what was typed
-  [["#home form", "#home-q"], ["#topask", "#top-q"]].forEach(([form, box]) => $(form).onsubmit = e => { e.preventDefault(); ask.value = $(box).value; $(box).value = ""; scrolled = 0; out.replaceChildren(); location.hash = "search"; run(); });
+  ask.oninput = () => { clearTimeout(wait); if (!$("#search").hidden) wait = setTimeout(run, 120); }; // elsewhere, on Enter
+  $("#topask").onsubmit = e => {
+    e.preventDefault(); clearTimeout(wait);
+    if ($("#search").hidden) { scrolled = 0; out.replaceChildren(); location.hash = "search"; }
+    run(); if (ask.value) ask.blur();
+  };
   addEventListener("tab", e => { if (e.detail !== "search") return; if (out.children.length) setTimeout(() => $("#main").scrollTop = scrolled); else if (!ask.value) setTimeout(() => ask.focus()); });
   addEventListener("load", () => setTimeout(() => { if (location.hash === "#search") ask.focus(); }, 50)); // arriving from the practice page
 }
