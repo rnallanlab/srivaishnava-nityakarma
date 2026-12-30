@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vedic Practice</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0b4f44">
+<style>
+:root{color-scheme:light dark;--bg:#eef4f1;--card:#fff;--ink:#12302b;--soft:#4c655f;--line:#d3e0db;--accent:#0b6455;--on:#fff;--tint:#d9ebe5;--bar:#0b4f44;--gold:#f2b51d}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1b18;--card:#142b27;--ink:#e6f1ed;--soft:#a3bcb5;--line:#28463f;--accent:#7fd6c2;--on:#08231e;--tint:#1f423b;--bar:#0f2e29}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:grid;height:100dvh;grid-template:"head" auto "player" auto "main" minmax(0,1fr) / minmax(0,1fr);background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",Roboto,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[lang=te]{font-family:"Kohinoor Telugu","Noto Sans Telugu",sans-serif}
+
+header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:6;background:var(--bar);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
+h1{font-size:1.3rem;line-height:1.25;margin:0;outline:0}
+/* Menu: drops down from the top-right button; a side list on wide windows */
+#menu{display:grid;place-items:center;width:46px;height:46px;margin:-6px -8px -6px 0;flex:none;border:0;border-radius:12px;background:none;color:#fff}
+#menu:hover,#menu[aria-expanded=true]{background:rgb(255 255 255/.16)}
+nav{display:none;grid-area:2/1/-1/-1;align-self:start;justify-self:end;z-index:5;width:250px;max-width:calc(100vw - 20px);max-height:calc(100% - 20px);overflow-y:auto;margin:8px 10px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgb(0 0 0/.28)}
+body.menu nav{display:block}
+body.menu::after{content:"";position:fixed;inset:0;z-index:4;background:rgb(0 0 0/.35)}
+nav a{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;color:var(--soft);font-weight:600}
+nav a:hover{background:var(--bg)}
+nav a[aria-current]{background:var(--tint);color:var(--accent)}
+nav svg,#menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#menu svg{stroke-width:2.2}
+.brand{display:none}
+
+main{grid-area:main;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px calc(28px + env(safe-area-inset-bottom));outline:0}
+section{max-width:640px;margin:0 auto}
+h2{font-size:1.1rem;margin:28px 0 10px}
+h2:first-child{margin-top:0}
+section{scroll-margin-top:60px}
+.lead{margin:0 0 14px;color:var(--soft)}
+
+.verse{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px}
+.verse p{margin:0 0 12px}.verse p:last-child{margin:0}
+.verse [lang=te]{font-size:1.25rem;line-height:1.7}
+.big{padding:24px 20px}.big [lang=te]{font-size:1.5rem}
+.mean{color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+
+.list{list-style:none;margin:0 0 14px;padding:0;background:var(--card);border-radius:16px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.video{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;min-height:68px}
+.video:hover{background:var(--tint)}
+.video:focus-visible{outline-offset:-3px}
+.video img{flex:none;width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--line)}
+.what{flex:1;min-width:0}
+.what b{display:block;line-height:1.3}
+.what span{color:var(--soft);font-size:.9rem}
+.len{flex:none;color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
+.video[aria-current]{background:var(--tint)}
+.video[aria-current] .len{color:var(--accent);font-weight:600}
+
+.doc{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px}
+.links{display:flex;gap:10px;margin-top:12px}
+.links a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600}
+
+figure{margin:0 0 14px;background:var(--card);border-radius:16px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:14px 16px;color:var(--soft);font-size:.95rem}
+figcaption b{display:block;color:var(--ink);font-size:1.05rem}
+
+/* Video on one side, slokas on the other; stacked when there is no room */
+#aradhanam{max-width:1120px;container-type:inline-size}
+#aradhanam>:not(.reader){max-width:640px;margin-left:auto;margin-right:auto}
+.screen{position:sticky;top:-18px;z-index:2;background:var(--bg);margin:-18px -16px 12px;padding-bottom:4px}
+#film{display:block;width:100%;aspect-ratio:16/9;background:#f0e2c4}
+.wait{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;color:var(--soft);font-size:.95rem}
+.wait input{width:20px;height:20px;accent-color:var(--accent)}
+.jump span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.jump select{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;margin-bottom:12px}
+#slokas{background:var(--card);border-radius:16px;padding:20px;outline:0}
+#slokas h3{margin:0;font-size:1.45rem;line-height:1.5}
+#slokas h3+p{margin:0 0 16px;color:var(--soft)}
+#slokas h4{margin:20px 0 6px;font-size:1rem;color:var(--accent)}
+#slokas .card{margin:0 0 16px;font-size:1.25rem;line-height:1.75;overflow-wrap:break-word}
+#slokas .card:last-child{margin:0}
+#slokas .card span{display:block}
+
+#player{grid-area:player;background:#000;color:#fff}
+#player iframe{display:block;width:100%;aspect-ratio:16/9;max-height:42dvh;border:0}
+#player div{display:flex;align-items:center;gap:4px;background:var(--bar);border-top:1px solid #ffffff22;padding:2px 8px 2px 16px}
+#player b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#player button,#player a{background:none;border:0;color:#fff;font-size:.9rem;font-weight:600;padding:0 10px;min-height:44px;display:inline-flex;align-items:center}
+
+/* Tree of teachers */
+#acharyas{max-width:900px;container-type:inline-size}
+.stage{margin-bottom:28px}
+.stage>.lead{margin-top:-6px}
+.chain,.azhvars,.houses{list-style:none;margin:0;padding:0}
+.chain li{position:relative;max-width:340px;margin:0 auto 22px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center}
+.chain li:last-child{margin-bottom:0}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:50%;top:100%;height:23px;border-left:2px solid var(--accent)}
+.chain b,.azhvars b,.houses b{display:block;line-height:1.3}
+.chain [lang=te],.azhvars [lang=te]{display:block;font-size:.95rem;line-height:1.5}
+.chain small,.azhvars small,.houses small{display:block;color:var(--soft);font-size:.85rem;line-height:1.4}
+.chain .top{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.chain .top small{color:inherit}
+.chain .link:not(:last-child)::after{border-left-style:dashed}
+.chain .link,.azhvars .link,.k.link{border:2px solid var(--gold)}
+.azhvars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.azhvars li{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.azhvars .h,.k.h{background:var(--tint)}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 0;color:var(--soft);font-size:.9rem}
+.k{width:18px;height:18px;border-radius:5px}.key span{display:flex;align-items:center;gap:8px;margin-right:10px}
+.branch{border:1px solid var(--line);border-radius:18px;padding:16px 12px;margin-bottom:16px}
+.branch.mine{border:2px solid var(--accent)}
+.branch h3{margin:0 0 14px;text-align:center;font-size:1.15rem}
+.branch h3 em{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:99px;background:var(--accent);color:var(--on);font-style:normal;font-size:.8rem;vertical-align:2px}
+.branch h4{margin:0 0 8px;text-align:center;font-size:.9rem;color:var(--accent)}
+.paths{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:42px}
+.paths>div{display:flex;flex-direction:column}
+.paths .chain{flex:1;display:flex;flex-direction:column}
+.paths .chain li{width:100%;padding:10px 6px;flex:1;display:flex;flex-direction:column;justify-content:center;overflow-wrap:break-word}
+.paths .chain li:last-child::after{content:"";position:absolute;left:50%;top:100%;height:21px;border-left:2px solid var(--accent)}
+.paths::before{content:"";position:absolute;left:calc(25% - 3px);right:calc(25% - 5px);bottom:20px;border-top:2px solid var(--accent)}
+.paths::after{content:"";position:absolute;left:50%;bottom:0;height:20px;border-left:2px solid var(--accent)}
+.branch .now{margin:24px 0 8px}
+.houses{display:grid;gap:10px}
+.houses li{padding:10px 14px;border-radius:14px;background:var(--tint);text-align:center}
+.tree details{padding:4px 18px}
+.tree summary{padding:12px 0;font-weight:600;color:var(--accent);cursor:pointer}
+.tree details p:last-child{margin-bottom:14px}
+
+.who{all:unset;cursor:pointer}
+.who::after{content:"";position:absolute;inset:0;border-radius:14px}
+.who:focus-visible::after{outline:3px solid var(--gold);outline-offset:2px}
+.azhvars li,.houses li{position:relative}
+@media(hover:hover){.tree li:hover{border-color:var(--accent)}}
+#who{box-sizing:border-box;width:min(520px,calc(100vw - 24px));max-height:85vh;max-height:85dvh;overflow:auto;padding:22px 20px;border:0;border-radius:20px;background:var(--card);color:var(--ink)}
+#who::backdrop{background:rgba(0,0,0,.5)}
+#who h2{margin:0 48px 0 0;font-size:1.35rem;line-height:1.25}
+#who-te{margin:2px 0 14px;color:var(--accent);font-size:1.1rem}
+#who-body p{margin:0 0 12px;line-height:1.55}
+#who dl{margin:16px 0 0}
+#who dl div{padding:9px 0;border-top:1px solid var(--line)}
+#who dt{color:var(--soft);font-size:.85rem}
+#who dd{margin:0;line-height:1.45}
+#who .shut{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);font-size:1rem;cursor:pointer}
+.sym{width:40px;height:40px;flex:none;color:var(--accent);fill:color-mix(in srgb,var(--gold) 45%,var(--card));stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+symbol .n{fill:none}
+.of{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.of i{font-style:normal;font-size:.85rem;line-height:1.2;color:var(--soft)}
+.story summary .syms{display:flex;gap:10px;margin-bottom:6px}
+#who-sym .sym{width:72px;height:72px;margin-bottom:6px}
+#who-sym:empty{display:none}
+.views{max-width:420px}
+#stories{max-width:640px}
+.story{scroll-margin-top:12px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.story summary{position:relative;list-style:none;padding-right:32px!important;color:var(--ink)!important;font-weight:400!important}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:"";position:absolute;right:6px;top:24px;width:9px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.story[open] summary::after{transform:rotate(225deg);top:28px}
+.story summary b,.story summary span,.story summary small{display:block;line-height:1.4}
+.story summary b{font-size:1.1rem}
+.story summary span{font-size:.95rem;color:var(--accent)}
+.story summary small{font-size:.95rem;color:var(--soft)}
+.story p{line-height:1.6}
+.parts{list-style:none;margin:0 0 14px;padding:0}
+.parts li{padding:9px 0;border-top:1px solid var(--line);line-height:1.45}
+.parts b{display:block}
+.story .lesson{padding:12px 14px;border-radius:12px;background:var(--tint)}
+.lesson b{display:block;font-size:.85rem;color:var(--accent)}
+#who .tale{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-weight:600;cursor:pointer}
+.switch{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:14px}
+.switch button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:600;color:var(--soft)}
+.switch [aria-pressed=true]{background:var(--card);color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{background:var(--card);border-radius:16px;padding:20px}
+.steps li>b{display:block;font-size:1.2rem;line-height:1.3;margin-bottom:6px;outline:0}
+.steps p{margin:0 0 12px}
+.steps .do{color:var(--soft);margin-bottom:18px}
+.steps em{font-style:normal;font-weight:600;color:var(--accent)}
+.steps [lang=te]{font-size:1.25rem;line-height:1.7;margin-bottom:6px}
+.steps li>span{display:block;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.breaths{margin-top:14px;border-top:1px solid var(--line)}
+.breaths summary{padding:12px 0;font-weight:600;color:var(--accent);cursor:pointer}
+.breaths dl{margin:0}.breaths dt{font-weight:600}.breaths dt span{font-weight:400;color:var(--soft)}.breaths dd{margin:0 0 10px}
+.guide{margin-bottom:14px}
+.steps p{overflow-wrap:break-word}
+/* Vedic accents, drawn here because the Telugu font has no glyphs for them */
+.lo,.hi,.hh{font-style:normal;position:relative}
+.lo::after,.hi::after,.hh::after{content:"";position:absolute;left:50%;pointer-events:none}
+.lo::after{bottom:-.12em;width:.5em;margin-left:-.25em;border-top:2px solid}
+.hi::after,.hh::after{top:-.08em;height:.26em;border-left:2px solid}
+.hh::after{width:3px;margin-left:-3px;border-right:2px solid}
+.steps p:has(.lo){line-height:2.1}
+.stepper{display:flex;align-items:center;gap:12px;padding:14px 0}
+.stepper span{flex:1;text-align:center;color:var(--soft);font-size:.95rem}
+.stepper button{min-height:50px;min-width:104px;padding:0 18px;border-radius:14px;border:0;background:var(--tint);color:var(--accent);font-weight:600}
+.stepper .main{background:var(--accent);color:var(--on)}
+.stepper button:disabled{visibility:hidden}
+
+@media(min-width:800px){
+body{grid-template:"nav head" auto "nav player" auto "nav main" minmax(0,1fr) / 244px minmax(0,1fr)}
+#menu,body.menu::after{display:none}
+nav,body.menu nav{grid-area:nav;display:flex;flex-direction:column;gap:4px;align-self:stretch;justify-self:stretch;width:auto;max-height:none;margin:0;padding:0 12px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none}
+.brand{display:block;font-weight:700;font-size:1.1rem;color:var(--accent);padding:16px 12px}
+header{padding:16px 28px}
+main{padding:26px 28px 36px}
+.screen{top:-26px;margin:-26px -28px 12px}
+.wait{padding:0 28px}
+}
+@media(min-width:1100px){
+body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) / 244px minmax(0,1fr) 420px}
+#player{background:var(--bar)}
+}
+@container(min-width:760px){
+.reader{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.screen{top:0;margin:0;background:none}
+#film{border-radius:16px}
+.wait{padding:0 4px}
+}
+@container(min-width:700px){
+.azhvars{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fork{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;align-items:start}
+.houses{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header><h1 id="title" tabindex="-1">Vedic Practice</h1>
+<button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<nav id="nav" aria-label="Practices">
+<div class="brand">Vedic Practice</div>
+<a href="#dhyanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c2.6 2.6 3.6 5.400 0 11-3.600-5.600-2.600-8.400 0-11zM12 15c-1-4-4-6-8-6 0 5 3 8 8 8s8-3 8-8c-4 0-7 2-8 6M7 20h10"/></svg><span>Dhyānam</span></a>
+<a href="#sandhya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 0 1 10 0M3 16h18M7 20h10M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2"/></svg><span>Sandhyāvandanam</span></a>
+<a href="#upavitam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c-4 5-3 11 3 13.500M7 4c5 1 10 6 9 11.500M16 15.500c-1.500 2.500-4 3-6 2"/><circle cx="11.500" cy="18" r="1.800"/><path d="M11 20l-1 2M12.500 20l1 2"/></svg><span>Yajñōpavītam</span></a>
+<a href="#hymns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><span>Nityānusandhānam</span></a>
+<a href="#aradhanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 2.300 2.500 4 0 6.500C9.500 7 10 5.300 12 3zM4 12h16c0 3.500-3.500 5-8 5s-8-1.500-8-5zM12 17v3M8 21h8"/></svg><span>Ārādhanam</span></a>
+<a href="#bhojanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18c0 5-3.500 8-9 8s-9-3-9-8zM8 21h8M9 4c-1 1.300 1 2.200 0 4M14 4c-1 1.300 1 2.200 0 4"/></svg><span>Bhojanam</span></a>
+<a href="#acharyas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.500" r="2.200"/><circle cx="6" cy="19" r="2.200"/><circle cx="18" cy="19" r="2.200"/><path d="M12 6.700v5.300M6 16.800V12h12v4.800"/></svg><span>Guru Paramparā</span></a>
+</nav>
+<div id="player" hidden></div>
+<main id="main" tabindex="-1">
+<!-- One <section> per tab. To add a video, copy an <li> inside a list. -->
+<section id="dhyanam" data-title="Dhyāna Ślokams">
+<h2>Viṣvaksena</h2>
+<p class="lead">Recite first, to remove obstacles.</p>
+<div class="verse big">
+<p lang="te">యస్య ద్విరదవక్త్రాద్యాః పారిషద్యాః పరశ్శతం।<br>విఘ్నం నిఘ్నంతి సతతం విష్వక్సేనం తమాశ్రయే॥</p>
+<p lang="sa-Latn">yasya dviradavaktrādyāḥ pāriṣadyāḥ paraśśatam<br>vighnaṃ nighnanti satataṃ viṣvaksēnaṃ tamāśrayē</p>
+<p class="mean">I take refuge in Viṣvaksena, whose hundred and more attendants, led by the elephant-faced one, always destroy obstacles.</p>
+</div>
+<h2>Vaikuṇṭhanātha</h2>
+<p class="lead">Recite with palms joined, before the aṣṭākṣara japam. For those who have had samāśrayaṇam.</p>
+<div class="verse big">
+<p lang="te">సవ్యం పాదం ప్రసార్య శ్రితదురితహరం దక్షిణం కుంచయిత్వా<br>జానున్యాధాయ సవ్యేతరమితరభుజం నాగభోగే నిధాయ।<br>పశ్చాద్బాహుద్వయేన ప్రతిభటశమనే ధారయన్ శంఖచక్రే<br>దేవీభూషాదిజుష్టో జనయతు జగతాం శర్మ వైకుంఠనాథః॥</p>
+<p lang="sa-Latn">savyaṃ pādaṃ prasārya śritaduritaharaṃ dakṣiṇaṃ kuñcayitvā<br>jānunyādhāya savyētaramitarabhujaṃ nāgabhōgē nidhāya<br>paścādbāhudvayēna pratibhaṭaśamanē dhārayan śaṅkhacakrē<br>dēvībhūṣādijuṣṭō janayatu jagatāṃ śarma vaikuṇṭhanāthaḥ</p>
+<p class="mean">His left foot is stretched out, removing the sins of those who take refuge in him, and his right leg is bent. His right arm rests on his knee, and the other on the coils of the serpent. His two rear hands hold the conch and discus that quell his enemies. With his consorts and ornaments, may the Lord of Vaikuṇṭha bring happiness to the worlds.</p>
+</div>
+</section>
+
+<section id="sandhya" data-title="Sandhyāvandanam" hidden>
+<ul class="list">
+<li><a class="video" href="https://www.youtube.com/watch?v=NRw61FBBrIM&amp;t=230s" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/NRw61FBBrIM/hqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Prātaḥ Sandhyāvandanam (morning)</b><span>Maalola Kannan, Amutham Music, starts at 3:50</span></span><span class="len"></span>
+</a></li>
+</ul>
+<div class="doc"><div class="what"><b>Yajurveda Kālatraya Sandhyāvandanam</b><span>Book by Sunder Kidambi, prapatti.com, 117 pages</span></div>
+<div class="links"><a href="https://www.prapatti.com/slokas/english/sandhyaavandanam.pdf" target="_blank" rel="noopener" aria-label="Yajurveda Kālatraya Sandhyāvandanam, Open PDF PDF">Open PDF</a></div></div>
+</section>
+
+<section id="upavitam" data-title="Yajñōpavīta Dhāraṇam" hidden>
+<p class="lead"><span lang="te">యజ్ఞోపవీత ధారణం</span>, changing the sacred thread (poonal).</p>
+<div class="guide" id="thread">
+<ol class="steps">
+<li><b>Saṅkalpam (intention)</b>
+<p class="do">Say the day’s tithi in place of the dots. On Upākarma day it is పౌర్ణమాస్యాం (paurṇamāsyāṃ). “Pūrvōkta” assumes you have already recited the day’s full saṅkalpam.</p>
+<p lang="te">అద్య పూర్వోక్త ఏవం గుణ విశేషణ విశిష్టాయాం అస్యాం … శుభ తిథౌ శ్రీ భగవదాజ్ఞయా శ్రీమన్ నారాయణ ప్రీత్యర్థం శ్రౌతస్మార్త&shy;విహిత&shy;నిత్యకర్మానుష్ఠాన&shy;యోగ్యతా&shy;సిద్ధ్యర్థం బ్రహ్మతేజః అభివృద్ధ్యర్థం యజ్ఞోపవీతధారణం కరిష్యే।</p>
+<p lang="sa-Latn">adya pūrvōkta ēvaṃ guṇa viśēṣaṇa viśiṣṭāyām asyāṃ … śubha tithau śrī bhagavadājñayā śrīman nārāyaṇa prītyartham śrautasmārta&shy;vihita&shy;nityakarmānuṣṭhāna&shy;yōgyatā&shy;siddhyarthaṃ brahmatējaḥ abhivṛddhyarthaṃ yajñōpavītadhāraṇaṃ kariṣyē</p>
+<span>By the Lord’s command and for his pleasure, I will wear the sacred thread, to be fit for the daily rites and to grow in spiritual radiance.</span></li>
+<li><b>Sāttvika tyāgam (offering the act)</b>
+<p class="do">Join your palms in namaste.</p>
+<p lang="te">భగవానేవ స్వనియామ్య స్వరూపస్థితి ప్రవృత్తి స్వశేషతైకరసేన అనేన ఆత్మనా కర్త్రా స్వకీయైశ్చోపకరణైః స్వారాధనైక ప్రయోజనాయ పరమ పురుషః సర్వశేషీ శ్రియఃపతిః స్వశేష భూతమిదం యజ్ఞోపవీతధారణాఖ్యం కర్మ స్వస్మై స్వప్రీతయే స్వయమేవ కారయతి॥</p>
+<p lang="sa-Latn">bhagavānēva svaniyāmya svarūpasthiti pravṛtti svaśēṣataikarasēna anēna ātmanā kartrā svakīyaiścōpakaraṇaiḥ svārādhanaika prayōjanāya parama puruṣaḥ sarvaśēṣī śriyaḥpatiḥ svaśēṣa bhūtamidaṃ yajñōpavītadhāraṇākhyaṃ karma svasmai svaprītayē svayamēva kārayati</p>
+<span>The Lord, to whom everything belongs, has this act done through me, for himself and for his own pleasure.</span></li>
+<li><b>Hold the new thread</b>
+<p class="do">Sit in kukkuṭāsana facing east. Do ācamanam, then prāṇāyāmam. Hold the thread between your palms, right palm facing up and left palm facing down. The top of the knot rests on your right palm, facing right.</p>
+<p><em>Touch your scalp with your right fingers</em></p>
+<p lang="te">యజ్ఞోపవీత ధారణ మంత్రస్య బ్రహ్మా ఋషిః</p>
+<p lang="sa-Latn">yajñōpavīta dhāraṇa mantrasya brahmā ṛṣiḥ</p>
+<p><em>Touch your nose</em></p>
+<p lang="te">త్రిష్టుప్ ఛందః</p>
+<p lang="sa-Latn">triṣṭup chandaḥ</p>
+<p><em>Touch your chest</em></p>
+<p lang="te">వేదాస్త్రయో దేవతా।<br>యజ్ఞోపవీత ధారణే వినియోగః॥</p>
+<p lang="sa-Latn">vēdāstrayō dēvatā<br>yajñōpavīta dhāraṇē viniyōgaḥ</p>
+<span>The seer of this mantra is Brahmā, its metre is Triṣṭup, its deities are the three Vedas, and its use is wearing the sacred thread.</span></li>
+<li><b>Wear the new thread</b>
+<p class="do">Recite this and put on one thread. Then do ācamanam.</p>
+<p lang="te"><i class="lo">య</i><i class="lo">జ్ఞో</i><i class="lo">ప</i><i class="lo">వీ</i>తం ప<i class="hi">ర</i>మం <i class="lo">ప</i>వి<i class="hh">త్రం</i> <i class="lo">ప్ర</i>జా<i class="hi">ప</i><i class="lo">తే</i>ర్య<i class="hi">త్స</i><i class="lo">హ</i>జం <i class="lo">పు</i>ర<i class="hh">స్తా</i>త్।<br><i class="lo">ఆ</i><i class="lo">యు</i><i class="lo">ష్య</i><i class="lo">మ</i>గ్ర్యం ప్ర<i class="hi">తి</i>ముంచ <i class="lo">శు</i>భ్రం <i class="lo">య</i><i class="lo">జ్ఞో</i><i class="lo">ప</i><i class="lo">వీ</i>తం బ<i class="hi">ల</i>మ<i class="lo">స్తు</i> తే<i class="hi">జః</i>॥</p>
+<p lang="sa-Latn">yajñōpavītaṃ paramaṃ pavitraṃ prajāpatēryatsahajaṃ purastāt<br>āyuṣyamagryaṃ pratimuñca śubhraṃ yajñōpavītaṃ balamastu tējaḥ</p>
+<span>The sacred thread is supremely pure, born of old together with Prajāpati. Put on this bright, foremost thread that gives long life. May it bring strength and radiance.</span></li>
+<li><b>Second thread (married men only)</b>
+<p class="do">If you are unmarried, go to the next step. Otherwise do prāṇāyāmam and recite this saṅkalpam.</p>
+<p lang="te">అద్య పూర్వోక్త ఏవం గుణ విశేషణ విశిష్టాయాం అస్యాం … శుభ తిథౌ శ్రీ భగవదాజ్ఞయా శ్రీమన్ నారాయణ ప్రీత్యర్థం గార్హస్థ్యార్థం ద్వితీయ యజ్ఞోపవీత ధారణం కరిష్యే।</p>
+<p lang="sa-Latn">adya pūrvōkta ēvaṃ guṇa viśēṣaṇa viśiṣṭāyām asyāṃ … śubha tithau śrī bhagavadājñayā śrīman nārāyaṇa prītyartham gārhasthyārthaṃ dvitīya yajñōpavīta dhāraṇaṃ kariṣyē</p>
+<p>Now hold the second thread as in step 3, repeat those lines, then recite the step 4 mantra and put it on.</p>
+<span>I will wear the second sacred thread, for the householder’s stage of life.</span></li>
+<li><b>Remove the old thread</b>
+<p class="do">Recite this, then take off the old thread and leave it, preferably under a tree.</p>
+<p lang="te">ఉపవీతం ఛిన్నతంతుం (భిన్నతంతుం) జీర్ణం కశ్మల దూషితం।<br>విసృజామి పునర్బ్రహ్మన్ వర్చో దీర్ఘాయురస్తు మే॥</p>
+<p lang="sa-Latn">upavītaṃ chinnatantuṃ (bhinnatantuṃ) jīrṇaṃ kaśmala dūṣitam<br>visṛjāmi punarbrahman varcō dīrghāyurastu mē</p>
+<span>I give up this thread, which is broken, worn and soiled. May I have radiance and long life.</span></li>
+<li><b>Closing</b>
+<p class="do">Do ācamanam, then recite the sāttvika tyāgam once more. Only the last word changes.</p>
+<p lang="te">భగవానేవ స్వనియామ్య స్వరూపస్థితి ప్రవృత్తి స్వశేషతైకరసేన అనేన ఆత్మనా కర్త్రా స్వకీయైశ్చోపకరణైః స్వారాధనైక ప్రయోజనాయ పరమ పురుషః సర్వశేషీ శ్రియఃపతిః స్వశేష భూతమిదం యజ్ఞోపవీతధారణాఖ్యం కర్మ స్వస్మై స్వప్రీతయే స్వయమేవ కారితవాన్॥</p>
+<p lang="sa-Latn">bhagavānēva svaniyāmya svarūpasthiti pravṛtti svaśēṣataikarasēna anēna ātmanā kartrā svakīyaiścōpakaraṇaiḥ svārādhanaika prayōjanāya parama puruṣaḥ sarvaśēṣī śriyaḥpatiḥ svaśēṣa bhūtamidaṃ yajñōpavītadhāraṇākhyaṃ karma svasmai svaprītayē svayamēva kāritavān</p>
+<span>The Lord has had this act done, for himself and for his own pleasure.</span></li>
+</ol>
+<div class="stepper"><button type="button" class="back">Back</button><span class="where" role="status"></span><button type="button" class="next main">Next</button></div>
+</div>
+<div class="doc"><div class="what"><b>Yajur Upākarma</b><span>Source of these mantras, pages 7 to 10. Vaḍagalai, prepared by Sunder Kidambi with the blessings of Śrīmad Āṇḍavan, Śrīraṅgam. prapatti.com</span></div>
+<div class="links"><a href="https://www.prapatti.com/ebooks/telugu/upaakarma.pdf" target="_blank" rel="noopener" lang=te aria-label="Yajur Upākarma, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/ebooks/english/upaakarma.pdf" target="_blank" rel="noopener" aria-label="Yajur Upākarma, English PDF">English</a></div></div>
+</section>
+
+<section id="hymns" data-title="Nityānusandhānam" hidden>
+<div class="tree">
+<details class="story prabandham-story"><summary><b>The Divya Prabandham</b><span lang="te">నాలాయిర దివ్య ప్రబంధం</span><small>How the 4,000 hymns were lost and found</small></summary>
+<p>The Divya Prabandham, “divine composition”, is a collection of 4,000 Tamil verses in praise of Nārāyaṇa. The 12 Āzhvārs sang them, each in their own time and place. Srivaishnavas honour it as the Tamil Vēda.</p>
+<p>Over time the hymns were forgotten. Then some visitors came to the temple at Kāṭṭumannārkōyil and sang one hymn, <i>Ārāvamudē</i>. Nāthamuni was enchanted. Its last verse called it “these ten out of a thousand”. Where were the rest? The singers did not know.</p>
+<p>The hymn named its poet, Śaṭhakōpa of Kurugūr, so Nāthamuni went there. Nobody knew the thousand. But a man in the line of Madhurakavi’s disciples taught him the <i>Kaṇṇinuṇ Śiruttāmbu</i> and told him to recite it 12,000 times before Nammāzhvār’s tamarind tree.</p>
+<p>He sat down and did it. Nammāzhvār appeared to him in a vision and gave him not one thousand but all 4,000, with their meanings.</p>
+<p>Nāthamuni went home, arranged the hymns, set them to music and taught them to his two nephews. They have been sung ever since.</p>
+<p><b>The four parts</b></p>
+<ul class="parts">
+<li><b>Mudal Āyiram</b> The first thousand: Periyāzhvār, Āṇḍāḷ, Kulaśēkhara, Tirumazhisai, Toṇḍaraḍippoḍi, Tiruppāṇ and Madhurakavi</li>
+<li><b>Periya Tirumozhi</b> Tirumaṅgai’s great work, with two shorter ones</li>
+<li><b>Iyaṟpā</b> Verses recited rather than sung: Poygai, Bhūtam, Pēy, and more by Tirumazhisai, Nammāzhvār and Tirumaṅgai</li>
+<li><b>Tiruvāymozhi</b> Nammāzhvār’s 1,102 verses</li>
+</ul>
+<p>In the Vaḍagalai count, the 4,000 also includes the <i>Rāmānuja Nūṟṟandādi</i>, 108 verses on Rāmānuja by Tiruvaraṅgattu Amudanār. Dēśika’s own Tamil hymns, the Dēśika Prabandham, are a separate collection.</p>
+<p class="lesson"><b>Your daily hymns</b> <i>Nityānusandhānam</i> means daily recitation. All seven hymns in your Nityānusandhānam tab come from the first thousand, and one of them is the <i>Kaṇṇinuṇ Śiruttāmbu</i> that brought the 4,000 back.</p>
+</details>
+</div>
+<h2>Begin with the taniyan</h2>
+<div class="verse">
+<p lang="te">రామానుజ దయాపాత్రం జ్ఞానవైరాగ్య భూషణం।<br>శ్రీమద్వేంకటనాథార్యం వందే వేదాంతదేశికం॥</p>
+<p lang="sa-Latn">rāmānuja dayāpātraṃ jñānavairāgya bhūṣaṇam<br>śrīmadvēṅkaṭanāthāryaṃ vandē vēdāntadēśikam</p>
+</div>
+<ul class="list">
+<li><a class="video" href="https://www.youtube.com/watch?v=216lvw-JWTM" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/216lvw-JWTM/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Vaḍagalai Taniyan</b><span>Rāmānuja Dayāpātram</span></span><span class="len">0:51</span>
+</a></li>
+</ul>
+<div class="doc"><div class="what"><b>All Vaḍagalai taniyans</b><span>prapatti.com</span></div>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/naalaayirattaniyangal_vad.pdf" target="_blank" rel="noopener" lang=te aria-label="All Vaḍagalai taniyans, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/naalaayirattaniyangal_vad.pdf" target="_blank" rel="noopener" aria-label="All Vaḍagalai taniyans, English PDF">English</a></div></div>
+<h2>The seven hymns</h2>
+<p class="lead">Malola Kannan and N.S. Ranganathan, in Vaḍagalai order.</p>
+<ul class="list">
+<li><a class="video" href="https://www.youtube.com/watch?v=k-COnPYNXYA" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/k-COnPYNXYA/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Tiruppallāṇḍu</b><span>Periyāzhvār</span></span><span class="len">7:23</span>
+</a></li>
+<li><a class="video" href="https://www.youtube.com/watch?v=Hke0zXJ1w0c" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/Hke0zXJ1w0c/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Tiruppaḷḷiyezhucci</b><span>Toṇḍaraḍippoḍi Āzhvār</span></span><span class="len">5:27</span>
+</a></li>
+<li><a class="video" href="https://www.youtube.com/watch?v=W8Rvh87SJnE" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/W8Rvh87SJnE/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Tiruppāvai</b><span>Āṇḍāḷ</span></span><span class="len">16:28</span>
+</a></li>
+<li><a class="video" href="https://www.youtube.com/watch?v=gn3_a4HF3UM" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/gn3_a4HF3UM/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Pūccūḍal</b><span>Periyāzhvār</span></span><span class="len">3:13</span>
+</a></li>
+<li><a class="video" href="https://www.youtube.com/watch?v=IN5cHEaINBY" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/IN5cHEaINBY/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Kāppiḍal</b><span>Periyāzhvār</span></span><span class="len">3:31</span>
+</a></li>
+<li><a class="video" href="https://www.youtube.com/watch?v=GkYdvFzUWOk" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/GkYdvFzUWOk/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Amalanādipirān</b><span>Tiruppāṇ Āzhvār</span></span><span class="len">4:21</span>
+</a></li>
+<li><a class="video" href="https://www.youtube.com/watch?v=E-pOiYoxD10" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/E-pOiYoxD10/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Kaṇṇinuṇ Śiruttāmbu</b><span>Madhurakavi Āzhvār</span></span><span class="len">3:45</span>
+</a></li>
+</ul>
+</section>
+
+<section id="aradhanam" data-title="Tiruvārādhanam" hidden>
+<!-- Video with its slokas. The text and step times come from slokas.json. -->
+<div class="reader" id="reader">
+<div class="screen">
+<video id="film" controls playsinline preload="metadata" poster="aradhana-poster.webp" aria-label="Laghu Bhagavad Ārādhana Kramam, picture guide"></video>
+<label class="wait"><input type="checkbox" id="wait" checked> Pause the video after each step</label>
+</div>
+<div class="text">
+<label class="jump"><span>Step</span><select id="jump"></select></label>
+<div id="slokas" tabindex="-1"><p class="lead">Loading the slokas…</p></div>
+<div class="stepper"><button type="button" class="back">Back</button><span class="where" role="status"></span><button type="button" class="next main">Next</button></div>
+</div>
+</div>
+<h2>More for reference</h2>
+<ul class="list">
+<li><a class="video" href="https://www.youtube.com/watch?v=hWKAFeOZZfY" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/hWKAFeOZZfY/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Vaḍagalai Tiruvārādhana Kramam</b><span>V.G. Seshadri</span></span><span class="len">43:04</span>
+</a></li>
+<li><a class="video" href="https://www.youtube.com/watch?v=cCO33-8BASE" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/cCO33-8BASE/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Śrīvaiṣṇava Ārādhana Kramam</b><span>Performed by Thirumalachar and H.N. Jayaram</span></span><span class="len">35:37</span>
+</a></li>
+</ul>
+<figure>
+<a href="vessels.webp" target="_blank" aria-label="Open the vessel picture full size"><img onerror="this.closest('figure').hidden=true" src="vessels.webp" width="1280" height="720" alt="Pātraparikalpanam. Pūrṇakumbham (1) stands left of the plate. On the plate: ācamanīya (4) top left, snānīya (5) top right, sarvārthatōya (6) centre, pādya (3) bottom left, arghya (2) bottom right. Pratigraha pātram (7) stands to the right."></a>
+<figcaption><b>Arranging the vessels</b>Tap the picture to enlarge it.</figcaption>
+</figure>
+<div class="doc"><div class="what"><b>Laghu Bhagavad Ārādhana Kramam</b><span>Short form in 36 steps, Sunder Kidambi, prapatti.com</span></div>
+<div class="links"><a href="https://www.prapatti.com/ebooks/telugu/laghvaaraadhanam.pdf" target="_blank" rel="noopener" lang=te aria-label="Laghu Bhagavad Ārādhana Kramam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/ebooks/english/laghvaaraadhanam.pdf" target="_blank" rel="noopener" aria-label="Laghu Bhagavad Ārādhana Kramam, English PDF">English</a></div></div>
+</section>
+
+<section id="bhojanam" data-title="Bhojana Mantras" hidden>
+<div class="guide" id="meal">
+<div class="switch" role="group" aria-label="Part of the meal">
+<button type="button" data-part="before" aria-pressed="true">Before the meal</button>
+<button type="button" data-part="after" aria-pressed="false">After the meal</button>
+</div>
+<ol class="steps" id="before">
+<li><b>Prōkṣaṇam (purifying)</b>
+<p class="do">Sprinkle a few drops of water over the food with your right hand.</p>
+<p lang="te">ఓం భూర్భువః సువః। తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి। ధియో యో నః ప్రచోదయాత్॥</p>
+<p lang="sa-Latn">ōṃ bhūrbhuvaḥ suvaḥ, tatsaviturvarēṇyaṃ bhargō dēvasya dhīmahi, dhiyō yō naḥ pracōdayāt</p>
+<span>We meditate on the divine light of the Creator; may it illuminate our intellect.</span></li>
+<li><b>Pariṣēcanam (encircling)</b>
+<p class="do">Take a little water in your right palm and circle it clockwise around the plate once.</p>
+<p><em>Daytime</em></p>
+<p lang="te">సత్యం త్వర్తేన పరిషించామి</p>
+<p lang="sa-Latn">satyaṃ tvartēna pariṣiñcāmi</p>
+<p><em>Night</em></p>
+<p lang="te">ఋతం త్వా సత్యేన పరిషించామి</p>
+<p lang="sa-Latn">ṛtaṃ tvā satyēna pariṣiñcāmi</p>
+<span>Day: I encircle you, who are Truth, with Cosmic Order. Night: I encircle you, who are Cosmic Order, with Truth.</span></li>
+<li><b>Āpōśanam (the base)</b>
+<p class="do">Pour a few drops of water into your right palm and sip it from the base of the palm, near the wrist.</p>
+<p lang="te">అమృతోపస్తరణమసి</p>
+<p lang="sa-Latn">amṛtōpastaraṇamasi</p>
+<span>O water, you are the base for the nectar (food) about to enter.</span></li>
+<li><b>Prāṇāhuti (offerings to the vital breaths)</b>
+<p class="do">Take tiny morsels of rice with ghee using the thumb, middle and ring fingers. Swallow each one without chewing.</p>
+<p lang="te">ఓం ప్రాణాయ స్వాహా<br>ఓం అపానాయ స్వాహా<br>ఓం వ్యానాయ స్వాహా<br>ఓం ఉదానాయ స్వాహా<br>ఓం సమానాయ స్వాహా<br>ఓం బ్రహ్మణే స్వాహా (optional sixth)</p>
+<p lang="sa-Latn">ōṃ prāṇāya svāhā<br>ōṃ apānāya svāhā<br>ōṃ vyānāya svāhā<br>ōṃ udānāya svāhā<br>ōṃ samānāya svāhā<br>ōṃ brahmaṇē svāhā (optional sixth)</p>
+<p><em>Śrīvaiṣṇava practice: after the five morsels, recite</em></p>
+<p lang="te">బ్రహ్మణి మ ఆత్మాఽమృతత్వాయ</p>
+<p lang="sa-Latn">brahmaṇi ma ātmā’mṛtatvāya</p>
+<span>Last line: may my self rest in Brahman, for immortality.</span>
+<details class="breaths"><summary>What each breath means</summary>
+<p>One life energy working in five directions. Each morsel is an offering to one of them, with the digestive fire within as the altar.</p>
+<dl>
+<dt>Prāṇa <span>(inward, chest)</span></dt><dd>Receives. Governs inhalation, swallowing and what the senses take in.</dd>
+<dt>Apāna <span>(downward, pelvis)</span></dt><dd>Releases. Governs elimination, exhalation and grounding. With this second morsel you dedicate the food to healthy digestion, elimination and physical stability.</dd>
+<dt>Vyāna <span>(pervading, whole body)</span></dt><dd>Circulates. Governs blood flow, nerve impulses and coordination.</dd>
+<dt>Udāna <span>(upward, throat)</span></dt><dd>Expresses. Governs speech, posture, growth and willpower.</dd>
+<dt>Samāna <span>(equalizing, navel)</span></dt><dd>Digests and balances. Governs metabolism, absorption and inner balance.</dd>
+</dl>
+</details></li>
+</ol>
+<ol class="steps" id="after" hidden>
+<li><b>Uttarāpōśanam (the seal)</b>
+<p class="do">Before washing your hands, pour a little water into your right palm and sip it, leaving a few drops.</p>
+<p lang="te">అమృతాపిధానమసి</p>
+<p lang="sa-Latn">amṛtāpidhānamasi</p>
+<span>O water, you are the cover that seals this nectar within.</span></li>
+<li><b>Raurava mantra</b>
+<p class="do">Pour the remaining drops beside the leaf or plate.</p>
+<p lang="te">రౌరవేఽపుణ్యనిలయే పద్మార్బుదనివాసినాం।<br>అర్థినాముదకం దత్తమక్షయ్యముపతిష్ఠతు॥</p>
+<p lang="sa-Latn">rauravē’puṇyanilayē padmārbudanivāsinām<br>arthināmudakaṃ dattamakṣayyamupatiṣṭhatu</p>
+<span>May this water reach the souls suffering in the lower realms, and satisfy them without end.</span></li>
+<li><b>Closing prayer (optional), Bhagavad Gītā 15.14</b>
+<p class="do">After washing your hands, touch your stomach gently.</p>
+<p lang="te">అహం వైశ్వానరో భూత్వా ప్రాణినాం దేహమాశ్రితః।<br>ప్రాణాపానసమాయుక్తః పచామ్యన్నం చతుర్విధం॥</p>
+<p lang="sa-Latn">ahaṃ vaiśvānarō bhūtvā prāṇināṃ dēhamāśritaḥ<br>prāṇāpānasamāyuktaḥ pacāmyannaṃ caturvidham</p>
+<span>Becoming the digestive fire in the bodies of living beings, joined with the breaths, I digest the four kinds of food.</span></li>
+</ol>
+<div class="stepper"><button type="button" class="back">Back</button><span class="where" role="status"></span><button type="button" class="next main">Next</button></div>
+</div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-conch" viewBox="0 0 48 48"><path d="M23 2c2 1 3 3 3 5 3 .5 5 2 6 5 5 2 8 7 7 13-1 8-7 13-10 21h-4c0-5-3-9-8-13-5-4-8-8-7-13 1-5 4-8 8-10 0-3 1-3 3-4 0-2 1-3 2-4z"/><path class="n" d="M18.500 9c3 1.500 5 .5 7.500-2M14.500 14c6 2.500 12 2 17.500-2M10 23c4-4 10-5 16-5"/><path style="fill:var(--card)" d="M36 16c1 8-6 14-9 25-4-9-3-20 9-25z"/></symbol>
+<symbol id="i-mace" viewBox="0 0 48 48"><path d="M22 27h4v14h-4z"/><path d="M24 6c7 0 11 4 11 9.500S30 25 24 25s-11-4-11-9.500S17 6 24 6z"/><path class="n" d="M24 6v19M18.500 8c-2.500 5-2 11 1.500 16M29.500 8c2.500 5 2 11-1.500 16"/><path d="M18 24.500h12v3.500H18zM22.500 2.500h3V6h-3z"/><circle cx="24" cy="42.500" r="3"/></symbol>
+<symbol id="i-sword" viewBox="0 0 48 48"><g transform="rotate(35 24 24)"><path d="M24 1l4 6v24h-8V7z"/><path class="n" d="M24 7v21"/><path d="M14 31h20v3.500H14zM22 34.500h4V42h-4z"/><circle cx="24" cy="44" r="2.500"/></g></symbol>
+<symbol id="i-discus" viewBox="0 0 48 48"><g transform="rotate(0 24 24)"><path d="M24 1c3 3 2.500 5.500 0 8-2.500-2.500-3-5 0-8z"/></g><g transform="rotate(45 24 24)"><path d="M24 1c3 3 2.500 5.500 0 8-2.500-2.500-3-5 0-8z"/></g><g transform="rotate(90 24 24)"><path d="M24 1c3 3 2.500 5.500 0 8-2.500-2.500-3-5 0-8z"/></g><g transform="rotate(135 24 24)"><path d="M24 1c3 3 2.500 5.500 0 8-2.500-2.500-3-5 0-8z"/></g><g transform="rotate(180 24 24)"><path d="M24 1c3 3 2.500 5.500 0 8-2.500-2.500-3-5 0-8z"/></g><g transform="rotate(225 24 24)"><path d="M24 1c3 3 2.500 5.500 0 8-2.500-2.500-3-5 0-8z"/></g><g transform="rotate(270 24 24)"><path d="M24 1c3 3 2.500 5.500 0 8-2.500-2.500-3-5 0-8z"/></g><g transform="rotate(315 24 24)"><path d="M24 1c3 3 2.500 5.500 0 8-2.500-2.500-3-5 0-8z"/></g><circle cx="24" cy="24" r="15"/><circle class="n" cx="24" cy="24" r="11"/><g transform="rotate(22.5 24 24)"><path class="n" d="M24 13v7"/></g><g transform="rotate(67.5 24 24)"><path class="n" d="M24 13v7"/></g><g transform="rotate(112.5 24 24)"><path class="n" d="M24 13v7"/></g><g transform="rotate(157.5 24 24)"><path class="n" d="M24 13v7"/></g><g transform="rotate(202.5 24 24)"><path class="n" d="M24 13v7"/></g><g transform="rotate(247.5 24 24)"><path class="n" d="M24 13v7"/></g><g transform="rotate(292.5 24 24)"><path class="n" d="M24 13v7"/></g><g transform="rotate(337.5 24 24)"><path class="n" d="M24 13v7"/></g><circle cx="24" cy="24" r="4"/></symbol>
+<symbol id="i-staff" viewBox="0 0 48 48"><g transform="rotate(20 24 24)"><path d="M22.300 15h3.400v31h-3.400z"/><circle cx="24" cy="9" r="6"/><path class="n" d="M24 3v12M19 6.500c3 2 7 2 10 0"/><path d="M20 15h8v3h-8zM21 27h6v3h-6zM21.500 43h5v3.500h-5z"/></g></symbol>
+<symbol id="i-garuda" viewBox="0 0 48 48"><path d="M20 18C15 10 9 7 2 8c0 5 1 8 3 11 1 4 3 7 6 9 2 3 5 5 9 5zM28 18c5-8 11-11 18-10 0 5-1 8-3 11-1 4-3 7-6 9-2 3-5 5-9 5z"/><path class="n" d="M5 19c5-1 9 0 13 3M11 28c3-1 5-1 8 0M43 19c-5-1-9 0-13 3M37 28c-3-1-5-1-8 0"/><path d="M24 16c5 0 7 5 6 11-.5 4-2 7-2 7l3 10-7-3-7 3 3-10s-1.500-3-2-7c-1-6 1-11 6-11z"/><path d="M19 9l1-5 2.500 2.500L24 2.500l1.500 4L28 4l1 5c1 5-2 9-5 11-3-2-6-6-5-11z"/><path class="n" d="M22 13.500l2 4 2-4"/></symbol>
+<symbol id="i-gem" viewBox="0 0 48 48"><g transform="rotate(0 24 24)"><path class="n" d="M24 1.500v4"/></g><g transform="rotate(45 24 24)"><path class="n" d="M24 1.500v4"/></g><g transform="rotate(90 24 24)"><path class="n" d="M24 1.500v4"/></g><g transform="rotate(135 24 24)"><path class="n" d="M24 1.500v4"/></g><g transform="rotate(180 24 24)"><path class="n" d="M24 1.500v4"/></g><g transform="rotate(225 24 24)"><path class="n" d="M24 1.500v4"/></g><g transform="rotate(270 24 24)"><path class="n" d="M24 1.500v4"/></g><g transform="rotate(315 24 24)"><path class="n" d="M24 1.500v4"/></g><path d="M17 9h14l8 8v14l-8 8H17l-8-8V17z"/><path d="M20 16h8l4 4v8l-4 4h-8l-4-4v-8z"/><path class="n" d="M17 9l3 7M31 9l-3 7M39 17l-7 3M39 31l-7-3M31 39l-3-7M17 39l3-7M9 31l7-3M9 17l7 3"/></symbol>
+<symbol id="i-lotus" viewBox="0 0 48 48"><path d="M24 38C14 39 5 34 2 24c6-1 10 1 13 4M24 38c10 1 19-4 22-14-6-1-10 1-13 4"/><path d="M24 38C15 35 9 27 10 15c6 2 9 5 11 9M24 38c9-3 15-11 14-23-6 2-9 5-11 9"/><path d="M24 38c-6-6-9-12-7-19 1-4 4-7 7-10 3 3 6 6 7 10 2 7-1 13-7 19z"/><path class="n" d="M13 43c7 2 15 2 22 0"/></symbol>
+<symbol id="i-garland" viewBox="0 0 48 48"><circle cx="31.0" cy="5.3" r="2.9"/><circle cx="34.6" cy="7.9" r="2.9"/><circle cx="37.2" cy="11.4" r="2.9"/><circle cx="38.7" cy="15.6" r="2.9"/><circle cx="38.9" cy="20.0" r="2.9"/><circle cx="37.9" cy="24.2" r="2.9"/><circle cx="35.6" cy="28.0" r="2.9"/><circle cx="32.3" cy="31.0" r="2.9"/><circle cx="28.4" cy="32.9" r="2.9"/><circle cx="24.0" cy="33.5" r="2.9"/><circle cx="19.6" cy="32.9" r="2.9"/><circle cx="15.7" cy="31.0" r="2.9"/><circle cx="12.4" cy="28.0" r="2.9"/><circle cx="10.1" cy="24.2" r="2.9"/><circle cx="9.1" cy="20.0" r="2.9"/><circle cx="9.3" cy="15.6" r="2.9"/><circle cx="10.8" cy="11.4" r="2.9"/><circle cx="13.4" cy="7.9" r="2.9"/><circle cx="17.0" cy="5.3" r="2.9"/><path d="M24 34c4 3 5 5.500 4 8.500-1 2-2.500 3-4 4-1.500-1-3-2-4-4-1-3 0-5.500 4-8.500z"/><path class="n" d="M24 38v5"/></symbol>
+<symbol id="i-srivatsa" viewBox="0 0 48 48"><path d="M6 7c11-4 25-4 36 0 2 12-7 28-18 38C13 35 4 19 6 7z"/><path class="n" d="M24 39c-7-7-12-15-12-22 0-5 4-8 10-8 7 0 12 4 12 10 0 5-4 8.500-9 8.500-4 0-7-2.700-7-6.500 0-3 2.300-5.500 5.500-5.500 2.500 0 4.500 1.700 4.500 4 0 1.700-1.200 3-3 3"/></symbol>
+<symbol id="i-bow" viewBox="0 0 48 48"><path class="n" d="M12 5l0 38"/><path d="M11 4c4-2 7 0 8 3 1 4 4 5 8 8 3 3 4 6 4 9s-1 6-4 9c-4 3-7 4-8 8-1 3-4 5-8 3l1-3c2 0 3-1 4-3 1-4 4-6 7-8 3-2 4-4 4-6s-1-4-4-6c-3-2-6-4-7-8-1-2-2-3-4-3z"/><path class="n" d="M5 24h36"/><path d="M39 19.500L46 24l-7 4.500 1.500-4.500z"/><path class="n" d="M5 24l-3-3M5 24l-3 3M9 24l-3-3M9 24l-3 3"/></symbol>
+</svg>
+<section id="acharyas" data-title="Guru Paramparā" hidden>
+<div class="switch views" role="group" aria-label="Show">
+<button type="button" data-view="family" aria-pressed="true">Tree</button>
+<button type="button" data-view="stories" aria-pressed="false">Āzhvār stories</button>
+</div>
+<div id="family">
+<p class="lead"><strong>Āzhvārs</strong> are the 12 poet-saints who sang the Divya Prabandham. <strong>Ācāryas</strong> are the teachers who passed the tradition down, one to the next. Only <strong>Nammāzhvār</strong> belongs to both, so he is the link.</p>
+<p class="lead">Tap any name to read about them.</p>
+<div class="tree">
+<div class="stage"><h2>1. The divine beginning</h2>
+<ol class="chain ">
+<li class="top"><b><button type="button" class="who">Śrīman Nārāyaṇa</button></b><span lang="te">శ్రీమన్నారాయణ</span><small>The first teacher</small></li>
+<li class=""><b><button type="button" class="who">Mahālakṣmī</button></b><span lang="te">మహాలక్ష్మి</span></li>
+<li class=""><b><button type="button" class="who">Viṣvaksēna</button></b><span lang="te">విష్వక్సేనులు</span><small>Commander of the Lord’s hosts</small></li>
+</ol>
+</div>
+<div class="stage"><h2>2. The 12 Āzhvārs</h2>
+<p class="lead">Each is honoured as an aṃśa, a portion, of one of the Lord’s weapons, ornaments or attendants, shown by the symbol.</p>
+<ul class="azhvars">
+<li class=""><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-conch"/></svg><i>Conch</i></span><b><button type="button" class="who">Poygai Āzhvār</button></b><span lang="te">పొయ్‌గై ఆళ్వార్</span><small>Mudal Tiruvandādi</small></li>
+<li class=""><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mace"/></svg><i>Mace</i></span><b><button type="button" class="who">Bhūtattāzhvār</button></b><span lang="te">పూదత్తాళ్వార్</span><small>Iraṇḍām Tiruvandādi</small></li>
+<li class=""><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sword"/></svg><i>Sword</i></span><b><button type="button" class="who">Pēyāzhvār</button></b><span lang="te">పేయాళ్వార్</span><small>Mūnṟām Tiruvandādi</small></li>
+<li class=""><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-discus"/></svg><i>Discus</i></span><b><button type="button" class="who">Tirumazhisai Āzhvār</button></b><span lang="te">తిరుమళిశై ఆళ్వార్</span><small>Nānmugan Tiruvandādi, Tiruccanda Viruttam</small></li>
+<li class="link"><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-staff"/></svg><i>Viṣvaksēna</i></span><b><button type="button" class="who">Nammāzhvār</button></b><span lang="te">నమ్మాళ్వార్</span><small>Tiruvāymozhi and three more</small></li>
+<li class="h"><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-garuda"/></svg><i>Garuḍa</i></span><b><button type="button" class="who">Madhurakavi Āzhvār</button></b><span lang="te">మధురకవి ఆళ్వార్</span><small>Kaṇṇinuṇ Śiruttāmbu</small></li>
+<li class=""><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-gem"/></svg><i>Kaustubha gem</i></span><b><button type="button" class="who">Kulaśēkhara Āzhvār</button></b><span lang="te">కులశేఖర ఆళ్వార్</span><small>Perumāḷ Tirumozhi</small></li>
+<li class="h"><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-garuda"/></svg><i>Garuḍa</i></span><b><button type="button" class="who">Periyāzhvār</button></b><span lang="te">పెరియాళ్వార్</span><small>Tiruppallāṇḍu, Periyāzhvār Tirumozhi</small></li>
+<li class="h"><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-lotus"/></svg><i>Bhūdēvī</i></span><b><button type="button" class="who">Āṇḍāḷ</button></b><span lang="te">ఆండాళ్</span><small>Tiruppāvai, Nācciyār Tirumozhi</small></li>
+<li class="h"><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-garland"/></svg><i>Garland</i></span><b><button type="button" class="who">Toṇḍaraḍippoḍi Āzhvār</button></b><span lang="te">తొండరడిప్పొడి ఆళ్వార్</span><small>Tiruppaḷḷiyezhucci, Tirumālai</small></li>
+<li class="h"><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-srivatsa"/></svg><i>Śrīvatsa mark</i></span><b><button type="button" class="who">Tiruppāṇ Āzhvār</button></b><span lang="te">తిరుప్పాణాళ్వార్</span><small>Amalanādipirān</small></li>
+<li class=""><span class="of"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bow"/></svg><i>Bow</i></span><b><button type="button" class="who">Tirumaṅgai Āzhvār</button></b><span lang="te">తిరుమంగై ఆళ్వార్</span><small>Periya Tirumozhi and five more</small></li>
+</ul>
+<p class="key"><span><i class="k link"></i>The link to the ācāryas</span> <span><i class="k h"></i>Sung in your Nityānusandhānam tab</span></p>
+</div>
+<div class="stage"><h2>3. The ācāryas, up to Rāmānuja</h2>
+<p class="lead">The same for every Srivaishnava.</p>
+<ol class="chain ">
+<li class="link"><b><button type="button" class="who">Nammāzhvār</button></b><span lang="te">నమ్మాళ్వార్</span><small>Śaṭhakōpa. Long after his time, he taught Nāthamuni in a yogic vision.</small></li>
+<li class="gap"><b><button type="button" class="who">Nāthamuni</button></b><span lang="te">నాథమునులు</span><small>Recovered and arranged the 4,000 hymns</small></li>
+<li class=""><b><button type="button" class="who">Uyyakkoṇḍār</button></b><span lang="te">ఉయ్యక్కొండార్</span><small>Puṇḍarīkākṣa</small></li>
+<li class=""><b><button type="button" class="who">Maṇakkāl Nambi</button></b><span lang="te">మణక్కాల్ నంబి</span><small>Rāma Miśra</small></li>
+<li class=""><b><button type="button" class="who">Āḷavandār</button></b><span lang="te">ఆళవందార్</span><small>Yāmunācārya, Nāthamuni’s grandson</small></li>
+<li class=""><b><button type="button" class="who">Periya Nambi</button></b><span lang="te">పెరియ నంబి</span><small>Mahāpūrṇa</small></li>
+<li class="top"><b><button type="button" class="who">Rāmānuja</button></b><span lang="te">శ్రీ రామానుజులు</span><small>1017–1137. Emperumānār, Bhāṣyakāra</small></li>
+</ol>
+</div>
+<div class="stage"><h2>4. After Rāmānuja, two branches</h2>
+<div class="fork">
+<div class="branch mine"><h3>Vaḍagalai <em>your tradition</em></h3>
+<div class="paths">
+<div><h4>Initiation line</h4>
+<ol class="chain ">
+<li class=""><b><button type="button" class="who">Kiḍāmbi Āccān</button></b><span lang="te">కిడాంబి ఆచ్చాన్</span></li>
+<li class=""><b><button type="button" class="who">Kiḍāmbi Rāmānuja Piḷḷān</button></b><span lang="te">కిడాంబి రామానుజ పిళ్ళాన్</span></li>
+<li class=""><b><button type="button" class="who">Kiḍāmbi Raṅgarājar</button></b><span lang="te">కిడాంబి రంగరాజర్</span></li>
+</ol>
+</div>
+<div><h4>Teaching line</h4>
+<ol class="chain ">
+<li class=""><b><button type="button" class="who">Tirukkurugai Pirān Piḷḷān</button></b><span lang="te">తిరుక్కురుగై పిరాన్ పిళ్ళాన్</span></li>
+<li class=""><b><button type="button" class="who">Eṅgaḷāzhvān</button></b><span lang="te">ఎంగళాళ్వాన్</span><small>Not one of the 12</small></li>
+<li class=""><b><button type="button" class="who">Naḍādūr Ammāḷ</button></b><span lang="te">నడాదూర్ అమ్మాళ్</span></li>
+</ol>
+</div>
+</div>
+<ol class="chain ">
+<li class="join"><b><button type="button" class="who">Kiḍāmbi Appuḷḷār</button></b><span lang="te">కిడాంబి అప్పుళ్ళార్</span><small>Both lines meet in him. Deśika’s uncle and teacher</small></li>
+<li class="top"><b><button type="button" class="who">Vēdānta Dēśika</button></b><span lang="te">శ్రీ వేదాంత దేశికులు</span><small>1268–1369</small></li>
+<li class=""><b><button type="button" class="who">Nainārācārya</button></b><span lang="te">నైనారాచార్య</span><small>Kumāra Varadācārya, his son</small></li>
+<li class=""><b><button type="button" class="who">Brahmatantra Svatantra Jīyar</button></b><span lang="te">బ్రహ్మతంత్ర స్వతంత్ర జీయర్</span></li>
+</ol>
+<h4 class="now">Main Vaḍagalai institutions</h4>
+<ul class="houses">
+<li><b><button type="button" class="who">Parakāla Maṭha</button></b><small>Begun by Brahmatantra Svatantra Jīyar</small></li>
+<li><b><button type="button" class="who">Ahōbila Maṭha</button></b><small>Begun by Ādivaṇ Śaṭhakōpa Jīyar</small></li>
+<li><b><button type="button" class="who">Āṇḍavan Āśramams</button></b><small>Munitraya line, through Tirukkuḍandai Dēśikan (1700–1782). Your Upākarma book is from here.</small></li>
+</ul>
+</div>
+<div class="branch"><h3>Teṅgalai</h3>
+<ol class="chain ">
+<li class=""><b><button type="button" class="who">Embār</button></b><span lang="te">ఎంబార్</span></li>
+<li class=""><b><button type="button" class="who">Parāśara Bhaṭṭar</button></b><span lang="te">పరాశర భట్టర్</span></li>
+<li class=""><b><button type="button" class="who">Nañjīyar</button></b><span lang="te">నంజీయర్</span></li>
+<li class=""><b><button type="button" class="who">Nampiḷḷai</button></b><span lang="te">నంపిళ్ళై</span></li>
+<li class=""><b><button type="button" class="who">Vaḍakku Tiruvīdhi Piḷḷai</button></b><span lang="te">వడక్కు తిరువీధి పిళ్ళై</span></li>
+<li class=""><b><button type="button" class="who">Piḷḷai Lōkācārya</button></b><span lang="te">పిళ్ళై లోకాచార్య</span></li>
+<li class=""><b><button type="button" class="who">Tiruvāymozhi Piḷḷai</button></b><span lang="te">తిరువాయ్‌మొళి పిళ్ళై</span></li>
+<li class="top"><b><button type="button" class="who">Maṇavāḷa Māmunigaḷ</button></b><span lang="te">మణవాళ మామునులు</span><small>1370–1443</small></li>
+</ol>
+</div>
+</div>
+</div>
+<details class="verse"><summary>You already recite this tree</summary>
+<p>Step 4 of your ārādhanam climbs it from the bottom up, from your own ācārya to the Lord:</p>
+<p lang="te">అస్మద్ దేశికమస్మదీయ పరమాచార్యాన్ అశేషాన్ గురూన్<br>శ్రీమల్లక్ష్మణ యోగిపుంగవ మహాపూర్ణౌ మునిం యామునం।<br>రామం పద్మవిలోచనం మునివరం నాథం శఠద్వేషిణం<br>సేనేశం శ్రియమిందిరాసహచరం నారాయణం సంశ్రయే॥</p>
+<p>My ācārya, his ācārya and all the gurus → Rāmānuja (<i>Lakṣmaṇa yōgi</i>) → Periya Nambi (<i>Mahāpūrṇa</i>) → Āḷavandār (<i>Yāmuna</i>) → Maṇakkāl Nambi (<i>Rāma</i>) → Uyyakkoṇḍār (<i>Padmavilōcana</i>) → Nāthamuni → Nammāzhvār (<i>Śaṭhadvēṣi</i>) → Viṣvaksēna (<i>Sēnēśa</i>) → Śrī → Nārāyaṇa</p>
+</details>
+<details class="verse"><summary>Why books show different lists</summary>
+<p>A teacher can have several gurus: one for initiation, another for the Śrī Bhāṣya, another for the Āzhvārs’ hymns. Each has its own list, so the names between Rāmānuja and today vary. For example, Ahōbila Maṭha’s initiation list runs through Embār and Parāśara Bhaṭṭar, while its teaching list runs through Vēdānta Dēśika.</p>
+<p>This tree shows the main names only. For your family’s own line, ask your ācārya.</p>
+</details>
+</div>
+</div>
+<div id="stories" class="tree" hidden>
+<p class="lead">How their hymns reached us, then all 12 Āzhvārs in 10 stories; the first three share one. Tap to read.</p>
+<div id="prabandham-copy"></div>
+<details class="story" id="s-three"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-conch"/></svg><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mace"/></svg><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sword"/></svg></span><b>Poygai, Bhūtam and Pēy</b><span lang="te">పొయ్‌గై, పూదత్తు, పేయ్ ఆళ్వార్లు</span><small>Three strangers, one dark passage</small></summary>
+<p>The first three Āzhvārs were born on three days in a row, each in a flower: Poygai in a pond at Kāñcī, Bhūtam at Kaḍalmallai by the sea, and Pēy in a well at Mylapore. None knew of the others. Each wandered from temple to temple, lost in the Lord.</p>
+<p>The Lord wanted to see them together, so he brought all three to Tirukkōvalūr on a night of heavy rain. They took shelter, one after another, in a small shed. There was just room for the three of them to stand. They began to talk, and found they loved the same Lord.</p>
+<p>Then the dark space grew tighter. Someone else had pushed in. To see who it was, Poygai lit a lamp in song: the world was the lamp, the ocean its oil and the sun its flame. Bhūtam lit another: love was the lamp, longing the oil and his mind the wick.</p>
+<p>By the light of both lamps, Pēy saw him. It was the Lord himself, shining, with Lakṣmī, the conch and the discus. Pēy sang what he saw. From then on the three travelled together, and their three songs became the start of the Divya Prabandham.</p>
+<p class="lesson"><b>What it shows</b> The Lord comes in when devotees gather. Knowledge and love are the lamps that show him.</p>
+</details>
+<details class="story" id="s-mazhisai"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-discus"/></svg></span><b>Tirumazhisai Āzhvār</b><span lang="te">తిరుమళిశై ఆళ్వార్</span><small>The Lord who rolled up his bed</small></summary>
+<p>He was born to the sage Bhārgava, but without a proper form, and was left under a bush. Mother Earth protected him and he became a beautiful child. A woodcutter and his wife took him home and raised him. He took no food until an old couple brought warm milk with great devotion. He blessed them, and they had a son, Kaṇikaṇṇan, who became his disciple.</p>
+<p>He studied every school of thought, one after another, and became certain that Nārāyaṇa alone is supreme.</p>
+<p>Later he lived at Tiruvekkā in Kāñcī. The king wanted Kaṇikaṇṇan to sing his praise. Kaṇikaṇṇan said he would praise only the Lord and his devotees, so the king banished him. “If you go, I go,” said the Āzhvār. Then he went to the temple and sang: “Kaṇikaṇṇan is leaving, and so am I. Roll up your serpent bed and come too.”</p>
+<p>The Lord got up, rolled up his bed and followed them. The city went dark. The king ran after them and begged forgiveness. They turned back, the Āzhvār asked the Lord to spread his bed again, and he did. He is still called Yathōktakāri, “he who does as he is told”.</p>
+<p>At Kumbhakōṇam he threw his writings into the Kāvērī. Two came back against the current, and those are the two we have.</p>
+<p class="lesson"><b>What it shows</b> The Lord of everything lets himself be ruled by his devotee’s love.</p>
+</details>
+<details class="story" id="s-namm"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-staff"/></svg></span><b>Nammāzhvār</b><span lang="te">నమ్మాళ్వార్</span><small>The silent child under the tamarind tree</small></summary>
+<p>He was born at Kurugūr to Kāri and Uḍaiya Naṅgai. The baby did not cry, speak or drink milk. On the twelfth day his worried parents brought him to the temple, named him Māṟan, “the one who is different”, and left him under the tamarind tree there. He sat in silent meditation for 16 years.</p>
+<p>Then Madhurakavi came, following a light in the sky. He dropped a stone to see if the boy would stir. The boy opened his eyes. Madhurakavi asked him a riddle: “If the small one is born inside what is dead, what will it eat and where will it stay?”</p>
+<p>The boy spoke for the first time: “It will eat that, and stay there.” The small one is the soul and the dead thing is the body. A soul that clings to the body lives on its joys and sorrows. Madhurakavi fell at his feet.</p>
+<p>The Lord came to him on Garuḍa with Lakṣmī. What the Āzhvār felt overflowed as four works, honoured as the essence of the four Vēdas. The Lords of the holy places are said to have come to his tree to be sung by him. He left this world at 32.</p>
+<p class="lesson"><b>What it shows</b> The soul lives on whatever it clings to. He clung only to the Lord.</p>
+</details>
+<details class="story" id="s-madhura"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-garuda"/></svg></span><b>Madhurakavi Āzhvār</b><span lang="te">మధురకవి ఆళ్వార్</span><small>The man who followed a light</small></summary>
+<p>He was a learned man from Tirukkōḷūr, older than Nammāzhvār, and was on pilgrimage in the north, visiting Ayōdhyā and Mathurā.</p>
+<p>One night he saw a bright light far to the south. He thought it might be a village or a forest on fire. But it was there the next night, and the next. So he slept by day and walked by night, following it. At Śrīraṅgam it was still further south. At Kurugūr it disappeared, so he knew it came from there.</p>
+<p>He found the silent boy, asked his question and heard the answer. He had travelled all over India to see the Lord, and now he had found his teacher. He stayed to serve him for the rest of his life.</p>
+<p>The other Āzhvārs sang of the Lord. Madhurakavi sang just 11 verses, and they are about his guru. After Nammāzhvār left the world, he set up his image at the temple and began the festivals for him.</p>
+<p class="lesson"><b>What it shows</b> He looked for no god but his teacher. That is why his short song is placed at the heart of the Divya Prabandham.</p>
+</details>
+<details class="story" id="s-kula"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-gem"/></svg></span><b>Kulaśēkhara Āzhvār</b><span lang="te">కులశేఖర ఆళ్వార్</span><small>The king who marched to help Rāma</small></summary>
+<p>He was a powerful and just Cēra king. The Lord gave him true knowledge, and after that his kingdom meant little to him. He longed to live at Śrīraṅgam among the devotees.</p>
+<p>Every day he listened to the Rāmāyaṇa. Once the speaker described Rāma standing alone against 14,000 demons. The king forgot that it was a story from long ago. He leapt up and ordered his army to march to Rāma’s side. His ministers had to send men from the other direction to report that Rāma had already won and that Sītā was tending his wounds. Only then did he turn back.</p>
+<p>The ministers blamed the devotees around him. They hid a necklace from his worship room and accused them of stealing it. The king called for a pot with a venomous snake inside. “Devotees would never do this,” he said, and put in his hand. The snake did not bite. The ashamed ministers returned the necklace.</p>
+<p>He crowned his son and left for Śrīraṅgam. In his hymns he asks to be born on the Tirumala hill as anything at all: a bird, a fish, a tree, even a step at the temple door. The threshold there is still called the Kulaśēkhara step.</p>
+<p class="lesson"><b>What it shows</b> He trusted devotees more than his own ministers, and valued a doorstep at Tirumala above a throne.</p>
+</details>
+<details class="story" id="s-periya"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-garuda"/></svg></span><b>Periyāzhvār</b><span lang="te">పెరియాళ్వార్</span><small>The gardener who blessed God</small></summary>
+<p>Viṣṇucitta of Śrīvilliputtūr wanted to do one thing that would please the Lord. He remembered how Kṛṣṇa himself had gone to a garland-maker in Mathurā and asked for flowers. So he planted a garden and made garlands every day.</p>
+<p>In Madurai, the Pāṇḍya king wanted to know who the supreme God is. He hung up a purse of gold and called all the scholars to debate. The Lord told Viṣṇucitta in a dream to go and win it. “My hands are rough from the garden,” he said. “How could I?” The Lord answered, “I will take care of it.”</p>
+<p>He spoke, and the whole of the Vēda became clear to him. When he had shown that Nārāyaṇa is supreme, the purse came down by itself. The king put him on the royal elephant and led him through the city.</p>
+<p>The Lord came in the sky on Garuḍa with Lakṣmī to watch, like a proud parent. Anyone else would have asked for a blessing. Viṣṇucitta was afraid that harm might come to someone so beautiful in a world like this. He took the bells from the elephant, kept time with them and sang “Pallāṇḍu, pallāṇḍu”: may you live for many, many years.</p>
+<p>He gave all the gold to the Lord and went back to his garden.</p>
+<p class="lesson"><b>What it shows</b> We usually ask God to protect us. He loved the Lord so much that he wanted to protect him.</p>
+</details>
+<details class="story" id="s-andal"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-lotus"/></svg></span><b>Āṇḍāḷ</b><span lang="te">ఆండాళ్</span><small>The girl who wore the garland first</small></summary>
+<p>Periyāzhvār found a baby girl near the tulasī in his garden and named her Kōdai, “garland”. She grew up on stories of Kṛṣṇa and decided that she would marry only him.</p>
+<p>Each day, when her father was away, she put on the garland meant for the Lord, to see whether she looked right as his bride. Then she put it back. One day her father saw her. He was horrified, and offered no garland that day. That night the Lord asked him in a dream, “Where is my garland?” He said it had been worn. The Lord replied that those were the ones he liked, because they carried the fragrance of her love.</p>
+<p>She could not bear being apart from him. She imagined that Śrīvilliputtūr was Kṛṣṇa’s village, her friends were the gōpīs and the temple was Nandagōpa’s house, and she sang the Tiruppāvai, waking her friends one by one to go to him. In her Nācciyār Tirumozhi she dreams of her wedding.</p>
+<p>Her father did not know how it could ever happen. Then Raṅganātha told him in a dream to bring her, and sent a palanquin from Śrīraṅgam. She walked into the shrine dressed as a bride, touched the Lord’s feet and was seen no more. The Lord honoured Periyāzhvār as his father-in-law.</p>
+<p class="lesson"><b>What it shows</b> What the Lord wants is not a perfect offering but a loving one.</p>
+</details>
+<details class="story" id="s-tondar"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-garland"/></svg></span><b>Toṇḍaraḍippoḍi Āzhvār</b><span lang="te">తొండరడిప్పొడి ఆళ్వార్</span><small>The missing golden vessel</small></summary>
+<p>Vipra Nārāyaṇa kept a garden at Śrīraṅgam and made garlands for Raṅganātha. He noticed nothing else.</p>
+<p>A beautiful courtesan, Dēvadēvi, passed by. She was offended that he did not even look at her, and bet her friends that she could win him within six months. Dressed as a simple devotee, she asked to serve in the garden. On a day of heavy rain he let her shelter in his hut. After that he forgot the garden, the garlands and the Lord. When his money was gone, she turned him out, and he sat at her door.</p>
+<p>Lakṣmī saw him there and asked the Lord to bring him back. So the Lord took a golden vessel from his own shrine, went to Dēvadēvi’s house and said, “I am Azhagiya Maṇavāḷan. Vipra Nārāyaṇa sends you this.” She let him in again.</p>
+<p>Next morning the vessel was missed, and was found at her house. Vipra Nārāyaṇa was put in prison. That night the Lord told the king in a dream that it was all his doing, to free his devotee from his past karma. The king released him with honour.</p>
+<p>He took the water that had washed devotees’ feet, and a new name: Toṇḍaraḍippoḍi, “dust of the devotees’ feet”. He never looked away from Raṅganātha again.</p>
+<p class="lesson"><b>What it shows</b> However far we fall, she speaks for us and he comes to fetch us.</p>
+</details>
+<details class="story" id="s-pan"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-srivatsa"/></svg></span><b>Tiruppāṇ Āzhvār</b><span lang="te">తిరుప్పాణాళ్వార్</span><small>Carried in on a priest’s shoulders</small></summary>
+<p>He was born outside the four castes, so by the custom of the time he did not set foot in Śrīraṅgam. Every day he stood on the south bank of the Kāvērī with his vīṇā, facing the temple, and sang to Raṅganātha.</p>
+<p>One day Lōkasāraṅga Muni came to fetch water for the Lord’s worship and told him to move. Lost in his song, he did not hear. The priest threw a stone. It struck his forehead, and blood ran down. The Āzhvār was only sorry to have been in the way. He asked forgiveness and moved off.</p>
+<p>When the priest got back, he found the shrine doors shut. The Lord was angry: “How could you do this to my dear devotee?” That night he gave his order: bring him here, carrying him on your shoulders.</p>
+<p>At dawn the priest fell at the Āzhvār’s feet. The Āzhvār refused, saying that he was not fit to set foot in Śrīraṅgam. “Then do not set foot,” said the priest. “Climb on my shoulders.” So he came in, singing nine verses on the way. Before Raṅganātha he sang the tenth: the eyes that have seen this Lord will look at nothing else. Then he merged into him.</p>
+<p class="lesson"><b>What it shows</b> Hurting a devotee hurts the Lord. Devotion counts, not birth.</p>
+</details>
+<details class="story" id="s-mangai"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bow"/></svg></span><b>Tirumaṅgai Āzhvār</b><span lang="te">తిరుమంగై ఆళ్వార్</span><small>The robber who was robbed of his heart</small></summary>
+<p>Nīlan was a fighter whom the Cōḷa king made a commander and gave a small territory. He fell in love with Kumudavalli. She set two conditions: he must receive pañca saṃskāram and become a Srivaishnava, and he must feed 1,008 devotees every day for a year. He agreed to both.</p>
+<p>He spent everything on feeding them, including the king’s taxes. He beat the army sent to arrest him, but was caught by a trick and held in a temple. Varadarāja of Kāñcī came in a dream and showed him treasure buried by the river Vēgavatī, and he paid the king.</p>
+<p>When that money ran out too, he robbed rich travellers so that the feeding would not stop. One night a wedding party came by, covered in jewels. He took everything. The bridegroom’s toe ring would not come off, so he bent down and pulled it off with his teeth. “Are you my Kaliyan?” said the bridegroom, admiring his nerve.</p>
+<p>Then he could not lift the bundle. “You have put a mantra on it,” he shouted, drawing his sword. “Tell me what it is!” The bridegroom whispered it in his ear: the Aṣṭākṣara, <i>ōṃ namō nārāyaṇāya</i>. He looked up and saw the Lord with Lakṣmī on Garuḍa.</p>
+<p>His first hymn is about finding that name, which does more good than one’s own mother. He travelled from Badarikāśramam to the far south, singing at temple after temple, and built the great wall at Śrīraṅgam, going around Toṇḍaraḍippoḍi’s garden so as not to disturb it. The tradition says that he paid for it by taking a golden image from Nāgapaṭṭinam.</p>
+<p class="lesson"><b>What it shows</b> He came to rob the Lord and went away with the one treasure that cannot be used up.</p>
+</details>
+<p class="lead">Retold in short from the traditional accounts at <a href="https://guruparamparai.wordpress.com/azhwars/" target="_blank" rel="noopener">guruparamparai.wordpress.com</a>, a Teṅgalai site. Details vary between tellings.</p>
+</div>
+<dialog id="who" aria-labelledby="who-name">
+<button type="button" class="shut" aria-label="Close">✕</button>
+<div id="who-sym"></div><h2 id="who-name"></h2><p id="who-te" lang="te"></p>
+<div id="who-body"></div>
+</dialog>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+
+// Tabs. The address keeps the tab (#hymns), so the browser's Back button works.
+const sections = $$("section");
+function show(moveFocus){
+  const id = location.hash.slice(1), cur = sections.find(s => s.id === id) || sections.find(s => s.id === store.get("tab")) || sections[0];
+  sections.forEach(s => s.hidden = s !== cur);
+  $$("nav a").forEach(a => a.hash === "#" + cur.id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  $("#title").textContent = cur.dataset.title;
+  $("#main").scrollTop = 0;
+  store.set("tab", cur.id);
+  dispatchEvent(new CustomEvent("tab", {detail: cur.id}));
+  if (moveFocus) $("#title").focus({preventScroll:true});
+}
+addEventListener("hashchange", () => show(true));
+
+// Menu button (narrow windows). Choosing a tab, clicking outside or Escape closes it.
+const menu = $("#menu");
+const setMenu = open => { document.body.classList.toggle("menu", open); menu.setAttribute("aria-expanded", open); };
+menu.onclick = () => setMenu(menu.getAttribute("aria-expanded") !== "true");
+addEventListener("click", e => { if (!menu.contains(e.target) && (e.target.closest("nav a") || !e.target.closest("nav"))) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("menu")) { setMenu(false); menu.focus(); } });
+
+// Player. It stays on while you change tabs. YouTube refuses to play in a page opened
+// as a plain file, so in that case the videos stay ordinary links to YouTube.
+const box = $("#player");
+let playing = null;
+function mark(link){
+  if (playing) { playing.removeAttribute("aria-current"); playing.querySelector(".len").textContent = playing.dataset.len; }
+  playing = link;
+  if (link) { const l = link.querySelector(".len"); link.dataset.len ??= l.textContent; link.setAttribute("aria-current","true"); l.textContent = "Playing"; }
+}
+function stop(){ const was = playing; mark(null); box.replaceChildren(); box.hidden = true; document.body.classList.remove("playing"); return was; }
+function play(link){
+  $("#film").pause();
+  const url = new URL(link.href), title = link.querySelector("b").textContent;
+  mark(link);
+  const frame = document.createElement("iframe");
+  frame.src = "https://www.youtube.com/embed/" + url.searchParams.get("v") + "?autoplay=1&playsinline=1&rel=0&start=" + (parseInt(url.searchParams.get("t")) || 0);
+  frame.title = title;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  const bar = document.createElement("div"), name = document.createElement("b"), yt = document.createElement("a"), x = document.createElement("button");
+  name.textContent = title;
+  yt.textContent = "YouTube"; yt.href = link.href; yt.target = "_blank"; yt.rel = "noopener"; yt.setAttribute("aria-label","Open on YouTube");
+  x.type = "button"; x.textContent = "Close"; x.onclick = () => { const was = stop(); if (was && was.offsetParent) was.focus(); };
+  bar.append(name);
+  const after = link.closest("li").nextElementSibling;
+  if (after) { const n = document.createElement("button"); n.type = "button"; n.textContent = "Next"; n.onclick = () => play(after.querySelector("a")); bar.append(n); }
+  bar.append(yt, x);
+  box.replaceChildren(frame, bar);
+  box.hidden = false;
+  document.body.classList.add("playing");
+}
+if (location.protocol !== "file:") $("#main").addEventListener("click", e => {
+  const link = e.target.closest("a.video");
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  if (link !== playing) play(link);
+});
+
+// Aradhana video with slokas. The video has no chanting, so its scenes are shorter than
+// the recitation: it pauses at the end of each step until Next (or play) is pressed.
+{
+  const film = $("#film"), wait = $("#wait"), jump = $("#jump"), text = $("#slokas"), root = $("#reader");
+  const back = root.querySelector(".back"), next = root.querySelector(".next"), where = root.querySelector(".where");
+  let steps = [], cur = 0, held = false, loaded = false;
+  const make = (tag, content, cls) => { const e = document.createElement(tag); if (content) e.textContent = content; if (cls) e.className = cls; return e; };
+  const stepAt = t => Math.max(0, steps.findLastIndex(s => s.video_start <= t + .15));
+
+  function draw(){
+    const s = steps[cur], out = [make("h3", s.title_te), make("p", s.title_en)];
+    out[0].lang = "te";
+    let part = null;
+    for (const c of s.cards) {
+      if (c.part && c.part !== part) out.push(make("h4", c.part));
+      part = c.part;
+      const p = make("p", "", "card"); p.lang = "te";
+      p.append(...c.lines.map(l => make("span", l.replace(/ (?=[।॥])/g, "\u00a0"))));
+      out.push(p);
+    }
+    text.replaceChildren(...out);
+    jump.value = cur;
+    where.textContent = `Step ${cur + 1} of ${steps.length}`;
+    back.disabled = cur === 0;
+    next.textContent = cur < steps.length - 1 ? "Next" : "Start over";
+  }
+  function top(){ // bring the start of the slokas back into view, below the video when stacked
+    const m = $("#main"), box = root.querySelector(".text").getBoundingClientRect(), v = root.querySelector(".screen").getBoundingClientRect();
+    const edge = box.top >= v.bottom || box.left < v.right ? m.getBoundingClientRect().top + v.height + 8 : m.getBoundingClientRect().top + 16;
+    if (box.top < edge) m.scrollTop += box.top - edge;
+  }
+  function follow(i){ if (i === cur) return; cur = i; held = false; draw(); top(); }
+  function go(i){
+    const running = film.currentTime > 0 || !film.paused;
+    cur = i; held = false; draw(); top();
+    film.currentTime = steps[i].video_start + .05;
+    if (running) film.play().catch(() => {});
+  }
+  film.ontimeupdate = () => {
+    if (!steps.length || film.seeking || film.paused) return;
+    const t = film.currentTime, end = steps[cur].video_end;
+    if (wait.checked && !held && t >= end - .3 && t < end + 1.5) { held = true; film.pause(); if (t > end - .15) film.currentTime = end - .3; return; }
+    follow(stepAt(t));
+  };
+  film.onseeked = () => { if (!steps.length) return; follow(stepAt(film.currentTime)); if (film.currentTime < steps[cur].video_end - 1) held = false; };
+  // The video is not in the public copy of this app, so show the text alone if it is missing
+  film.onerror = () => { film.hidden = true; wait.closest("label").hidden = true; };
+  film.onplay = () => { if (playing) stop(); };
+  jump.onchange = () => go(+jump.value);
+  next.onclick = () => go((cur + 1) % steps.length);
+  back.onclick = () => go(cur - 1);
+
+  addEventListener("tab", async e => {
+    if (e.detail !== "aradhanam") { film.pause(); return; }
+    if (loaded) return;
+    loaded = true;
+    // Loaded whole: the simple local server cannot send parts of a file, which jumping needs.
+    fetch("aradhana-video-small.mp4").then(r => r.ok ? r.blob() : Promise.reject()).then(b => film.src = URL.createObjectURL(b)).catch(() => film.src = "aradhana-video-small.mp4");
+    try {
+      steps = (await (await fetch("slokas.json")).json()).sections;
+      jump.replaceChildren(...steps.map((s,i) => new Option(`${i + 1}. ${s.title_en}`, i)));
+      draw();
+    } catch { text.replaceChildren(make("p", "The slokas could not be loaded. Open the app with Vedic Practice.command.")); }
+  });
+}
+
+// Step-by-step guides. A guide has one list of steps, or several with a switch above them.
+for (const guide of $$(".guide")) {
+  const lists = [...guide.querySelectorAll(".steps")], tabs = [...guide.querySelectorAll("[data-part]")];
+  const back = guide.querySelector(".back"), next = guide.querySelector(".next"), where = guide.querySelector(".where");
+  let part = 0, step = 0;
+  const items = () => [...lists[part].children];
+  const draw = moveFocus => {
+    lists.forEach((l,i) => l.hidden = i !== part);
+    tabs.forEach((t,i) => t.setAttribute("aria-pressed", i === part));
+    const all = items(), last = step === all.length - 1;
+    all.forEach((li,i) => li.hidden = i !== step);
+    where.textContent = `Step ${step + 1} of ${all.length}`;
+    back.disabled = part === 0 && step === 0;
+    next.textContent = !last ? "Next" : part < lists.length - 1 ? "After meal" : "Start over";
+    if (moveFocus) {
+      const t = all[step].querySelector("b"); t.tabIndex = -1; t.focus({preventScroll:true});
+      const m = $("#main"); m.scrollTop += guide.getBoundingClientRect().top - m.getBoundingClientRect().top - 16;
+    }
+  };
+  tabs.forEach((t,i) => t.onclick = () => { part = i; step = 0; draw(false); });
+  next.onclick = () => { if (step < items().length - 1) step++; else { part = (part + 1) % lists.length; step = 0; } draw(true); };
+  back.onclick = () => { if (step > 0) step--; else { part--; step = items().length - 1; } draw(true); };
+  draw(false);
+}
+
+/* Tree of teachers: tap a name for details */
+const people = {"Śrīman Nārāyaṇa":{"about":["The first ācārya. Every Srivaishnava line of teachers begins with him, together with Śrī."],"rows":[]},
+"Mahālakṣmī":{"about":["She is Śrī, the Lord’s consort. She pleads for us, so that he accepts us. The tradition is called Śrī-vaiṣṇavam because of her."],"rows":[]},
+"Viṣvaksēna":{"about":["Commander of the Lord’s hosts, who manages everything in Vaikuṇṭham. He is worshipped first to remove obstacles, and Nammāzhvār is his aṃśa."],"rows":[["Month and star","Aippasi (Oct–Nov), Pūrvāṣāḍhā"],["Also called","Sēnai Mudaliyār, Śēṣāśana"]]},
+"Poygai Āzhvār":{"about":["The first of the first three Āzhvārs. He was found on a lotus in a temple pond; <i>poygai</i> means pond.","One stormy night at Tirukkōvalūr, he, Bhūtam and Pēy sheltered in a tiny passage. They felt a fourth person pressing in: the Lord. Poygai lit a lamp in verse, with the world as the lamp and the sea as its oil."],"rows":[["Birthplace","Kāñcīpuram"],["Month and star","Aippasi (Oct–Nov), Śravaṇam"],["Aṃśa of","Pāñcajanya, the conch"],["Also called","Sarō Yōgi, Kāsāra Yōgi"],["Works","Mudal Tiruvandādi (100 verses)"]]},
+"Bhūtattāzhvār":{"about":["The second of the first three. He was found on a flower at Kaḍalmallai, by the sea.","In the passage at Tirukkōvalūr, he lit the second lamp: love as the lamp, longing as the oil and the mind as the wick."],"rows":[["Birthplace","Mahābalipuram (Tirukkaḍalmallai)"],["Month and star","Aippasi (Oct–Nov), Dhaniṣṭhā"],["Aṃśa of","Kaumōdakī, the mace"],["Works","Iraṇḍām Tiruvandādi (100 verses)"]]},
+"Pēyāzhvār":{"about":["The third of the first three. <i>Pēy</i> means possessed: he was mad with love for the Lord.","By the light of the other two lamps he saw the Lord with Lakṣmī, and began “Tirukkaṇḍēn…”, “I have seen Śrī”."],"rows":[["Birthplace","Mylapore, Chennai"],["Month and star","Aippasi (Oct–Nov), Śatabhiṣā"],["Aṃśa of","Nandaka, the sword"],["Also called","Mahadāhvaya"],["Works","Mūnṟām Tiruvandādi (100 verses)"]]},
+"Tirumazhisai Āzhvār":{"about":["He studied many paths before settling on Nārāyaṇa, and met the first three Āzhvārs.","When the king banished his disciple Kaṇikaṇṇan from Kāñcī, he left too and asked the Lord to come along. The Lord rolled up his serpent bed and followed, and returned when they did. That Lord is called Yathōktakāri, “he who does as told”."],"rows":[["Birthplace","Tirumazhisai, near Chennai"],["Month and star","Tai (Jan–Feb), Makhā"],["Aṃśa of","Sudarśana, the discus"],["Also called","Bhaktisāra"],["Works","Nānmugan Tiruvandādi (96 verses), Tiruccanda Viruttam (120)"]]},
+"Nammāzhvār":{"about":["The foremost Āzhvār. The others are called his limbs, and he alone is part of the line of ācāryas. The śaṭhāri placed on your head in temples bears his name.","He sat silent in yoga under a tamarind tree for 16 years, until Madhurakavi asked him a question. His four works are honoured as the essence of the four Vēdas. Long afterwards he gave all 4,000 hymns to Nāthamuni in a vision."],"rows":[["Birthplace","Āzhvār Tirunagari (Tirukkurugūr)"],["Month and star","Vaikāsi (May–Jun), Viśākhā"],["Aṃśa of","Viṣvaksēna"],["Also called","Śaṭhakōpa, Parāṅkuśa, Māṟan, Vakuḷābharaṇa"],["Works","Tiruvāymozhi (1,102 verses), Tiruviruttam (100), Tiruvāśiriyam (7), Periya Tiruvandādi (87)"],["Dēśika’s tribute","Dramiḍōpaniṣad Tātparya Ratnāvaḷi, on the Tiruvāymozhi"]]},
+"Madhurakavi Āzhvār":{"about":["He sang not about the Lord but about his guru, Nammāzhvār. He is the model of devotion to one’s ācārya.","While travelling in the north he saw a light in the southern sky and followed it to Nammāzhvār under the tamarind tree. Reciting his hymn 12,000 times is how Nāthamuni won Nammāzhvār’s vision."],"rows":[["Birthplace","Tirukkōḷūr"],["Month and star","Cittirai (Apr–May), Citrā"],["Aṃśa of","Lists differ; some say Garuḍa"],["Teacher","Nammāzhvār"],["Works","Kaṇṇinuṇ Śiruttāmbu (11 verses)"],["Dēśika’s tribute","Madhurakavi Hṛdayam"]],"hymn":"Kaṇṇinuṇ Śiruttāmbu"},
+"Kulaśēkhara Āzhvār":{"about":["A Cēra king who cared more for Rāma and his devotees than for his throne.","Hearing how Rāma faced the demons alone, he ordered out his army to help. He prayed to be even a step at Tirumala, so the threshold before the Lord there is called the Kulaśēkhara step."],"rows":[["Birthplace","Tiruvañjikkaḷam, Kerala"],["Month and star","Māsi (Feb–Mar), Punarvasu"],["Aṃśa of","Kaustubha, the Lord’s gem"],["Also called","Kollikkāvalan"],["Works","Perumāḷ Tirumozhi (105 verses)"]]},
+"Periyāzhvār":{"about":["He grew flowers and made garlands for the Lord at Śrīvilliputtūr. He is Āṇḍāḷ’s father.","He proved Nārāyaṇa supreme in the Pāṇḍya king’s court. When the Lord appeared on Garuḍa to see him honoured, he worried for the Lord’s safety and sang “Pallāṇḍu”, “live many years”. That is why he is Periya, the great one."],"rows":[["Birthplace","Śrīvilliputtūr"],["Month and star","Āni (Jun–Jul), Svātī"],["Aṃśa of","Garuḍa"],["Also called","Viṣṇucitta, Bhaṭṭar Pirān"],["Works","Tiruppallāṇḍu (12 verses), Periyāzhvār Tirumozhi (461)"]],"hymn":"Tiruppallāṇḍu, and Pūccūḍal and Kāppiḍal from his Tirumozhi"},
+"Āṇḍāḷ":{"about":["The only woman among the 12. Periyāzhvār found her as a baby beneath a tulasī plant.","She wore the Lord’s garlands before they were offered, and he preferred them that way. She would marry only him, and merged into Raṅganātha at Śrīraṅgam. Her Tiruppāvai is sung through Mārgazhi (Dhanurmāsa)."],"rows":[["Birthplace","Śrīvilliputtūr"],["Month and star","Āḍi (Jul–Aug), Pūrva Phalgunī (Pubba)"],["Aṃśa of","Bhūdēvī"],["Also called","Gōdā, Śūḍikkoḍutta Nācciyār"],["Works","Tiruppāvai (30 verses), Nācciyār Tirumozhi (143)"],["Dēśika’s tribute","Gōdā Stuti"]],"hymn":"Tiruppāvai"},
+"Toṇḍaraḍippoḍi Āzhvār":{"about":["His name means “dust of the devotees’ feet”. He grew a tulasī and flower garden for Raṅganātha at Śrīraṅgam and sang of him alone.","He was once infatuated with a courtesan, Dēvadēvi. The Lord rescued him, and he gave the rest of his life to service. His Tiruppaḷḷiyezhucci wakes the Lord at dawn."],"rows":[["Birthplace","Tirumaṇḍaṅguḍi"],["Month and star","Mārgazhi (Dec–Jan), Jyēṣṭhā"],["Aṃśa of","Vanamālā, the garland"],["Also called","Vipra Nārāyaṇa, Bhaktāṅghrirēṇu"],["Works","Tirumālai (45 verses), Tiruppaḷḷiyezhucci (10)"]],"hymn":"Tiruppaḷḷiyezhucci"},
+"Tiruppāṇ Āzhvār":{"about":["A singer of the Pāṇar community, who praised Raṅganātha from the bank of the Kāvērī because custom kept him from entering Śrīraṅgam.","The Lord told the priest Lōkasāraṅga Muni to carry him in on his shoulders. He sang ten verses describing the Lord from feet to eyes, then merged into him."],"rows":[["Birthplace","Uṟaiyūr, near Śrīraṅgam"],["Month and star","Kārttigai (Nov–Dec), Rōhiṇī"],["Aṃśa of","Śrīvatsa, the mark on the Lord’s chest"],["Also called","Munivāhana, Yōgivāhana"],["Works","Amalanādipirān (10 verses)"],["Dēśika’s tribute","Munivāhana Bhōgam"]],"hymn":"Amalanādipirān"},
+"Tirumaṅgai Āzhvār":{"about":["The last Āzhvār: a chieftain who won Kumudavalli’s hand by becoming a devotee and feeding devotees every day.","When his money ran out he turned to robbery. The Lord came disguised as a bridegroom, was robbed, and gave him the Aṣṭākṣara mantra. He then sang at more than 80 divya dēśams and built at Śrīraṅgam."],"rows":[["Birthplace","Tirukkuṟaiyalūr"],["Month and star","Kārttigai (Nov–Dec), Kṛttikā"],["Aṃśa of","Śārṅga, the bow"],["Also called","Parakāla, Kaliyan"],["Works","Periya Tirumozhi (1,084 verses), Tirukkuṟuntāṇḍakam (20), Tiruneḍuntāṇḍakam (30), Tiruvezhukūṟṟirukkai, Śiriya Tirumaḍal, Periya Tirumaḍal"]]},
+"Nāthamuni":{"about":["The first ācārya after the Āzhvārs. He received the 4,000 hymns from Nammāzhvār in a vision, arranged them and had them sung again."],"rows":[["Birthplace","Kāṭṭumannārkōyil (Vīranārāyaṇapuram)"],["Month and star","Āni (Jun–Jul), Anūrādhā"],["Works","Nyāya Tattvam, Yōga Rahasyam"]]},
+"Uyyakkoṇḍār":{"about":["Nāthamuni’s main disciple, who spread the 4,000 hymns.","Sent as an escort, he was treated as a servant and given leftovers. He was glad to have devotees’ remains, and Nāthamuni was so pleased that he gave him this name."],"rows":[["Birthplace","Tiruveḷḷaṟai"],["Month and star","Cittirai (Apr–May), Kṛttikā"],["Also called","Puṇḍarīkākṣa"],["Teacher","Nāthamuni"]]},
+"Maṇakkāl Nambi":{"about":["He brought Āḷavandār back from kingship to the tradition. He befriended the palace cook and sent the king a spinach dish daily; when he stopped, the king asked for him."],"rows":[["Birthplace","Maṇakkāl, near Śrīraṅgam"],["Month and star","Māsi (Feb–Mar), Makhā"],["Also called","Rāma Miśra"],["Teacher","Uyyakkoṇḍār"]]},
+"Āḷavandār":{"about":["Nāthamuni’s grandson. As a boy he won a court debate and half a kingdom, then gave it up.","He chose Rāmānuja from afar but died before they met. Three of his fingers stayed folded until Rāmānuja promised to complete his three wishes."],"rows":[["Birthplace","Kāṭṭumannārkōyil"],["Month and star","Āḍi (Jul–Aug), Uttarāṣāḍhā"],["Also called","Yāmunācārya"],["Teacher","Maṇakkāl Nambi"],["Works","Stōtra Ratnam, Catuśślōkī, Gītārtha Saṅgraham, Āgama Prāmāṇyam, Siddhi Trayam"],["Dēśika’s tribute","Commentaries on the Stōtra Ratnam and Catuśślōkī"]]},
+"Periya Nambi":{"about":["Sent by Āḷavandār to bring Rāmānuja from Kāñcī. He gave Rāmānuja pañca saṃskāram at Madurāntakam."],"rows":[["Birthplace","Śrīraṅgam"],["Month and star","Mārgazhi (Dec–Jan), Jyēṣṭhā"],["Also called","Mahāpūrṇa"],["Teacher","Āḷavandār"],["Works","Tiruppatikkōvai"]]},
+"Rāmānuja":{"about":["The centre of the whole line. He set Viśiṣṭādvaita on firm ground with the Śrī Bhāṣya, fulfilling Āḷavandār’s wishes.","He organised worship at Śrīraṅgam and appointed 74 leaders to carry the teaching on. When Tirukkōṭṭiyūr Nambi taught him the secret meanings of the mantras, he shared them out of compassion."],"rows":[["Birthplace","Śrīperumbudūr"],["Month and star","Cittirai (Apr–May), Ārdrā (Tiruvādirai)"],["Also called","Emperumānār, Yatirāja, Uḍaiyavar, Bhāṣyakāra"],["Teacher","Periya Nambi, and four others"],["Works","Śrī Bhāṣyam, Gītā Bhāṣyam, Vēdārtha Saṅgraham, Vēdānta Dīpam, Vēdānta Sāram, Gadya Trayam, Nitya Grantham"],["Dēśika’s tribute","Yatirāja Saptati"]]},
+"Kiḍāmbi Āccān":{"about":["He ran Rāmānuja’s kitchen after someone tried to poison Rāmānuja. He studied Vēdānta under him many times and was entrusted with the rahasyas."],"rows":[["Also called","Praṇatārtihara, Maḍappaḷḷi Āccān"],["Teacher","Rāmānuja"]]},
+"Kiḍāmbi Rāmānuja Piḷḷān":{"about":["Son of Kiḍāmbi Āccān. The source I used says little else is known about him."],"rows":[["Month and star","Aippasi (Oct–Nov), Pūrvāṣāḍhā"],["Teacher","Kiḍāmbi Āccān"]]},
+"Kiḍāmbi Raṅgarājar":{"about":["Grandson of Kiḍāmbi Āccān and father of Appuḷḷār."],"rows":[["Month and star","Paṅguni (Mar–Apr), Rōhiṇī"],["Also called","Padmanābhācārya"],["Teacher","Kiḍāmbi Rāmānuja Piḷḷān"]]},
+"Tirukkurugai Pirān Piḷḷān":{"about":["Son of Tirumalai Nambi, and regarded as Rāmānuja’s son in knowledge. He wrote the first commentary on the Tiruvāymozhi at Rāmānuja’s command."],"rows":[["Birthplace","Tirumala"],["Month and star","Aippasi (Oct–Nov), Pūrvāṣāḍhā"],["Also called","Kurukēśa"],["Teacher","Rāmānuja"],["Works","Āṟāyirappaḍi (6,000)"]]},
+"Eṅgaḷāzhvān":{"about":["He taught the Śrī Bhāṣya and wrote a commentary on the Viṣṇu Purāṇa. Despite his name, he is not one of the 12 Āzhvārs."],"rows":[["Birthplace","Tiruveḷḷaṟai"],["Month and star","Svātī (lists differ on the month)"],["Also called","Viṣṇucitta"],["Teacher","Tirukkurugai Pirān Piḷḷān"],["Works","Viṣṇucittīyam"]]},
+"Naḍādūr Ammāḷ":{"about":["He offered the Lord at Kāñcī milk at just the right warmth, and the Lord asked, “Are you my mother?” So he is called Ammāḷ.","His Śrī Bhāṣya lessons were written down by Sudarśana Sūri as the Śrutaprakāśikā."],"rows":[["Birthplace","Kāñcīpuram"],["Month and star","Cittirai (Apr–May), Citrā"],["Also called","Vātsya Varadaguru"],["Teacher","Eṅgaḷāzhvān"],["Works","Tattvasāram, Prapanna Pārijātam, Āhnika Cūḍāmaṇi and others"]]},
+"Kiḍāmbi Appuḷḷār":{"about":["The initiation line and the teaching line meet in him. He taught everything to his sister’s son, Vēdānta Dēśika.","<i>Puḷ</i> means bird: elders thought him so learned that he must be Garuḍa."],"rows":[["Birthplace","Kāñcīpuram"],["Month and star","Cittirai (Apr–May), Ārdrā (Tiruvādirai)"],["Also called","Ātrēya Rāmānuja"],["Teacher","His father Raṅgarājar, and Naḍādūr Ammāḷ"],["Works","Nyāya Kuliśam"]]},
+"Vēdānta Dēśika":{"about":["The great ācārya of the Vaḍagalai tradition. He wrote over 100 works in Sanskrit, Tamil and Maṇipravāḷam.","He recited the Garuḍa mantra at Tiruvahīndrapuram, and Garuḍa gave him the Hayagrīva mantra. He is said to have written the 1,000 verses of the Pādukā Sahasram in one night."],"rows":[["Birthplace","Tūppul, Kāñcīpuram"],["Month and star","Puraṭṭāsi (Sep–Oct), Śravaṇam"],["Aṃśa of","The bell (ghaṇṭā) of the Lord of Tirumala"],["Also called","Vēṅkaṭanātha, Kavitārkika Siṃha, Sarvatantra Svatantra"],["Teacher","Kiḍāmbi Appuḷḷār"],["Works","Rahasya Traya Sāram, Pādukā Sahasram, Hayagrīva Stōtram, Dayā Śatakam, Garuḍa Daṇḍakam, Tattva Muktā Kalāpam and many more"]]},
+"Nainārācārya":{"about":["Dēśika’s son and disciple, who taught across the country. The praise of Dēśika sung at the close of worship is his."],"rows":[["Birthplace","Kāñcīpuram"],["Month and star","Āvaṇi (Aug–Sep), Rōhiṇī"],["Also called","Kumāra Varadācārya, Varadanātha"],["Teacher","Vēdānta Dēśika"],["Works","Piḷḷai Andādi, Dēśika Prapatti, Dēśika Maṅgaḷam"]]},
+"Brahmatantra Svatantra Jīyar":{"about":["A devoted disciple of Dēśika and the first head of the Parakāla Maṭha."],"rows":[["Birthplace","Tirumala"],["Month and star","Puraṭṭāsi (Sep–Oct), Śravaṇam"],["Also called","Pēraruḷāḷa Jīyar"],["Teacher","Vēdānta Dēśika and Nainārācārya"]]},
+"Parakāla Maṭha":{"about":["Its first head was Brahmatantra Svatantra Jīyar, Dēśika’s disciple. It is based in Mysore and worships Lakṣmī Hayagrīva."],"rows":[]},
+"Ahōbila Maṭha":{"about":["Begun by Ādivaṇ Śaṭhakōpa Jīyar, who was given sannyāsa in 1398 by Lord Lakṣmī Nṛsiṃha himself. He restored the Āzhvār Tirunagari temple and Nammāzhvār’s image there. Its heads are called Azhagiya Siṅgar."],"rows":[]},
+"Āṇḍavan Āśramams":{"about":["They come from Tirukkuḍandai Dēśikan, a householder ācārya with three sannyāsi disciples. That is why the line is called Munitraya, “three sages”.","One disciple greeted him with Nammāzhvār’s words “you have ruled me”. His teacher replied that he would now be the one to rule, or <i>āṇḍavan</i>."],"rows":[]},
+"Embār":{"about":["Rāmānuja’s cousin, known as his shadow. As a young man he saved Rāmānuja from a plot on his life."],"rows":[["Birthplace","Madhuramaṅgalam"],["Month and star","Tai (Jan–Feb), Punarvasu"],["Also called","Gōvinda Bhaṭṭar"],["Teacher","Tirumalai Nambi, and Rāmānuja"],["Works","Vijñāna Stuti, Emperumānār Vaḍivazhagu Pāśuram"]]},
+"Parāśara Bhaṭṭar":{"about":["Son of Kūrattāzhvān, brought up as the child of Raṅganātha and Raṅganāyakī. He was a brilliant debater even as a boy. Vaḍagalais revere him too."],"rows":[["Birthplace","Śrīraṅgam"],["Month and star","Vaikāsi (May–Jun), Anūrādhā"],["Teacher","Embār"],["Works","Bhagavad Guṇa Darpaṇam (on the Viṣṇu Sahasranāma), Śrī Guṇaratna Kōśam, Śrīraṅgarāja Stavam, Aṣṭaślōkī"]]},
+"Nañjīyar":{"about":["An Advaita scholar until Bhaṭṭar defeated him in debate at Mēlkōṭe. He then became Bhaṭṭar’s devoted disciple."],"rows":[["Birthplace","Tirunārāyaṇapuram (one list says Śrīraṅgam)"],["Month and star","Paṅguni (Mar–Apr), Uttara Phalgunī"],["Also called","Vēdānti"],["Teacher","Parāśara Bhaṭṭar"],["Works","Oṉbadināyirappaḍi (9,000), on the Tiruvāymozhi"]]},
+"Nampiḷḷai":{"about":["Famous for his talks on the Tiruvāymozhi at Śrīraṅgam. The river swept away Nañjīyar’s manuscript in his care, and he rewrote it so well that Nañjīyar gave him this name."],"rows":[["Birthplace","Nambūr"],["Month and star","Kārttigai (Nov–Dec), Kṛttikā"],["Also called","Varadarājar, Lōkācārya"],["Teacher","Nañjīyar"]]},
+"Vaḍakku Tiruvīdhi Piḷḷai":{"about":["He wrote down Nampiḷḷai’s talks as the Īḍu, the best-known commentary on the Tiruvāymozhi. He is the father of Piḷḷai Lōkācārya."],"rows":[["Birthplace","Śrīraṅgam"],["Month and star","Āni (Jun–Jul), Svātī"],["Also called","Śrī Kṛṣṇapāda"],["Teacher","Nampiḷḷai"],["Works","Īḍu 36,000 Paḍi"]]},
+"Piḷḷai Lōkācārya":{"about":["The leading early teacher of the Teṅgalai tradition. During the Muslim invasion he carried Śrīraṅgam’s Namperumāḷ to safety, while Dēśika saved the Śrutaprakāśikā. Lists give different dates for him."],"rows":[["Birthplace","Śrīraṅgam"],["Month and star","Aippasi (Oct–Nov), Śravaṇam (one list says Āvaṇi, Rōhiṇī)"],["Teacher","Vaḍakku Tiruvīdhi Piḷḷai"],["Works","Mumukṣuppaḍi, Tattva Trayam, Śrīvacana Bhūṣaṇam; 18 rahasya works in all"]]},
+"Tiruvāymozhi Piḷḷai":{"about":["He gave his life to Nammāzhvār and the Tiruvāymozhi, and rebuilt worship at Āzhvār Tirunagari."],"rows":[["Birthplace","Kuntīnagaram, Pāṇḍya country"],["Month and star","Vaikāsi (May–Jun), Viśākhā"],["Also called","Śrīśailēśa"],["Teacher","Piḷḷai Lōkācārya"],["Works","Svāpadēśam on Periyāzhvār Tirumozhi"]]},
+"Maṇavāḷa Māmunigaḷ":{"about":["Honoured by Teṅgalais as Rāmānuja come again. He taught the Īḍu before Raṅganātha for ten months, and tradition says the Lord then took him as his own ācārya."],"rows":[["Birthplace","Āzhvār Tirunagari"],["Month and star","Aippasi (Oct–Nov), Mūlā"],["Also called","Ramyajāmātṛ Muni, Periya Jīyar"],["Teacher","Tiruvāymozhi Piḷḷai"],["Works","Upadēśa Ratnamālai, Yatirāja Viṃśati and commentaries"]]}};
+const symbols = {"Poygai Āzhvār": "conch", "Bhūtattāzhvār": "mace", "Pēyāzhvār": "sword", "Tirumazhisai Āzhvār": "discus", "Nammāzhvār": "staff", "Madhurakavi Āzhvār": "garuda", "Kulaśēkhara Āzhvār": "gem", "Periyāzhvār": "garuda", "Āṇḍāḷ": "lotus", "Toṇḍaraḍippoḍi Āzhvār": "garland", "Tiruppāṇ Āzhvār": "srivatsa", "Tirumaṅgai Āzhvār": "bow"};
+const tales = {"Poygai Āzhvār": "three", "Bhūtattāzhvār": "three", "Pēyāzhvār": "three", "Tirumazhisai Āzhvār": "mazhisai", "Nammāzhvār": "namm", "Madhurakavi Āzhvār": "madhura", "Kulaśēkhara Āzhvār": "kula", "Periyāzhvār": "periya", "Āṇḍāḷ": "andal", "Toṇḍaraḍippoḍi Āzhvār": "tondar", "Tiruppāṇ Āzhvār": "pan", "Tirumaṅgai Āzhvār": "mangai"};
+// The Divya Prabandham story is written once, in the Nityānusandhānam tab, and shown here too
+document.getElementById('prabandham-copy').replaceWith(document.querySelector('.prabandham-story').cloneNode(true));
+const views = document.querySelectorAll('.views button');
+const view = id => views.forEach(b => {
+  const on = b.dataset.view === id;
+  b.setAttribute('aria-pressed', on);
+  document.getElementById(b.dataset.view).hidden = !on;
+});
+views.forEach(b => b.onclick = () => view(b.dataset.view));
+const who = document.getElementById('who');
+document.querySelectorAll('button.who').forEach(b => b.addEventListener('click', () => {
+  const d = people[b.textContent], te = b.closest('li').querySelector('[lang=te]');
+  document.getElementById('who-name').textContent = b.textContent;
+  const sym = symbols[b.textContent];
+  document.getElementById('who-sym').innerHTML = sym ? `<svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${sym}"/></svg>` : '';
+  document.getElementById('who-te').textContent = te ? te.textContent : '';
+  document.getElementById('who-body').innerHTML = d.about.map(x => `<p>${x}</p>`).join('') +
+    (d.rows.length || d.hymn ? '<dl>' + d.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') +
+    (d.hymn ? `<div><dt>In your <a href="#hymns">Nityānusandhānam tab</a></dt><dd>${d.hymn}</dd></div>` : '') + '</dl>' : '');
+  if (tales[b.textContent]) document.getElementById('who-body').insertAdjacentHTML('beforeend', `<button type="button" class="tale" data-tale="${tales[b.textContent]}">Read the story</button>`);
+  who.showModal(); who.scrollTop = 0;
+}));
+who.addEventListener('click', e => {
+  const t = e.target.closest('.tale');
+  if (t) {
+    who.close(); view('stories');
+    const s = document.getElementById('s-' + t.dataset.tale);
+    s.open = true; s.firstElementChild.focus({preventScroll: true}); s.scrollIntoView();
+  }
+  if (e.target === who || e.target.closest('.shut, a')) who.close(); });
+window.addEventListener('hashchange', () => who.close());
+
+show(false);
+</script>
+</body>
+</html>
