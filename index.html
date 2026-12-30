@@ -95,7 +95,7 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 
 /* Tree of teachers */
 #nyasa,#hymns{max-width:1120px;container-type:inline-size}
-#nyasa>:not(.reader),#hymns>.tree{max-width:640px;margin-left:auto;margin-right:auto}
+#nyasa>:not(.reader,.script),#hymns>.tree{max-width:640px;margin-left:auto;margin-right:auto}
 .tube{aspect-ratio:16/9;min-height:200px;max-height:42dvh;width:100%;background:#000}
 .tube iframe{display:block;width:100%;height:100%;border:0}
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -106,7 +106,10 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 .recital .screen{margin-top:0}
 .recital .verse{position:relative;border:2px solid transparent;transition:border-color .2s}
 .recital .verse.now{border-color:var(--gold)}
-.recital .verse p[lang=te]{padding-right:44px}
+.recital .verse p[lang]{padding-right:44px}
+body:not(.english) .recital .verse p[lang$=Latn],.english .recital .verse p[lang=te]{display:none}
+.recital .verse p[lang$=Latn]{font-size:1.1rem;line-height:1.65}
+.recital .verse p:nth-last-child(2)[lang=te]{margin:0}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .pick button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card);color:var(--ink);font-size:.95rem;font-weight:600}
 .pick button[aria-pressed=true]{background:var(--accent);color:var(--on)}
@@ -229,6 +232,7 @@ symbol .n{fill:none}
 #who .tale{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-weight:600;cursor:pointer}
 .switch{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:14px}
 .switch button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:600;color:var(--soft)}
+.script{max-width:280px}
 .switch [aria-pressed=true]{background:var(--card);color:var(--accent)}
 .steps{list-style:none;margin:0;padding:0}
 .steps li{background:var(--card);border-radius:16px;padding:20px}
@@ -480,6 +484,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </details>
 </div>
 <div class="pick" role="group" aria-label="Choose a hymn"></div>
+<div class="switch script" role="group" aria-label="Show the verses in"><button type="button" data-script="te" lang="te" aria-label="Telugu">తెలుగు</button><button type="button" data-script="en">English</button></div>
 <div class="reader recital" id="hymn">
 <div class="screen">
 <div class="tube"><div id="hymn-video"></div></div>
@@ -532,6 +537,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 
 <section id="nyasa" data-title="Nyāsa Daśakam" hidden>
 <p class="lead">Ten verses of surrender by Vēdānta Dēśika, spoken to Varadarāja of Kāñcī. <i>Nyāsa</i> means placing: we place ourselves, and the burden of protecting us, at the Lord’s feet. It is commonly recited during daily tiruvārādhanam.</p>
+<div class="switch script" role="group" aria-label="Show the verses in"><button type="button" data-script="te" lang="te" aria-label="Telugu">తెలుగు</button><button type="button" data-script="en">English</button></div>
 <div class="reader recital" id="recital">
 <div class="screen">
 <div class="tube"><div id="recital-video"></div></div>
@@ -1044,6 +1050,14 @@ function recital(tab, root, videoId){
   // Only one video on the page: opening a recital closes the player, leaving it pauses the recital.
   addEventListener("tab", e => { if (e.detail === tab) { stop(); load(); } else if (ready) yt.pauseVideo(); });
   return show;
+}
+
+// Verses in Telugu or English letters, one choice for both recital tabs
+{
+  const all = [...document.querySelectorAll("[data-script]")];
+  const set = s => { document.body.classList.toggle("english", s === "en"); all.forEach(b => b.setAttribute("aria-pressed", b.dataset.script === s)); };
+  all.forEach(b => b.onclick = () => { set(b.dataset.script); store.set("script", b.dataset.script); });
+  set(store.get("script") === "en" ? "en" : "te");
 }
 
 // Nyasa Dasakam
