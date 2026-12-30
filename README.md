@@ -8,7 +8,7 @@ Most mantra texts follow the PDFs at [prapatti.com](https://www.prapatti.com/), 
 
 ## Credits and use
 
-For personal use only, to keep the most used recitations and texts in one place. The videos play from YouTube, mainly [Amutham Music](https://www.youtube.com/@AmuthamMusic) with Malola Kannan's recitations, and all rights stay with their owners.
+Only for my personal use, to keep the most used recitations and texts in one place. It was generated with AI from publicly available information and can contain mistakes. I do not recommend that others follow it; please learn from your own ācārya or guru. The videos play from YouTube, mainly [Amutham Music](https://www.youtube.com/@AmuthamMusic) with Malola Kannan's recitations, and all rights stay with their owners.
 
 ## Pictures
 

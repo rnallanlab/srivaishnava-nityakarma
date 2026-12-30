@@ -362,7 +362,12 @@ header::after{display:none}
 header h1{flex:1;font-size:1.3rem;line-height:1.25;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back,#menu{display:grid;place-items:center;width:46px;height:46px;margin:-6px -8px;flex:none;border:0;border-radius:12px;background:none;color:#fff}
 .back{margin-right:-6px}
-@media(max-width:560px){.back:not(.homebtn){display:none}}
+@media(max-width:480px){body header{gap:4px;padding-inline:14px}body>header h1:first-of-type{font-size:min(1.05rem,3.7vw)}}
+@media(max-width:560px){body .over{display:none}.lang span{display:none}body .lang button{padding:0 6px;min-width:34px}}
+.lang{display:flex;flex:none;gap:2px;margin:-6px 0;padding:3px;border-radius:12px;background:rgb(255 255 255/.16)}
+.lang button{min-width:40px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:#fff;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.lang [aria-pressed=true]{background:#fff;color:#0b4f44}
+.telugu-only .lyric .ro{display:none}
 .back:hover,#menu:hover,#menu[aria-expanded=true]{background:rgb(255 255 255/.16)}
 header svg,#nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header svg{stroke-width:2.2}
@@ -464,7 +469,8 @@ header{padding:16px 28px}
 <a class="back homebtn" href="../#home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500l8-7 8 7M6 10v9.500h12V10M10 19.500v-5.500h4v5.500"/></svg></a>
 <a class="back" href="../#sandhya" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
 <h1>Sandhyāvandanam</h1>
-<a class="over" href="../?overview#sandhya">Overview</a>
+<div class="lang" id="lang" role="group" aria-label="Show the mantras in"><button type="button" data-script="te" lang="te" aria-label="Telugu">తె<span>లుగు</span></button><button type="button" data-script="en" aria-label="English">En<span>glish</span></button></div>
+<a class="over" href="../#sandhya">Overview</a>
 <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <nav id="nav" aria-label="Practices">
@@ -953,6 +959,8 @@ let curPhotoKey='', activeImgEl=0;
 try{
   const saved=JSON.parse(localStorage.getItem('sv_redesigned_v1')||'{}');
   if(saved.script)S.script=saved.script;
+  const top=localStorage.getItem('script');
+  if(top&&(!saved.script||saved.script==='tel'||saved.script==='iast'))S.script=top==='en'?'iast':'tel';
   if(saved.goal)S.goal=saved.goal;
   if(saved.d&&typeof saved.d==='object')S.d=saved.d;
   if(typeof saved.autoNext==='boolean')S.autoNext=saved.autoNext;
@@ -1268,6 +1276,7 @@ function render(scrollTop=false){
   $('stepSub').textContent=s.w;
   $('stepCount').textContent=`STEP ${S.i+1} OF ${steps.length}`;
   $('script').value=S.script;
+  showLang();
   $('autoNextBtn').setAttribute('aria-pressed',String(S.autoNext));
   $('repeatBtn').setAttribute('aria-pressed',String(S.loop));
   $('rateSel').value=String(S.rate);
@@ -1339,9 +1348,22 @@ window.addEventListener('resize',centerChapter);
 $('prevBtn').addEventListener('click',()=>goStep(S.i-1));
 $('nextBtn').addEventListener('click',()=>{S.done[S.i]=1;goStep(S.i<steps.length-1?S.i+1:0);});
 
+// Telugu / English in the top bar: the same choice as on the other pages. The list beside
+// the mantras still has the other scripts.
+const showLang=()=>{
+  const s={tel:'te',iast:'en'}[S.script];
+  document.querySelectorAll('[data-script]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.script===s)));
+  document.body.classList.toggle('telugu-only',S.script==='tel');
+  if(s)try{localStorage.setItem('script',s);}catch(e){}
+};
+document.querySelectorAll('[data-script]').forEach(b=>b.addEventListener('click',()=>{
+  $('script').value=b.dataset.script==='en'?'iast':'tel';
+  $('script').dispatchEvent(new Event('change'));
+}));
 $('script').addEventListener('change',e=>{
   S.script=e.target.value;
   persist();
+  showLang();
   renderLyrics(false);
 });
 $('rateSel').addEventListener('change',e=>{
