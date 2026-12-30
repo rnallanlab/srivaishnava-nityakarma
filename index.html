@@ -315,6 +315,20 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 }
 .meanings small{display:block;margin-top:4px;color:var(--soft);font-size:12px}
 .meanings small a{color:inherit}
+.src-page .doc p:first-child{margin-top:0}
+.src-page .doc p:last-child{margin-bottom:0}
+.theme{border-left:4px solid var(--gold);font-size:1.15rem;font-weight:600;line-height:1.5}
+.go{display:flex;flex-wrap:wrap;gap:8px}
+.meanings .go{margin-top:10px}
+.go a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600;font-size:.95rem;text-decoration:none}
+.switch>*{text-align:center;line-height:1.25}
+.three{grid-template-columns:repeat(3,1fr)}
+.three>*{align-content:center;padding:6px 4px}
+.three b{font-weight:600}
+.three small{font-weight:400;font-size:.85em}
+@media (max-width:480px){.three>*{font-size:.85rem}}
+.src{margin:-6px 0 18px;color:var(--soft);font-size:12px}
+.src a{color:inherit}
 </style>
 </head>
 <body>
@@ -324,6 +338,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <nav id="nav" aria-label="Practices">
 <a class="brand" href="#home">Śrīvaiṣṇava Nityakarma</a>
+<a href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v9a5 5 0 0 0 10 0V4M12 5v8M12 18v3"/></svg><span>Getting Started</span></a>
 <a href="#dhyanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c2.6 2.6 3.6 5.400 0 11-3.600-5.600-2.600-8.400 0-11zM12 15c-1-4-4-6-8-6 0 5 3 8 8 8s8-3 8-8c-4 0-7 2-8 6M7 20h10"/></svg><span>Dhyānam</span></a>
 <a href="#sandhya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 0 1 10 0M3 16h18M7 20h10M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2"/></svg><span>Sandhyāvandanam</span></a>
 <a href="#upavitam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c-4 5-3 11 3 13.500M7 4c5 1 10 6 9 11.500M16 15.500c-1.500 2.500-4 3-6 2"/><circle cx="11.500" cy="18" r="1.800"/><path d="M11 20l-1 2M12.500 20l1 2"/></svg><span>Yajñōpavītam</span></a>
@@ -355,6 +370,129 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <p><a href="https://www.youtube.com/@DevanathanR" target="_blank" rel="noopener">Devanathan Renganathan</a> on YouTube and <b>Anudhinam.org</b>, for the tiruvārādhanam demonstration</p>
 <p><a href="https://www.prapatti.com/" target="_blank" rel="noopener">prapatti.com</a> and Sunder Kidāmbi, for the Telugu and English texts and PDFs</p>
 </div>
+</section>
+<section id="start" class="src-page" data-title="Getting Started" hidden>
+<div class="switch three">
+<span aria-current="page"><b>Being a Śrīvaiṣṇava</b> <small>(what)</small></span>
+<a href="#why"><b>The purpose</b> <small>(why)</small></a>
+<a href="#rituals"><b>Rituals &amp; traditions</b> <small>(how)</small></a>
+</div>
+<h2>The main theme</h2>
+<div class="doc theme"><p>I belong to the Lord. He, together with Śrī, protects me. My joy is to serve him and his devotees.</p></div>
+<h2>What the word means</h2>
+<div class="doc"><p>A Vaiṣṇava is a devotee of Viṣṇu. A Śrīvaiṣṇava worships him together with Śrī, our mother Lakṣmī, and follows the path taught by the Āzhvārs, Śrī Rāmānuja and the ācāryas.</p>
+<p>It does not depend on birth. The Āzhvārs themselves came from many communities. What makes a person a Śrīvaiṣṇava is taking refuge in the Lord through an ācārya, and living as his servant.</p></div>
+<p class="src">Source: <a href="https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/sri-vaisnavas" target="_blank" rel="noopener">Encyclopedia of Religion</a>, <a href="https://www.ibiblio.org/sripedia/kbhtml/Vaishnava.html" target="_blank" rel="noopener">SriPedia, Vaishnava</a></p>
+<h2>Main principles</h2>
+<ul class="meanings">
+<li><span class="n">1</span><div><b>The Lord is one, and Śrī is always with him</b><p>Śrīman Nārāyaṇa is the supreme Lord. A Śrīvaiṣṇava worships him alone.</p></div></li>
+<li><span class="n">2</span><div><b>Everything is his body</b><p>Every soul and all matter are real, and he lives within them as their inner self. This is Viśiṣṭādvaitam.</p></div></li>
+<li><span class="n">3</span><div><b>We are his servants</b><p>Belonging to the Lord is the soul’s true nature. This is called śēṣatvam.</p></div></li>
+<li><span class="n">4</span><div><b>He is our protector</b><p>Swami Dēśikan describes two ways to mōkṣam: bhakti yōgam, which few can complete, and prapatti, surrender. In prapatti we place the burden of our protection at his feet.</p></div></li>
+<li><span class="n">5</span><div><b>The goal is to serve him</b><p>Mōkṣam is not only freedom from birth and death. It is serving the Lord for ever in Śrī Vaikuṇṭham.</p></div></li>
+<li><span class="n">6</span><div><b>Serving his devotees is the height of serving him</b><p>Swami Dēśikan calls this the furthest reach of service to the Lord.</p></div></li>
+</ul>
+<p class="src">Source: <a href="https://granthams.koyil.org/readers-guide/" target="_blank" rel="noopener">koyil.org glossary</a>, <a href="https://sadagopan.org/ebook/pdf/Rahasyatraya%20Saram%20100%20gems.pdf" target="_blank" rel="noopener">Rahasya Traya Sāram, sadagopan.org</a>, <a href="https://ibiblio.org/sripedia/oppiliappan/archives/oct05/msg00003.html" target="_blank" rel="noopener">Conduct after prapatti</a></p>
+<h2>The attitude of surrender</h2>
+<p class="lead">Prapatti has five parts that support it. Swami Dēśikan puts them all in one verse of the Nyāsa Daśakam.</p>
+<ul class="meanings">
+<li><span class="n">1</span><div><b>Ānukūlya saṅkalpam</b> <span lang="te">ఆనుకూల్య సంకల్పం</span><p>I will do what pleases the Lord.</p></div></li>
+<li><span class="n">2</span><div><b>Prātikūlya varjanam</b> <span lang="te">ప్రాతికూల్య వర్జనం</span><p>I will give up what displeases him.</p></div></li>
+<li><span class="n">3</span><div><b>Kārpaṇyam</b> <span lang="te">కార్పణ్యం</span><p>I am humble, for I have no other means to save myself.</p></div></li>
+<li><span class="n">4</span><div><b>Mahā viśvāsam</b> <span lang="te">మహా విశ్వాసం</span><p>I trust firmly that he will protect me.</p></div></li>
+<li><span class="n">5</span><div><b>Gōptṛtva varaṇam</b> <span lang="te">గోప్తృత్వ వరణం</span><p>I ask him to be my protector.</p></div></li>
+</ul>
+<p class="src">Source: <a href="https://www.sadagopan.org/ebook/pdf/Nyasa%20Dasakam.pdf" target="_blank" rel="noopener">Nyāsa Daśakam commentary, sadagopan.org</a></p>
+<h2>What it means day to day</h2>
+<p class="lead">From Swami Dēśikan’s chapter on how to live after surrender.</p>
+<ul class="meanings">
+<li><div><b>Keep up the daily duties</b><p>Do your nityakarma, such as sandhyāvandanam, to please the Lord and not to gain something.</p></div></li>
+<li><div><b>Worship and serve</b><p>Serve the Lord in his arcā form, and serve his devotees and the ācāryas, in thought, word and deed.</p></div></li>
+<li><div><b>Keep learning</b><p>Study with those who know. Recite the Āzhvārs’ hymns and listen to them for the joy of it.</p></div></li>
+<li><div><b>Be humble</b><p>Do not praise yourself or be proud of your devotion.</p></div></li>
+<li><div><b>Never offend a devotee</b><p>Avoid any disrespect to devotees and ācāryas, even in thought.</p></div></li>
+<li><div><b>Live a clean life</b><p>Earn honestly, keep the senses in check, and eat pure, sāttvika food.</p></div></li>
+<li><div><b>Be grateful</b><p>Remember what your ācārya has done for you, and recite the Dvayam as you were taught it.</p></div></li>
+<li><div><b>Do not worry</b><p>Your protection is now the Lord’s care. Live in peace.</p></div></li>
+</ul>
+<p class="src">Source: <a href="https://ibiblio.org/sripedia/oppiliappan/archives/oct05/msg00003.html" target="_blank" rel="noopener">Conduct after prapatti</a>, <a href="https://vishvasa.github.io/rAmAnujIyam/tattvam/venkaTa-nAtha-shAkhA/venkaTanAthaH/rahasya-traya-sAraH/nsa-summary/1_arthAnushAsana-vibhAgaH/15_uttarakRtyAdhikAraH" target="_blank" rel="noopener">Summary of the same chapter</a></p>
+<p class="lead">This is a short summary, and it follows the Vaḍagalai view. Your ācārya can explain it fully.</p>
+<p class="go"><a href="#why">Next: The purpose</a></p>
+</section>
+<section id="why" class="src-page" data-title="Getting Started" data-nav="start" hidden>
+<div class="switch three">
+<a href="#start"><b>Being a Śrīvaiṣṇava</b> <small>(what)</small></a>
+<span aria-current="page"><b>The purpose</b> <small>(why)</small></span>
+<a href="#rituals"><b>Rituals &amp; traditions</b> <small>(how)</small></a>
+</div>
+<h2>The short answer</h2>
+<div class="doc theme"><p>Because we are his. Serving him is not a price we pay for his grace. It is our own nature, and our joy.</p></div>
+<h2>Why follow this path?</h2>
+<ul class="meanings">
+<li><span class="n">1</span><div><b>To return to where we belong</b><p>The soul is as fit as the nityasūris to enjoy the Lord’s bliss in Śrī Vaikuṇṭham. We have missed it by being caught in saṃsāra, birth after birth, from time without beginning.</p></div></li>
+<li><span class="n">2</span><div><b>Because we cannot do it alone</b><p>The great paths, such as bhakti yōgam, are beyond most of us. Prapatti is for those who know this and turn to him for refuge.</p></div></li>
+<li><span class="n">3</span><div><b>Because he wants to accept us</b><p>The Lord needs nothing from us, yet he is pleased by the small act of surrender. Śrī speaks for us, and he forgives.</p></div></li>
+<li><span class="n">4</span><div><b>To live without worry</b><p>Once he has taken up our protection, that burden is no longer ours. Swami Dēśikan points to the Lord’s own promise in the Gītā: “mā śucaḥ”, do not grieve.</p></div></li>
+</ul>
+<p class="src">Source: <a href="https://sadagopan.org/ebook/pdf/Rahasyatraya%20Saram%20100%20gems.pdf" target="_blank" rel="noopener">Rahasya Traya Sāram, sadagopan.org</a>, <a href="https://vishvasa.github.io/rAmAnujIyam/tattvam/venkaTa-nAtha-shAkhA/venkaTanAthaH/rahasya-traya-sAraH/nsa-summary/1_arthAnushAsana-vibhAgaH/13_kRta-kRtyAdhikAraH" target="_blank" rel="noopener">Rahasya Traya Sāram summary, freedom from worry</a></p>
+<h2>If he protects us, why keep the rituals?</h2>
+<p class="lead">After surrender, nothing more needs to be done to gain mōkṣam. Swami Dēśikan explains why a Śrīvaiṣṇava still keeps up the daily duties.</p>
+<ul class="meanings">
+<li><span class="n">1</span><div><b>They please the Lord</b><p>The duties are his command, given in the śāstras. We do them for his pleasure alone, not for any reward.</p></div></li>
+<li><span class="n">2</span><div><b>They are a joy in themselves</b><p>Service is not a means to something else. It is the goal, and it can begin now.</p></div></li>
+<li><span class="n">3</span><div><b>They are a taste of Śrī Vaikuṇṭham</b><p>The service we do here is the same loving service we hope to do there for ever.</p></div></li>
+<li><span class="n">4</span><div><b>They keep the mind clean</b><p>Reciting the words of the Āzhvārs and ācāryas makes the mind fit for worship.</p></div></li>
+<li><span class="n">5</span><div><b>They set a good example</b><p>A life lived well helps others to live well too.</p></div></li>
+</ul>
+<p class="src">Source: <a href="https://vishvasa.github.io/rAmAnujIyam/tattvam/venkaTa-nAtha-shAkhA/venkaTanAthaH/rahasya-traya-sAraH/nsa-summary/1_arthAnushAsana-vibhAgaH/15_uttarakRtyAdhikAraH" target="_blank" rel="noopener">Rahasya Traya Sāram summary, life after surrender</a>, <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/sri_vaishnava_dinachari/index.html" target="_blank" rel="noopener">Śrī Vaiṣṇava Dinacarī of Swami Dēśikan</a></p>
+<h2>Why an ācārya?</h2>
+<div class="doc"><p>The ācārya teaches us who the Lord is, who we are and how the two belong together, gives us the mantras, and leads us to surrender. The tradition has been handed down this way, from teacher to student, from the Lord himself.</p></div>
+<p class="src">Source: <a href="https://sadagopan.org/ebook/pdf/Rahasyatraya%20Saram%20100%20gems.pdf" target="_blank" rel="noopener">Rahasya Traya Sāram, sadagopan.org</a>, <a href="https://granthams.koyil.org/readers-guide/" target="_blank" rel="noopener">koyil.org glossary</a></p>
+<p class="go"><a href="#rituals">Next: Rituals &amp; traditions</a><a href="#acharyas">Guru Paramparā</a></p>
+</section>
+<section id="rituals" data-title="Getting Started" data-nav="start" hidden>
+<div class="switch three">
+<a href="#start"><b>Being a Śrīvaiṣṇava</b> <small>(what)</small></a>
+<a href="#why"><b>The purpose</b> <small>(why)</small></a>
+<span aria-current="page"><b>Rituals &amp; traditions</b> <small>(how)</small></span>
+</div>
+<p class="lead">What a Śrīvaiṣṇava does each day, through the year and once in life. Tap a link to open that practice here.</p>
+<h2>Every day</h2>
+<p class="lead">Swami Dēśikan’s Śrī Vaiṣṇava Dinacarī divides the day into five parts: abhigamanam, upādānam, ijyā, svādhyāyam and yōgam. Bathing, the tirumaṇ and sandhyāvandanam go with the early morning.</p>
+<ul class="meanings">
+<li><span class="n">1</span><div><b>Wake with the Lord’s name</b> <span lang="te">అభిగమనం</span><p>Abhigamanam, approaching him. Say “Hari” seven times on waking. Take refuge at his feet, and pray that the whole day be spent in his service.</p><p class="go"><a href="#dhyanam">Dhyānam</a></p></div></li>
+<li><span class="n">2</span><div><b>Bathe and wear the tirumaṇ</b><p>Bathe, then wear the ūrdhvapuṇḍrams, saying the twelve names of the Lord and of Śrī.</p><p class="go"><a href="#words">Tirumaṇ and other words</a></p></div></li>
+<li><span class="n">3</span><div><b>Do sandhyāvandanam</b><p>Morning, noon and evening, for those who have the yajñōpavītam.</p><p class="go"><a href="#sandhya">Steps and meaning</a><a href="sandhyavandanam/">Guided practice</a></p></div></li>
+<li><span class="n">4</span><div><b>Gather what worship needs</b> <span lang="te">ఉపాదానం</span><p>Upādānam. Collect tuḷasī, flowers and water, always by honest means, and recite the hymns as you do so.</p></div></li>
+<li><span class="n">5</span><div><b>Do tiruvārādhanam</b> <span lang="te">ఇజ్యా</span><p>Ijyā, worship of the Lord at home. Welcome him as your dearest guest, and offer what you are able to.</p><p class="go"><a href="#aradhanam">Tiruvārādhanam</a></p></div></li>
+<li><span class="n">6</span><div><b>Eat only what he has been offered</b><p>Offer the food and water to the Lord first, then take it as his prasādam with the family.</p><p class="go"><a href="#bhojanam">Bhojana Mantras</a></p></div></li>
+<li><span class="n">7</span><div><b>Study and recite</b> <span lang="te">స్వాధ్యాయం</span><p>Svādhyāyam. Recite the Divya Prabandham and the ācāryas’ stōtrams, and learn what they mean.</p><p class="go"><a href="#hymns">Nityānusandhānam</a><a href="#nyasa">Nyāsa Daśakam</a></p></div></li>
+<li><span class="n">8</span><div><b>End the day at his feet</b> <span lang="te">యోగం</span><p>Yōgam. Think of the Lord’s feet, and go to sleep as if your head were resting on them.</p></div></li>
+</ul>
+<p class="src">Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/sri_vaishnava_dinachari/index.html" target="_blank" rel="noopener">Śrī Vaiṣṇava Dinacarī of Swami Dēśikan</a>, <a href="https://ibiblio.org/sripedia/oppiliappan/archives/apr04/msg00052.html" target="_blank" rel="noopener">The five parts of the day</a>, <a href="https://granthams.koyil.org/2026/03/30/srivaishnava-daily-routine-english/" target="_blank" rel="noopener">koyil.org, daily routine</a></p>
+<h2>Through the year</h2>
+<ul class="meanings">
+<li><div><b>Ekādaśī</b> <span lang="te">ఏకాదశి</span><p>The eleventh day of each lunar fortnight. Fast as far as you are able, and spend the time thinking of the Lord. It is done to please him, not to gain something.</p></div></li>
+<li><div><b>Tirunakṣatrams</b> <span lang="te">తిరునక్షత్రం</span><p>The birth stars of the Āzhvārs and ācāryas, such as Nammāzhvār and Śrī Rāmānuja, and of your own ācārya.</p><p class="go"><a href="#acharyas">Guru Paramparā</a></p></div></li>
+<li><div><b>Mārgazhi</b> <span lang="te">మార్గళి</span><p>The month of Āṇḍāḷ’s Tiruppāvai, recited early each morning for thirty days.</p><p class="go"><a href="#hymns">Nityānusandhānam</a></p></div></li>
+<li><div><b>Śrī Rāma Navami and Śrī Jayanti</b><p>The days on which Śrī Rāma and Śrī Kṛṣṇa appeared.</p></div></li>
+<li><div><b>Upākarma</b> <span lang="te">ఉపాకర్మ</span><p>Once a year, those who have the yajñōpavītam put on a new one and begin their study of the Vēda again.</p><p class="go"><a href="#upavitam">Yajñōpavītam</a></p></div></li>
+</ul>
+<p class="src">Source: <a href="https://ask.koyil.org/?p=3416" target="_blank" rel="noopener">koyil.org, ekādaśī</a>, <a href="https://koyil.org/index.php/srivaishnava-uthsavams/" target="_blank" rel="noopener">koyil.org, festivals</a>, <a href="https://en.wikipedia.org/wiki/Upakarma" target="_blank" rel="noopener">Wikipedia, Upākarma</a></p>
+<h2>Once in life</h2>
+<ul class="meanings">
+<li><div><b>Upanayanam</b> <span lang="te">ఉపనయనం</span><p>The rite in which the yajñōpavītam is given, and Gāyatrī and the study of the Vēda begin.</p><p class="go"><a href="#upavitam">Yajñōpavītam</a><a href="#sandhya">Sandhyāvandanam</a></p></div></li>
+<li><div><b>Samāśrayaṇam</b> <span lang="te">సమాశ్రయణం</span><p>Taking refuge through an ācārya, who gives the marks of the conch and discus, a new name, the mantras and the way of worship.</p><p class="go"><a href="#acharyas">Guru Paramparā</a></p></div></li>
+<li><div><b>Bharanyāsam</b> <span lang="te">భరన్యాసం</span><p>Placing the burden of one’s protection at the Lord’s feet. It is done once, usually through one’s ācārya.</p><p class="go"><a href="#nyasa">Nyāsa Daśakam</a></p></div></li>
+</ul>
+<p class="src">Source: <a href="https://en.wikipedia.org/wiki/Upanayana" target="_blank" rel="noopener">Wikipedia, Upanayana</a>, <a href="https://granthams.koyil.org/readers-guide/" target="_blank" rel="noopener">koyil.org glossary</a>, <a href="https://www.sadagopan.org/ebook/pdf/Nyasa%20Dasakam.pdf" target="_blank" rel="noopener">Nyāsa Daśakam commentary, sadagopan.org</a></p>
+<h2>Whenever you can</h2>
+<ul class="meanings">
+<li><div><b>Kaiṅkaryam</b> <span lang="te">కైంకర్యం</span><p>Serve the Lord in his temples, and serve his devotees and your ācārya.</p></div></li>
+<li><div><b>Good company</b><p>Spend time with devotees, and listen to upanyāsams and kālakṣēpams.</p></div></li>
+</ul>
+<p class="src">Source: <a href="https://ibiblio.org/sripedia/oppiliappan/archives/oct05/msg00003.html" target="_blank" rel="noopener">Conduct after prapatti</a>, <a href="https://granthams.koyil.org/2026/03/30/srivaishnava-daily-routine-english/" target="_blank" rel="noopener">koyil.org, daily routine</a></p>
+<p class="lead">Customs differ between families and maṭhams, and some practices need initiation. Everyone can say the Lord’s name, pray and recite the ācāryas’ stōtrams. Ask your ācārya or your elders what applies to you.</p>
 </section>
 <section id="dhyanam" data-title="Dhyāna Ślokams">
 <h2>Viṣvaksena</h2>
@@ -1050,7 +1188,7 @@ const sections = $$("section");
 function show(moveFocus){
   const id = location.hash.slice(1), cur = sections.find(s => s.id === id) || sections.find(s => s.id === store.get("tab")) || sections[0];
   sections.forEach(s => s.hidden = s !== cur);
-  $$("nav a").forEach(a => a.hash === "#" + cur.id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  $$("nav a").forEach(a => a.hash === "#" + (cur.dataset.nav || cur.id) ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("#title").textContent = cur.dataset.title;
   $("#lang").hidden = cur.id === "home"; // nothing to choose there
   $("#main").scrollTop = 0;
