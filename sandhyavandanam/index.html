@@ -361,6 +361,8 @@ header h1{flex:1;font-size:1.3rem;line-height:1.25;margin:0;white-space:nowrap;o
 .lang button{min-width:40px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:#fff;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
 .lang [aria-pressed=true]{background:#fff;color:#0b4f44}
 .telugu-only .lyric .ro{display:none}
+.homebtn{width:auto;min-width:46px}
+.homebtn img{display:block;width:auto;height:36px;border-radius:8px}
 .back:hover,#menu:hover,#menu[aria-expanded=true]{background:rgb(255 255 255/.16)}
 header svg,#nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header svg{stroke-width:2.2}
@@ -462,7 +464,7 @@ header{padding:16px 28px}
 </head>
 <body>
 <header>
-<a class="back homebtn" href="../#home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500l8-7 8 7M6 10v9.500h12V10M10 19.500v-5.500h4v5.500"/></svg></a>
+<a class="back homebtn" href="../#home" aria-label="Home"><picture><source media="(min-width:1180px)" srcset="../images/home-wide.webp" width="90" height="36"><img src="../images/home.webp" alt="" width="36" height="36"></picture></a>
 <a class="back" href="../#sandhya" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
 <h1>Sandhyāvandanam</h1>
 <div class="lang" id="lang" role="group" aria-label="Show the mantras in"><button type="button" data-script="te" lang="te" aria-label="Telugu">తె<span>లుగు</span></button><button type="button" data-script="en" aria-label="English">En<span>glish</span></button></div>

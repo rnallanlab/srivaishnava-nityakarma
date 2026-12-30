@@ -26,9 +26,10 @@ body:not(.english) main [lang$=Latn],.english main [lang=te]:not(a){display:none
 
 header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:6;background:var(--bar);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
 h1{flex:1;min-width:0;font-size:1.3rem;line-height:1.25;margin:0;outline:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.homebtn{display:grid;place-items:center;width:46px;height:46px;margin:-6px -6px -6px -10px;flex:none;border-radius:12px;color:#fff}
+.homebtn{display:grid;place-items:center;min-width:46px;height:46px;margin:-6px -6px -6px -10px;flex:none;border-radius:12px;color:#fff}
 .homebtn:hover{background:rgb(255 255 255/.16)}
-.homebtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.homebtn img{display:block;width:auto;height:36px;border-radius:8px}
+@media(min-width:800px){.homebtn{margin-right:4px}}
 .lang{display:flex;flex:none;gap:2px;margin:-6px 0;padding:3px;border-radius:12px;background:rgb(255 255 255/.16)}
 .lang[hidden]{display:none}
 .lang button{min-width:40px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:#fff;font-size:.95rem;font-weight:600}
@@ -315,7 +316,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </style>
 </head>
 <body>
-<header><a class="homebtn" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500l8-7 8 7M6 10v9.500h12V10M10 19.500v-5.500h4v5.500"/></svg></a>
+<header><a class="homebtn" href="#home" aria-label="Home"><picture><source media="(min-width:800px)" srcset="images/home-wide.webp" width="90" height="36"><img src="images/home.webp" alt="" width="36" height="36"></picture></a>
 <h1 id="title" tabindex="-1">Śrīvaiṣṇava Nityakarma</h1>
 <div class="lang" id="lang" role="group" aria-label="Show the verses in" hidden><button type="button" data-script="te" lang="te" aria-label="Telugu">తె<span>లుగు</span></button><button type="button" data-script="en" aria-label="English">En<span>glish</span></button></div>
 <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
