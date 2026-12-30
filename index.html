@@ -21,7 +21,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 [lang=te]{font-family:"Kohinoor Telugu","Noto Sans Telugu",sans-serif}
 
 header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:6;background:var(--bar);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
-h1{font-size:1.3rem;line-height:1.25;margin:0;outline:0}
+h1{flex:1;min-width:0;font-size:1.3rem;line-height:1.25;margin:0;outline:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.homebtn{display:grid;place-items:center;width:46px;height:46px;margin:-6px -6px -6px -10px;flex:none;border-radius:12px;color:#fff}
+.homebtn:hover{background:rgb(255 255 255/.16)}
+.homebtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lang{display:flex;flex:none;gap:2px;margin:-6px 0;padding:3px;border-radius:12px;background:rgb(255 255 255/.16)}
+.lang[hidden]{display:none}
+.lang button{min-width:40px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:#fff;font-size:.95rem;font-weight:600}
+.lang [aria-pressed=true]{background:#fff;color:#0b4f44}
+@media(max-width:560px){.lang span{display:none}.lang button{padding:0 6px}header{gap:10px}}
+@media(max-width:480px){header:has(.lang:not([hidden])) h1{font-size:1rem}header:has(.lang:not([hidden])){gap:8px;padding-inline:16px}.lang button{min-width:34px}}
+@media(max-width:380px){header:has(.lang:not([hidden])) h1{font-size:.92rem}}
+/* Home */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:28px}
+.tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:16px 8px;background:var(--card);border-radius:16px;font-weight:600;font-size:.95rem;text-align:center;color:var(--ink)}
+.tiles a:hover{background:var(--tint)}
+.tiles svg{width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.credits{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px}
+.credits h2{margin:0 0 8px}
+.credits p{margin:0 0 10px}.credits p:last-child{margin:0}
+.credits a{color:var(--accent);font-weight:600;text-decoration:underline}
 /* Menu: drops down from the top-right button; a side list on wide windows */
 #menu{display:grid;place-items:center;width:46px;height:46px;margin:-6px -8px -6px 0;flex:none;border:0;border-radius:12px;background:none;color:#fff}
 #menu:hover,#menu[aria-expanded=true]{background:rgb(255 255 255/.16)}
@@ -95,7 +114,7 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 
 /* Tree of teachers */
 #nyasa,#hymns{max-width:1120px;container-type:inline-size}
-#nyasa>:not(.reader,.script),#hymns>.tree{max-width:640px;margin-left:auto;margin-right:auto}
+#nyasa>:not(.reader),#hymns>.tree{max-width:640px;margin-left:auto;margin-right:auto}
 .tube{aspect-ratio:16/9;min-height:200px;max-height:42dvh;width:100%;background:#000}
 .tube iframe{display:block;width:100%;height:100%;border:0}
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -232,7 +251,6 @@ symbol .n{fill:none}
 #who .tale{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-weight:600;cursor:pointer}
 .switch{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:14px}
 .switch button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:600;color:var(--soft)}
-.script{max-width:280px}
 .switch [aria-pressed=true]{background:var(--card);color:var(--accent)}
 .steps{list-style:none;margin:0;padding:0}
 .steps li{background:var(--card);border-radius:16px;padding:20px}
@@ -288,10 +306,12 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </style>
 </head>
 <body>
-<header><h1 id="title" tabindex="-1">Vedic Practice</h1>
+<header><a class="homebtn" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500l8-7 8 7M6 10v9.500h12V10M10 19.500v-5.500h4v5.500"/></svg></a>
+<h1 id="title" tabindex="-1">Vedic Practice</h1>
+<div class="lang" id="lang" role="group" aria-label="Show the verses in" hidden><button type="button" data-script="te" lang="te" aria-label="Telugu">తె<span>లుగు</span></button><button type="button" data-script="en" aria-label="English">En<span>glish</span></button></div>
 <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <nav id="nav" aria-label="Practices">
-<div class="brand">Vedic Practice</div>
+<a class="brand" href="#home">Vedic Practice</a>
 <a href="#dhyanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c2.6 2.6 3.6 5.400 0 11-3.600-5.600-2.600-8.400 0-11zM12 15c-1-4-4-6-8-6 0 5 3 8 8 8s8-3 8-8c-4 0-7 2-8 6M7 20h10"/></svg><span>Dhyānam</span></a>
 <a href="#sandhya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 0 1 10 0M3 16h18M7 20h10M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2"/></svg><span>Sandhyāvandanam</span></a>
 <a href="#upavitam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c-4 5-3 11 3 13.500M7 4c5 1 10 6 9 11.500M16 15.500c-1.500 2.500-4 3-6 2"/><circle cx="11.500" cy="18" r="1.800"/><path d="M11 20l-1 2M12.500 20l1 2"/></svg><span>Yajñōpavītam</span></a>
@@ -304,6 +324,22 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div id="player" hidden></div>
 <main id="main" tabindex="-1">
 <!-- One <section> per tab. To add a video, copy an <li> inside a list. -->
+<section id="home" data-title="Vedic Practice" hidden>
+<div class="tiles"></div>
+<div class="credits">
+<h2>For personal use</h2>
+<p>This page is only for personal use, to keep the recitations and texts I use most in one place. All rights to the videos, recordings and texts stay with their owners.</p>
+<p>For how to practise, please follow your own ācārya.</p>
+</div>
+<div class="credits">
+<h2>With thanks to</h2>
+<p><b>Malola Kannan</b> for the sandhyāvandanam and nityānusandhānam recitations, the latter with <b>N.S. Ranganathan</b></p>
+<p><b>Nagai Veeraraghavachariar</b> for the Nyāsa Daśakam recital</p>
+<p><a href="https://www.youtube.com/@AmuthamMusic" target="_blank" rel="noopener">Amutham Music</a> and its <a href="https://www.youtube.com/@AmuthamMusicSanskritSeries" target="_blank" rel="noopener">Sanskrit Series</a>, the YouTube channels these recitations play from</p>
+<p><a href="https://www.youtube.com/watch?v=hWKAFeOZZfY" target="_blank" rel="noopener">V.G. Seshadri</a> and <a href="https://www.youtube.com/@malajayaram5743" target="_blank" rel="noopener">Mala Jayaram</a> on YouTube, for the tiruvārādhanam videos</p>
+<p><a href="https://www.prapatti.com/" target="_blank" rel="noopener">prapatti.com</a> and Sunder Kidāmbi, for the Telugu and English texts and PDFs</p>
+</div>
+</section>
 <section id="dhyanam" data-title="Dhyāna Ślokams">
 <h2>Viṣvaksena</h2>
 <p class="lead">Recite first, to remove obstacles.</p>
@@ -484,7 +520,6 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </details>
 </div>
 <div class="pick" role="group" aria-label="Choose a hymn"></div>
-<div class="switch script" role="group" aria-label="Show the verses in"><button type="button" data-script="te" lang="te" aria-label="Telugu">తెలుగు</button><button type="button" data-script="en">English</button></div>
 <div class="reader recital" id="hymn">
 <div class="screen">
 <div class="tube"><div id="hymn-video"></div></div>
@@ -537,7 +572,6 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 
 <section id="nyasa" data-title="Nyāsa Daśakam" hidden>
 <p class="lead">Ten verses of surrender by Vēdānta Dēśika, spoken to Varadarāja of Kāñcī. <i>Nyāsa</i> means placing: we place ourselves, and the burden of protecting us, at the Lord’s feet. It is commonly recited during daily tiruvārādhanam.</p>
-<div class="switch script" role="group" aria-label="Show the verses in"><button type="button" data-script="te" lang="te" aria-label="Telugu">తెలుగు</button><button type="button" data-script="en">English</button></div>
 <div class="reader recital" id="recital">
 <div class="screen">
 <div class="tube"><div id="recital-video"></div></div>
@@ -891,12 +925,14 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
 
 // Tabs. The address keeps the tab (#hymns), so the browser's Back button works.
+$(".tiles").append(...$$("nav a:not(.brand)").map(a => a.cloneNode(true)));
 const sections = $$("section");
 function show(moveFocus){
   const id = location.hash.slice(1), cur = sections.find(s => s.id === id) || sections.find(s => s.id === store.get("tab")) || sections[0];
   sections.forEach(s => s.hidden = s !== cur);
   $$("nav a").forEach(a => a.hash === "#" + cur.id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("#title").textContent = cur.dataset.title;
+  $("#lang").hidden = !["hymns", "nyasa"].includes(cur.id);
   $("#main").scrollTop = 0;
   store.set("tab", cur.id);
   dispatchEvent(new CustomEvent("tab", {detail: cur.id}));

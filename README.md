@@ -8,6 +8,10 @@ The ārādhanam video and the pictures taken from it are not included, so that t
 
 Most mantra texts follow the PDFs at [prapatti.com](https://www.prapatti.com/), which the app links to. They have not been proofread by a scholar, so always follow your own ācārya.
 
+## Credits and use
+
+For personal use only, to keep the most used recitations and texts in one place. The videos play from YouTube, mainly [Amutham Music](https://www.youtube.com/@AmuthamMusic) with Malola Kannan's recitations, and all rights stay with their owners.
+
 ## Pictures
 
 The ācārya pictures in `images/` are from Wikimedia Commons, resized and some cropped. Each card in the app names its photographer or artist and licence (CC BY-SA or public domain).
