@@ -364,6 +364,12 @@ header h1{flex:1;font-size:1.3rem;line-height:1.25;margin:0;white-space:nowrap;o
 .homebtn{width:auto;min-width:46px}
 .homebtn img{display:block;width:auto;height:36px;border-radius:8px}
 .back:hover,#menu:hover,#menu[aria-expanded=true]{background:rgb(255 255 255/.16)}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;font-size:.9rem;color:var(--soft)}
+.crumbs[hidden]{display:none}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs>*+*::before{content:"›";margin-right:8px;color:var(--soft);font-weight:400;display:inline-block}
+.centerhead .crumbs{margin:-8px 0 2px}
 header svg,#nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header svg{stroke-width:2.2}
 .over{flex:none;padding:7px 14px;border-radius:12px;background:rgb(255 255 255/.16);color:#fff;font-weight:600;font-size:.95rem;text-decoration:none}
@@ -505,6 +511,7 @@ header{padding:16px 28px}
 
   <main class="panel center">
     <div class="centerhead">
+      <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="../#home">Home</a><a href="../#sandhya">Sandhyāvandanam</a><span aria-current="page">Practice</span></div>
       <div class="eyebrow" id="modeTitle">Prātaḥ Sandhyāvandanam</div>
       <h1 id="stepTitle">Achamanam</h1>
       <div class="muted" id="stepSub"></div>

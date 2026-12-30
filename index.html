@@ -253,6 +253,12 @@ symbol .n{fill:none}
 .story .lesson{padding:12px 14px;border-radius:12px;background:var(--tint)}
 .lesson b{display:block;font-size:.85rem;color:var(--accent)}
 #who .tale{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-weight:600;cursor:pointer}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;font-size:.9rem;color:var(--soft)}
+.crumbs[hidden]{display:none}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs>*+*::before{content:"›";margin-right:8px;color:var(--soft);font-weight:400;display:inline-block}
+.crumbs{max-width:640px;margin:-12px auto 4px}
 .switch{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:14px}
 .switch button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:600;color:var(--soft)}
 .switch>a,.switch>span{display:grid;place-items:center;min-height:44px;border-radius:11px;font-weight:600;color:var(--soft)}
@@ -374,6 +380,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </nav>
 <div id="player" hidden></div>
 <main id="main" tabindex="-1">
+<div class="crumbs" id="crumbs" role="navigation" aria-label="Breadcrumb" hidden></div>
 <!-- One <section> per tab. To add a video, copy an <li> inside a list. -->
 <section id="home" data-title="Śrīvaiṣṇava Nityakarma" hidden>
 <div class="tiles"></div>
@@ -811,6 +818,10 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </section>
 
 <section id="aradhanam" data-title="Tiruvārādhanam" hidden>
+<div class="switch">
+<span aria-current="page">Tiruvārādhanam</span>
+<a href="#sattumurai">Sāttumuṟai</a>
+</div>
 <!-- Video with its slokas. The text and step times come from slokas.json. -->
 <div class="reader text-only" id="reader">
 <div class="screen" hidden>
@@ -848,6 +859,110 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </figure>
 <div class="doc"><div class="what"><b>Laghu Bhagavad Ārādhana Kramam</b><span>Short form in 36 steps, Sunder Kidambi, prapatti.com</span></div>
 <div class="links"><a href="https://www.prapatti.com/ebooks/telugu/laghvaaraadhanam.pdf" target="_blank" rel="noopener" lang=te aria-label="Laghu Bhagavad Ārādhana Kramam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/ebooks/english/laghvaaraadhanam.pdf" target="_blank" rel="noopener" aria-label="Laghu Bhagavad Ārādhana Kramam, English PDF">English</a></div></div>
+</section>
+<section id="sattumurai" data-nav="aradhanam" data-title="Tiruvārādhanam" hidden>
+<div class="switch">
+<a href="#aradhanam">Tiruvārādhanam</a>
+<span aria-current="page">Sāttumuṟai</span>
+</div>
+<p class="doc theme">The closing verses of the worship: we ask to serve the Lord for ever, bless him, and wish our ācāryas’ teaching long life.</p>
+<div class="gist">
+<div><h2>What is it?</h2>
+<p>Sāttumuṟai <span lang="te">సాత్తుముఱై</span>, also written śāṭrumuṟai or satrumurai, is the concluding part of tiruvārādhanam. Verses of the Āzhvārs and ācāryas are recited. In temples, it also closes the day’s recitation of the Divya Prabandham.</p></div>
+<div><h2>When?</h2>
+<p>After the food offering and the camphor, and before the Lord is asked to rest (paryaṅkāsanam).</p></div>
+<div><h2>Which verses?</h2>
+<p>These follow the Vaḍagalai order in Sunder Kidambi’s ārādhanam book. The Teṅgalai order is different, and maṭhams and temples may add more.</p></div>
+</div>
+<p class="src">Source: <a href="https://www.prapatti.com/ebooks/english/laghvaaraadhanam.pdf" target="_blank" rel="noopener">Laghu Bhagavad Ārādhana Kramam, step 33</a>, <a href="https://www.kinchit.org/dharma-sandeha/thread/satrumurai/" target="_blank" rel="noopener">kinchit.org</a>, <a href="http://raghavanhema.blogspot.com/2012/05/greatness-of-swami-vedanta-desikan.html" target="_blank" rel="noopener">Greatness of Swami Vēdānta Dēśikan, a devotee’s blog</a></p>
+<h2>The order</h2>
+<ol class="meanings">
+<li><span class="n" aria-hidden="true">1</span><div><b>Two verses of Tiruppāvai</b><p>Śiṭram śiṟugālē and Vaṅga kkaḍal, each recited twice. We ask to serve him for ever.</p></div></li>
+<li><span class="n" aria-hidden="true">2</span><div><b>Two verses of Tiruppallāṇḍu</b><p>We wish the Lord well.</p></div></li>
+<li><span class="n" aria-hidden="true">3</span><div><b>Sarvadēśa daśākālēṣu</b><p>We pray that Śrī Rāmānuja’s teaching and Śrīraṅgam may flourish.</p></div></li>
+<li><span class="n" aria-hidden="true">4</span><div><b>Taniyans</b><p>We bow to the ācāryas.</p></div></li>
+<li><span class="n" aria-hidden="true">5</span><div><b>Vāzhi tirunāmam</b><p>We wish Swami Dēśikan long life.</p></div></li>
+</ol>
+<div class="links"><a href="https://www.prapatti.com/slokas/mp3/saattrumurai_vad.mp3" target="_blank" rel="noopener">Listen on prapatti.com</a><a href="https://www.prapatti.com/slokas/telugu/saattrumurai_vad.pdf" target="_blank" rel="noopener">Longer version, Telugu PDF</a><a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Longer version, English PDF</a></div>
+<h2>Śiṭram śiṟugālē</h2>
+<p class="lead">Tiruppāvai 29, by Āṇḍāḷ. Recite it twice.</p>
+<div class="verse big">
+<p lang="te">శిట్రం శిఱుగాలే వందున్నై చ్చేవిత్తు ఉన్<br>పొట్రామరై అడియే పోట్రుం పొరుళ్ కేళాయ్<br>పెట్రం మేయ్త్తుణ్ణుం కులత్తిల్ పిఱందు నీ<br>కుట్రేవల్ ఎంగళై క్కొళ్ళామల్ పోగాదు<br>ఇట్రై ప్పఱై కొళ్వాన్ అన్ఱు కాణ్ కోవిందా !<br>ఎట్రైక్కుం ఏఴేఴ్ పిఱవిక్కుం ఉన్ తన్నో-<br>డుట్రోమే ఆవోం ఉనక్కే నాం ఆట్ చెయ్వోం<br>మట్రై నం కామంగళ్ మాట్రేలోర్ ఎం పావాయ్</p>
+<p lang="ta-Latn">śiṭram śiṟugālē vandunnai ccēvittu un<br>poṭrāmarai aḍiyē pōṭrum poruḷ kēḷāy<br>peṭram mēyttuṇṇum kulattil piṟandu nī<br>kuṭrēval eṅgaḷai kkoḷḷāmal pōgādu<br>iṭrai ppaṟai koḷvān anṟu kāṇ kōvindā !<br>eṭraikkum ēzhēzh piṟavikkum un tannō-<br>ḍuṭrōmē āvōm unakkē nām āṭ ceyvōm<br>maṭrai nam kāmaṅgaḷ māṭrēlōr em pāvāy</p>
+<p class="mean">Hear why we come at early dawn to bow to you and praise your golden lotus feet. You were born among us cowherds, so you must not refuse our small service. We have not come only for today’s drum, Gōvinda. For all time, through every birth, let us be yours, and serve you alone. Take away our other desires.</p>
+</div>
+<p class="src">Source: <a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Vaḍagalai śāṭrumuṟai, prapatti.com</a>, <a href="https://ibiblio.org/sripedia/ebooks/tpv/vstp29.html" target="_blank" rel="noopener">Tiruppāvai 29, SriPedia</a></p>
+<h2>Vaṅga kkaḍal</h2>
+<p class="lead">Tiruppāvai 30, by Āṇḍāḷ. Recite it twice.</p>
+<div class="verse big">
+<p lang="te">వంగ క్కడల్ కడైంద మాదవనై క్కేశవనై<br>తింగళ్ తిరుముగత్తు చ్చేయిఴైయార్ శెన్ఱిఱైంజి<br>అంగ ప్పఱై కొండవాట్రై అణి పుదువై<br>ప్పైంగమల త్తణ్ తెరియల్ పట్టర్బిరాన్ కోదై శొన్న<br>శంగ త్తమిఴ్ మాలై ముప్పదుం తప్పామే<br>ఇంగిప్పరిశురైప్పార్ ఈర్ ఇరండు మాల్ వరై త్తోళ్<br>శెంగణ్ తిరుముగత్తు చ్చెల్వ త్తిరుమాలాల్<br>ఎంగుం తిరువరుళ్ పెట్రిన్బుఱువర్ ఎం పావాయ్</p>
+<p lang="ta-Latn">vaṅga kkaḍal kaḍainda mādavanai kkēśavanai<br>tiṅgaḷ tirumugattu ccēyizhaiyār śenṟiṟaiñji<br>aṅga ppaṟai koṇḍavāṭrai aṇi puduvai<br>ppaiṅgamala ttaṇ teriyal paṭṭarbirān kōdai śonna<br>śaṅga ttamizh mālai muppadum tappāmē<br>iṅgippariśuraippār īr iraṇḍu māl varai ttōḷ<br>śeṅgaṇ tirumugattu ccelva ttirumālāl<br>eṅgum tiruvaruḷ peṭrinbuṟuvar em pāvāy</p>
+<p class="mean">The maidens with faces like the moon worshipped Mādhava, Kēśava, who churned the ocean, and won their drum. Kōdai of Śrīvilliputtūr, daughter of Paṭṭarpirān, told of it in this garland of thirty Tamil verses. Those who recite them without fail will receive the grace of Tirumāl, with his four mighty shoulders and beautiful eyes, and will be happy everywhere.</p>
+</div>
+<p class="src">Source: <a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Vaḍagalai śāṭrumuṟai, prapatti.com</a>, <a href="https://ibiblio.org/sripedia/ebooks/tpv/vstp30.html" target="_blank" rel="noopener">Tiruppāvai 30, SriPedia</a></p>
+<h2>Pallāṇḍu</h2>
+<p class="lead">Tiruppallāṇḍu 1 and 2, by Periyāzhvār. He loves the Lord so much that he blesses him.</p>
+<div class="verse big">
+<p lang="te">పల్లాండు పల్లాండు పల్లాయిరత్తాండు<br>పల కోడి నూఱాయిరం<br>మల్లాండ తిణ్దోళ్ మణివణ్ణా ! ఉన్<br>శేవడి శెవ్వి తిరుక్కాప్పు</p>
+<p lang="ta-Latn">pallāṇḍu pallāṇḍu pallāyirattāṇḍu<br>pala kōḍi nūṟāyiram<br>mallāṇḍa tiṇdōḷ maṇivaṇṇā ! un<br>śēvaḍi śevvi tirukkāppu</p>
+<p class="mean">For many years, for many thousands of years, for ever, may your beautiful red feet be safe, O gem-coloured Lord whose strong shoulders overcame the wrestlers.</p>
+</div>
+<div class="verse big">
+<p lang="te">అడియోమోడుం నిన్నోడుం<br>పిరివిన్ఱి ఆయిరం పల్లాండు<br>వడివాయ్ నిన్ వల మార్బినిల్<br>వాఴ్గిన్ఱ మంగైయుం పల్లాండు<br>వడివార్ శోది వలత్తుఱైయుం<br>శుడరాఴియుం పల్లాండు<br>పడై పోర్ పుక్కు ముఴంగుం<br>అప్పాంచశన్నియముం పల్లాండే</p>
+<p lang="ta-Latn">aḍiyōmōḍum ninnōḍum<br>pirivinṟi āyiram pallāṇḍu<br>vaḍivāy nin vala mārbinil<br>vāzhginṟa maṅgaiyum pallāṇḍu<br>vaḍivār śōdi valattuṟaiyum<br>śuḍarāzhiyum pallāṇḍu<br>paḍai pōr pukku muzhaṅgum<br>appāñcaśanniyamum pallāṇḍē</p>
+<p class="mean">May the bond between us, your servants, and you never be broken. Long live the Lady who dwells on the right side of your chest. Long live the shining discus in your right hand. Long live the conch Pāñcajanya, which thunders in battle.</p>
+</div>
+<p class="src">Source: <a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Vaḍagalai śāṭrumuṟai, prapatti.com</a>, <a href="https://divyaprabandham.koyil.org/?p=35044" target="_blank" rel="noopener">Tiruppallāṇḍu, simple explanation, koyil.org</a></p>
+<h2>Sarvadēśa daśākālēṣu</h2>
+<p class="lead">A prayer that Śrī Rāmānuja’s teaching may flourish.</p>
+<div class="verse big">
+<p lang="te">సర్వదేశదశాకాలేష్వ<wbr>వ్యాహతపరాక్రమా।<br>రామానుజార్యదివ్యాజ్ఞా వర్ధతామభివర్ధతాం॥<br>రామానుజార్యదివ్యాజ్ఞా ప్రతివాసరముజ్జ్వలా।<br>దిగంతవ్యాపినీ భూయాత్సా హి లోకహితైషిణీ॥</p>
+<p lang="sa-Latn">sarvadēśadaśākālēṣva<wbr>vyāhataparākramā<br>rāmānujāryadivyājñā vardhatāmabhivardhatām<br>rāmānujāryadivyājñā prativāsaramujjvalā<br>digantavyāpinī bhūyātsā hi lōkahitaiṣiṇī</p>
+<p class="mean">In every place, condition and time, the power of Śrī Rāmānuja’s divine command is never hindered. May it grow and grow. May it shine brighter each day and reach the ends of the earth, for it seeks the good of the world.</p>
+</div>
+<div class="verse big">
+<p lang="te">శ్రీమన్ శ్రీరంగశ్రియమనుపద్రవా<wbr>మనుదినం సంవర్ధయ।<br>శ్రీమన్ శ్రీరంగశ్రియమనుపద్రవా<wbr>మనుదినం సంవర్ధయ॥</p>
+<p lang="sa-Latn">śrīman śrīraṅgaśriyamanupadravā<wbr>manudinaṃ saṃvardhaya<br>śrīman śrīraṅgaśriyamanupadravā<wbr>manudinaṃ saṃvardhaya</p>
+<p class="mean">O Lord who is with Śrī, make the glory of Śrīraṅgam grow day by day, free from all trouble.</p>
+</div>
+<p class="src">Source: <a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Vaḍagalai śāṭrumuṟai, prapatti.com</a></p>
+<h2>Taniyans</h2>
+<p class="lead">Verses honouring the ācāryas: first Swami Dēśikan’s teacher, Kiḍāmbi Appuḷḷār, then Swami Dēśikan.</p>
+<div class="verse big">
+<p lang="te">నమో రామానుజార్యాయ వేదాంతార్థప్రదాయినే।<br>ఆత్రేయపద్మనాభార్యసుతాయ గుణశాలినే॥</p>
+<p lang="sa-Latn">namō rāmānujāryāya vēdāntārthapradāyinē<br>ātrēyapadmanābhāryasutāya guṇaśālinē</p>
+<p class="mean">I bow to the virtuous Ātrēya Rāmānuja, son of Padmanābha, who gave us the meaning of the Vēdānta.</p>
+</div>
+<div class="verse big">
+<p lang="te">రామానుజదయాపాత్రం జ్ఞానవైరాగ్యభూషణం।<br>శ్రీమద్వేంకటనాథార్యం వందే వేదాంతదేశికం॥</p>
+<p lang="sa-Latn">rāmānujadayāpātraṃ jñānavairāgyabhūṣaṇam<br>śrīmadvēṅkaṭanāthāryaṃ vandē vēdāntadēśikam</p>
+<p class="mean">I bow to Vēṅkaṭanātha, Vēdānta Dēśika, who received the grace of Rāmānuja, and whose ornaments are knowledge and detachment.</p>
+</div>
+<p class="src">Source: <a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Vaḍagalai śāṭrumuṟai, prapatti.com</a></p>
+<h2>Vāzhi tirunāmam</h2>
+<p class="lead">Tamil verses wishing Swami Dēśikan long life. <i>Vāzhi</i> means “long live”.</p>
+<div class="verse big">
+<p lang="te">వాఴి ఇరామనుజ ప్పిళ్ళాన్ మాదగవాల్<br>వాఴుం అణినిగమాంతగురు వాఴియవన్<br>మాఱన్ మఱైయుం ఇరామానుజన్ భాషియముం<br>తేఱుం పడియురైక్కుం శీర్</p>
+<p lang="ta-Latn">vāzhi irāmanuja ppiḷḷān mādagavāl<br>vāzhum aṇinigamāntaguru vāzhiyavan<br>māṟan maṟaiyum irāmānujan bhāṣiyamum<br>tēṟum paḍiyuraikkum śīr</p>
+<p class="mean">Long live Nigamānta Guru, who flourishes by the great compassion of Rāmānuja Piḷḷān, his teacher. Long live his gift of making clear both Nammāzhvār’s Vēda and Śrī Rāmānuja’s Bhāṣyam.</p>
+</div>
+<div class="verse big">
+<p lang="te">వంజ ప్పరశమయం మాట్రవందోన్ వాఴియే<br>మన్నుపుగఴ్ ప్పూదూరాన్ మనముగప్పోన్ వాఴియే<br>కంజ త్తిరుమంగై ఉగక్కవందోన్ వాఴియే<br>కలియనురై కుడికొండ కరుత్తుడైయోన్ వాఴియే<br>శెంజొల్ తమిఴ్మఱైగళ్ తెళిందురైప్పోన్ వాఴియే<br>తిరుమలైమాల్ తిరుమణియాయ్ చ్చిఱక్కవందోన్ వాఴియే<br>తంజ ప్పరగతియై త్తందరుళ్వోన్ వాఴియే<br>శెందమిఴ్ త్తూప్పుల్ తిరువేంగడవన్ వాఴియే</p>
+<p lang="ta-Latn">vañja pparaśamayam māṭravandōn vāzhiyē<br>mannupugazh ppūdūrān manamugappōn vāzhiyē<br>kañja ttirumaṅgai ugakkavandōn vāzhiyē<br>kaliyanurai kuḍikoṇḍa karuttuḍaiyōn vāzhiyē<br>śeñjol tamizhmaṟaigaḷ teḷinduraippōn vāzhiyē<br>tirumalaimāl tirumaṇiyāy cciṟakkavandōn vāzhiyē<br>tañja pparagatiyai ttandaruḷvōn vāzhiyē<br>śendamizh ttūppul tiruvēṅgaḍavan vāzhiyē</p>
+<p class="mean">Long live he who came to change false doctrines. Long live he who pleases the heart of Śrī Rāmānuja. Long live he who came to gladden Lakṣmī of the lotus. Long live he in whose mind Tirumaṅgai Āzhvār’s words dwell. Long live he who explains the Tamil Vēdas clearly. Long live he who came as the bell of the Lord of Tirumala. Long live he who gives us the highest refuge. Long live Vēṅkaṭanātha of Tūppul.</p>
+</div>
+<div class="verse big">
+<p lang="te">నానిలమున్ తాన్వాఴ నాన్మఱైగళ్ తామ్వాఴ<br>మానగరిన్ మాఱన్ మఱైవాఴ ఞానియర్గళ్<br>శెన్నియణి శేర్ తూప్పుల్ వేదాంత దేశికనే<br>ఇన్నుమొరు నూట్రాండిరుం</p>
+<p lang="ta-Latn">nānilamun tānvāzha nānmaṟaigaḷ tāmvāzha<br>mānagarin māṟan maṟaivāzha ñāniyargaḷ<br>śenniyaṇi śēr tūppul vēdānta dēśikanē<br>innumoru nūṭrāṇḍirum</p>
+<p class="mean">May the world flourish, may the four Vēdas flourish, may Nammāzhvār’s Vēda flourish in the great city. For this, O Vēdānta Dēśika of Tūppul, whose feet the wise wear on their heads, stay with us another hundred years.</p>
+</div>
+<div class="verse big">
+<p lang="te">వాఴియణి తూప్పుల్ వరు నిగమాంతాశిరియన్<br>వాఴియవన్ పాదారవిందమలర్ వాఴియవన్<br>కోదిలా త్తాణ్మలరై క్కొండాడి క్కొండిరుక్కుం<br>తీదిలా నల్లోర్ తిరళ్</p>
+<p lang="ta-Latn">vāzhiyaṇi tūppul varu nigamāntāśiriyan<br>vāzhiyavan pādāravindamalar vāzhiyavan<br>kōdilā ttāṇmalarai kkoṇḍāḍi kkoṇḍirukkum<br>tīdilā nallōr tiraḷ</p>
+<p class="mean">Long live the ācārya of lovely Tūppul. Long live his lotus feet. Long live the good people who gather to celebrate those spotless feet.</p>
+</div>
+<p class="src">Source: <a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Vaḍagalai śāṭrumuṟai, prapatti.com</a>, <a href="http://raghavanhema.blogspot.com/2012/05/greatness-of-swami-vedanta-desikan.html" target="_blank" rel="noopener">Greatness of Swami Vēdānta Dēśikan, a devotee’s blog</a></p>
+<p class="lead">The meanings are simple ones. Please check them, and the order your family or maṭham follows, with your ācārya.</p>
 </section>
 
 <section id="nyasa" data-title="Nyāsa Daśakam" hidden>
@@ -1352,7 +1467,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li><div><b>Tīrtham</b> <span lang="te">తీర్థం</span><p>Holy water, especially the water used in the Lord’s worship. Also a holy bathing place. Śrīpāda tīrtham is the water that has washed an ācārya’s feet.</p><small>Source: <a href="https://granthams.koyil.org/readers-guide/" target="_blank" rel="noopener">koyil.org glossary</a>, <a href="https://www.wisdomlib.org/definition/tirtha" target="_blank" rel="noopener">dictionary</a></small></div></li>
 <li><div><b>Śaṭhāri</b> <span lang="te">శఠారి</span><p>A crown-like piece bearing the Lord’s feet, placed on the heads of devotees in the temple. It stands for Nammāzhvār, also named Śaṭhakōpan, who is regarded as the Lord’s feet.</p><small>Source: <a href="https://mid.mail-archive.com/thatha_patty@googlegroups.com/msg30910.html" target="_blank" rel="noopener">Significance of the śaṭhāri</a>, <a href="https://granthams.koyil.org/readers-guide/" target="_blank" rel="noopener">koyil.org glossary</a></small></div></li>
 <li><div><b>Sēvai</b> <span lang="te">సేవై</span><p>Seeing the Lord with devotion, as in darśanam. The word also means service, and bowing to the Lord or one’s ācārya.</p><small>Source: <a href="https://www.wisdomlib.org/definition/cevai" target="_blank" rel="noopener">dictionary</a></small></div></li>
-<li><div><b>Sāttumuṟai</b> <span lang="te">సాత్తుముఱై</span><p>The concluding part of tiruvārādhanam, when closing verses of the Āzhvārs and ācāryas are recited.</p><small>Source: <a href="https://www.kinchit.org/dharma-sandeha/thread/satrumurai/" target="_blank" rel="noopener">kinchit.org</a></small></div></li>
+<li><div><b>Sāttumuṟai</b> <span lang="te">సాత్తుముఱై</span><p>The concluding part of tiruvārādhanam, when closing verses of the Āzhvārs and ācāryas are recited. <a href="#sattumurai">Read more</a></p><small>Source: <a href="https://www.kinchit.org/dharma-sandeha/thread/satrumurai/" target="_blank" rel="noopener">kinchit.org</a></small></div></li>
 <li><div><b>Sālagrāmam</b> <span lang="te">సాలగ్రామం</span><p>A sacred stone from the Gaṇḍakī river in Nepal, worshipped as a form of Viṣṇu.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Shaligram" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
 <li><div><b>Arghyam</b> <span lang="te">అర్ఘ్యం</span><p>Water offered to the Lord for washing his hands.</p><small>Source: <a href="https://www.wisdomlib.org/definition/arghya" target="_blank" rel="noopener">dictionary</a></small></div></li>
 <li><div><b>Pādyam</b> <span lang="te">పాద్యం</span><p>Water offered to the Lord for washing his feet.</p><small>Source: <a href="https://www.wisdomlib.org/definition/padya" target="_blank" rel="noopener">dictionary</a></small></div></li>
@@ -1463,6 +1578,16 @@ function show(moveFocus){
   $$("nav a").forEach(a => a.hash === "#" + (cur.dataset.nav || cur.id) ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   $("#title").textContent = cur.dataset.title;
   $("#lang").hidden = cur.id === "home"; // nothing to choose there
+  // Breadcrumb: Home › page › sub-page
+  const at = $(`#nav a[href="#${cur.dataset.nav || cur.id}"] span`), sub = cur.dataset.nav && cur.querySelector(".switch [aria-current]");
+  const trail = [["Home", "#home"], ...(at ? [[at.textContent, "#" + (cur.dataset.nav || cur.id)]] : []), ...(sub ? [[(sub.querySelector("b") || sub).textContent, ""]] : [])];
+  $("#crumbs").hidden = cur.id === "home";
+  $("#crumbs").replaceChildren(...trail.map(([text, href], i) => {
+    const last = i === trail.length - 1, e = document.createElement(last ? "span" : "a");
+    e.textContent = text;
+    if (last) e.setAttribute("aria-current", "page"); else e.href = href;
+    return e;
+  }));
   $("#main").scrollTop = 0;
   store.set("tab", cur.id);
   dispatchEvent(new CustomEvent("tab", {detail: cur.id}));
