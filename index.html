@@ -85,6 +85,9 @@ section{scroll-margin-top:60px}
 .mean{color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
 
 .list{list-style:none;margin:0 0 14px;padding:0;background:var(--card);border-radius:16px;overflow:hidden}
+.meanings .listen{margin:12px 0 0;background:var(--bg);border-radius:12px}
+.meanings .listen li{display:block;padding:0;border:0}
+@media(max-width:480px){.listen .video{gap:10px;padding-right:10px}.listen .video img{width:56px}.listen .what span,.listen .len{font-size:.85rem}}
 .list li+li{border-top:1px solid var(--line)}
 .video{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;min-height:68px}
 .video:hover{background:var(--tint)}
@@ -424,7 +427,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div class="credits">
 <h2>With thanks to</h2>
 <p><b>Malola Kannan</b> for the sandhyāvandanam and nityānusandhānam recitations, the latter with <b>N.S. Ranganathan</b></p>
-<p><b>Nagai Veeraraghavachariar</b> for the Nyāsa Daśakam recital</p>
+<p><b>Nagai Veeraraghavachariar</b> for the Nyāsa Daśakam and Raghuvīra Gadyam recitals, the second from <a href="https://www.youtube.com/@RanganathanSrinivasan" target="_blank" rel="noopener">Ranganathan Srinivasan</a> on YouTube</p>
 <p><a href="https://www.youtube.com/@AmuthamMusic" target="_blank" rel="noopener">Amutham Music</a> and its <a href="https://www.youtube.com/@AmuthamMusicSanskritSeries" target="_blank" rel="noopener">Sanskrit Series</a>, the YouTube channels these recitations play from</p>
 <p><a href="https://www.youtube.com/watch?v=hWKAFeOZZfY" target="_blank" rel="noopener">V.G. Seshadri</a> and <a href="https://www.youtube.com/@malajayaram5743" target="_blank" rel="noopener">Mala Jayaram</a> on YouTube, for the tiruvārādhanam videos</p>
 <p><b>Sri. Dr. Venkatesh</b> and the YouTube channel <a href="https://www.youtube.com/@DrVenkateshUpanyasams" target="_blank" rel="noopener">Dr VENKATESH Upanyasams</a>, for the simple tiruvārādhanam video</p>
@@ -1492,7 +1495,11 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li><div><b>Abhīti Stavam</b> <span lang="te">అభీతి స్తవం</span><p>29 verses to Lord Raṅganātha, asking for freedom from fear.</p><p><strong>Why it matters:</strong> It recalls devotees such as Prahlāda, Gajēndra and Draupadī, who lost all fear at the Lord’s feet.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small></div></li>
 <li><div><b>Śrī Stuti</b> <span lang="te">శ్రీ స్తుతి</span><p>25 verses in praise of Śrī Mahālakṣmī.</p><p><strong>Why it matters:</strong> It teaches her place as equal to the Lord. By tradition gold rained down when he sang it to help a poor young man.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a>, <a href="https://en.wikipedia.org/wiki/Sri_Stuti" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
 <li><div><b>Gōdā Stuti</b> <span lang="te">గోదా స్తుతి</span><p>29 verses in praise of Āṇḍāḷ.</p><p><strong>Why it matters:</strong> It honours her both as an Āzhvār and as the Lord’s consort.</p><small>Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/goda_stuti/index.html" target="_blank" rel="noopener">SriPedia, Gōdā Stuti</a>, <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small></div></li>
-<li><div><b>Raghuvīra Gadyam</b> <span lang="te">రఘువీర గద్యం</span><p>A prose hymn on Śrī Rāma, also called Mahāvīra Vaibhavam.</p><p><strong>Why it matters:</strong> It retells events of the Rāmāyaṇam, praising Śrī Rāma as the great hero.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Raghuvira_Gadyam" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
+<li><div><b>Raghuvīra Gadyam</b> <span lang="te">రఘువీర గద్యం</span><p>A prose hymn on Śrī Rāma, also called Mahāvīra Vaibhavam.</p><p><strong>Why it matters:</strong> It retells events of the Rāmāyaṇam, praising Śrī Rāma as the great hero.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Raghuvira_Gadyam" target="_blank" rel="noopener">Wikipedia</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=8h94UMdzlRM" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/8h94UMdzlRM/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Raghuvīra Gadyam</b><span>Nagai Veeraraghavachariar</span></span><span class="len">20:46</span>
+</a></li></ul></div></li>
 <li><div><b>Yatirāja Saptati</b> <span lang="te">యతిరాజ సప్తతి</span><p>A hymn on Śrī Rāmānuja, the king among sannyāsīs.</p><p><strong>Why it matters:</strong> It shows Swami Dēśikan’s deep devotion to his ācārya.</p><small>Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/yatiraja_saptati/index.html" target="_blank" rel="noopener">SriPedia, Yatirāja Saptati</a></small></div></li>
 <li><div><b>Śrī Vaiṣṇava Dinacarī</b> <span lang="te">శ్రీ వైష్ణవ దినచరీ</span><p>Ten Tamil verses on the five parts of a Śrīvaiṣṇava’s day.</p><p><strong>Why it matters:</strong> It is a simple picture of how to live each day for the Lord.</p><small>Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/sri_vaishnava_dinachari/index.html" target="_blank" rel="noopener">SriPedia, Dinacarī</a>, <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small><p class="go"><a href="#rituals">Rituals &amp; traditions</a></p></div></li>
 </ul>
