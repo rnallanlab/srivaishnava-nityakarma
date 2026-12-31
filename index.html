@@ -85,8 +85,6 @@ section{scroll-margin-top:60px}
 .mean{color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
 
 .list{list-style:none;margin:0 0 14px;padding:0;background:var(--card);border-radius:16px;overflow:hidden}
-.meanings .listen{margin:12px 0 0;background:var(--bg);border-radius:12px}
-.meanings .listen li{display:block;padding:0;border:0}
 .meanings .links a{margin:0}
 .about p{margin:0 0 8px}.about .src{margin:0}
 @media(max-width:480px){.listen .video{gap:10px;padding-right:10px}.listen .video img{width:56px}.listen .what span,.listen .len{font-size:.85rem}}
@@ -135,8 +133,8 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 #player button,#player a{background:none;border:0;color:#fff;font-size:.9rem;font-weight:600;padding:0 10px;min-height:44px;display:inline-flex;align-items:center}
 
 /* Tree of teachers */
-#nyasa,#hymns,#suktams,#gadyams{max-width:1120px;container-type:inline-size}
-#nyasa>:not(.reader),#hymns>.tree,#suktams>.tree,#gadyams>.tree{max-width:640px;margin-left:auto;margin-right:auto}
+#nyasa,#hymns,#suktams,#gadyams,#works{max-width:1120px;container-type:inline-size}
+#nyasa>:not(.reader),#hymns>.tree,#suktams>.tree,#gadyams>.tree,#works>.lead{max-width:640px;margin-left:auto;margin-right:auto}
 .tube{aspect-ratio:16/9;min-height:200px;max-height:42dvh;width:100%;background:#000}
 .tube iframe{display:block;width:100%;height:100%;border:0}
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -152,6 +150,13 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .pick button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card);color:var(--ink);font-size:.95rem;font-weight:600}
 .pick button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.groups{gap:4px 18px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.groups button{padding:0 2px;border-radius:0;background:none;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}
+.groups button[aria-pressed=true]{background:none;color:var(--accent);border-bottom-color:var(--gold)}
+.pick button[hidden]{display:none}
+.no-video>.screen{display:none}
+.about .go{margin:12px 0 0}
+.about .name{color:var(--accent);font-weight:600}
 .one .screen{margin-bottom:16px}
 .one h2{margin-top:0}
 .one .no{margin:0 0 4px;color:var(--soft);font-size:.9rem;font-weight:600}
@@ -344,7 +349,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 }
 @container(min-width:760px){
 .reader{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
-.reader.text-only{display:block;max-width:640px;margin:0 auto}
+.reader.text-only,.reader.no-video{display:block;max-width:640px;margin:0 auto}
 .screen{top:0;margin:0;background:none}
 #film{border-radius:16px}
 .wait{padding:0 4px}
@@ -438,11 +443,11 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </div>
 <div class="credits">
 <h2>With thanks to</h2>
-<p><b>Malola Kannan</b> for the sandhyāvandanam, sūktam, gadyam, nityānusandhānam and Rāmānuja Nūṟṟandādi recitations, some of them with <b>N.S. Ranganathan</b></p>
-<p><b>Nagai Veeraraghavachariar</b> for the Nyāsa Daśakam, Śrī Stuti and Raghuvīra Gadyam recitals, the last from <a href="https://www.youtube.com/@RanganathanSrinivasan" target="_blank" rel="noopener">Ranganathan Srinivasan</a> on YouTube</p>
+<p><b>Malola Kannan</b> for the sandhyāvandanam, sūktam, gadyam, nityānusandhānam and stōtram recitations, some of them with <b>N.S. Ranganathan</b></p>
+<p><b>Nagai Veeraraghavachariar</b> for the Nyāsa Daśakam and other Dēśika stōtram recitals. Raghuvīra Gadyam is from <a href="https://www.youtube.com/@RanganathanSrinivasan" target="_blank" rel="noopener">Ranganathan Srinivasan</a> on YouTube</p>
 <p><a href="https://www.youtube.com/@AmuthamMusic" target="_blank" rel="noopener">Amutham Music</a> and its <a href="https://www.youtube.com/@AmuthamMusicSanskritSeries" target="_blank" rel="noopener">Sanskrit Series</a>, the YouTube channels these recitations play from</p>
 <p><a href="https://www.youtube.com/watch?v=hWKAFeOZZfY" target="_blank" rel="noopener">V.G. Seshadri</a> and <a href="https://www.youtube.com/@malajayaram5743" target="_blank" rel="noopener">Mala Jayaram</a> on YouTube, for the tiruvārādhanam videos</p>
-<p><b>Sri. Dr. Venkatesh</b> and the YouTube channel <a href="https://www.youtube.com/@DrVenkateshUpanyasams" target="_blank" rel="noopener">Dr VENKATESH Upanyasams</a>, for the simple tiruvārādhanam video</p>
+<p><b>Sri. Dr. Venkatesh</b> and the YouTube channel <a href="https://www.youtube.com/@DrVenkateshUpanyasams" target="_blank" rel="noopener">Dr VENKATESH Upanyasams</a>, for the simple tiruvārādhanam video and the talks in Important Works</p>
 <p><a href="https://www.youtube.com/@DevanathanR" target="_blank" rel="noopener">Devanathan Renganathan</a> on YouTube and <b>Anudhinam.org</b>, for the tiruvārādhanam demonstration</p>
 <p><a href="https://www.prapatti.com/" target="_blank" rel="noopener">prapatti.com</a> and Sunder Kidāmbi, for the Telugu and English texts and PDFs</p>
 </div>
@@ -1523,63 +1528,25 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </section>
 <section id="works" data-title="Important Works" hidden>
 <p class="lead">The main works of our sampradāyam: what each one is, and why it matters. Some are for daily recitation. The deeper ones, such as Śrī Bhāṣyam and Rahasya Traya Sāram, are studied with an ācārya.</p>
-<h2>From the Mahābhārata</h2>
-<ul class="meanings">
-<li><div><b>Bhagavad Gītā</b> <span lang="te">భగవద్గీత</span><p>Śrī Kṛṣṇa’s teaching to Arjuna on the battlefield.</p><p><strong>Why it matters:</strong> It holds the Carama ślōkam, “sarva dharmān parityajya”, in which the Lord asks us to take refuge in him alone. That verse is one of the three secret mantras.</p><small>Source: <a href="https://granthams.koyil.org/readers-guide/" target="_blank" rel="noopener">koyil.org glossary</a></small></div></li>
-<li><div><b>Viṣṇu Sahasranāmam</b> <span lang="te">విష్ణు సహస్రనామం</span><p>The thousand names of Viṣṇu.</p><p><strong>Why it matters:</strong> Each name tells us something of his nature. It is among the most widely recited of all stōtrams, and Parāśara Bhaṭṭar wrote a commentary on it for our tradition.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Vishnu_Sahasranama" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://en.wikipedia.org/wiki/Parasara_Bhattar" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
-</ul>
-<h2>The Āzhvārs’ Tamil hymns</h2>
-<ul class="meanings">
-<li><div><b>Divya Prabandham</b> <span lang="te">దివ్య ప్రబంధం</span><p>The hymns of the twelve Āzhvārs, about 4,000 verses.</p><p><strong>Why it matters:</strong> It is honoured as the Tamil Vēda, and stands beside the Sanskrit Vēda in our tradition.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Naalayira_Divya_Prabandham" target="_blank" rel="noopener">Wikipedia</a></small><p class="go"><a href="#hymns">Nityānusandhānam</a></p></div></li>
-<li><div><b>Tiruvāymozhi</b> <span lang="te">తిరువాయ్‌మొళి</span><p>Nammāzhvār’s 1,102 verses of longing for the Lord.</p><p><strong>Why it matters:</strong> It is the greatest part of the Divya Prabandham. Swami Dēśikan wrote two Sanskrit works just to sum it up.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Tiruvaymoli" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small></div></li>
-<li><div><b>Tiruppāvai</b> <span lang="te">తిరుప్పావై</span><p>Āṇḍāḷ’s thirty verses, in which the girls of Gōkula go together to Kṛṣṇa.</p><p><strong>Why it matters:</strong> It is recited every morning in the month of Mārgazhi.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Tiruppavai" target="_blank" rel="noopener">Wikipedia</a></small><p class="go"><a href="#hymns">Nityānusandhānam</a></p></div></li>
-<li><div><b>Kaṇṇinuṇ Śiruttāmbu</b> <span lang="te">కణ్ణినుణ్ శిఱుత్తాంబు</span><p>Eleven verses by Madhurakavi Āzhvār, in praise of his teacher Nammāzhvār and not of the Lord.</p><p><strong>Why it matters:</strong> It shows devotion to one’s ācārya. By reciting it, Nāthamuni won back the lost Divya Prabandham.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Kanninun_Cirutampu" target="_blank" rel="noopener">Wikipedia</a></small><p class="go"><a href="#hymns">Nityānusandhānam</a></p></div></li>
-<li><div><b>Rāmānuja Nūṟṟandādi</b> <span lang="te">రామానుజ నూఱ్ఱందాది</span><p>108 verses on Śrī Rāmānuja by Tiruvaraṅgattu Amudanār.</p><p><strong>Why it matters:</strong> It is also called Prapanna Gāyatrī, and is recited along with the Āzhvārs’ hymns.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Ramanuja_Nutrantati" target="_blank" rel="noopener">Wikipedia</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=-PkD67xhHf0" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/-PkD67xhHf0/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Rāmānuja Nūṟṟandādi</b><span>Malola Kannan and N.S. Ranganathan</span></span><span class="len">42:32</span>
-</a></li></ul></div></li>
-</ul>
-<h2>Āḷavandār (Yāmunācārya)</h2>
-<ul class="meanings">
-<li><div><b>Stōtra Ratnam</b> <span lang="te">స్తోత్ర రత్నం</span><p>“The jewel of hymns”: 65 verses of praise and surrender to the Lord.</p><p><strong>Why it matters:</strong> Its main theme is prapatti. Almost every later stōtram of our ācāryas follows its lead.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Stotra_Ratna" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://sadagopan.org/ebook/pdf/Chatusloki%20-%20VS.pdf" target="_blank" rel="noopener">Catuśślōkī, sadagopan.org</a></small></div></li>
-<li><div><b>Catuśślōkī</b> <span lang="te">చతుశ్శ్లోకీ</span><p>Four verses on Śrī Mahālakṣmī.</p><p><strong>Why it matters:</strong> It teaches that she and the Lord are together the means and the goal, a view central to the Vaḍagalai tradition.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Chatusloki%20-%20VS.pdf" target="_blank" rel="noopener">Catuśślōkī, sadagopan.org</a>, <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small></div></li>
-</ul>
-<h2>Śrī Rāmānuja</h2>
-<ul class="meanings">
-<li><div><b>Śrī Bhāṣyam</b> <span lang="te">శ్రీ భాష్యం</span><p>His great commentary on the Brahma Sūtras.</p><p><strong>Why it matters:</strong> It is the foundation of Viśiṣṭādvaitam, showing how the Upaniṣads speak of the Lord, the soul and the world.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Sri_Bhashya" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
-<li><div><b>Gītā Bhāṣyam</b> <span lang="te">గీతా భాష్యం</span><p>His commentary on the Bhagavad Gītā.</p><p><strong>Why it matters:</strong> It explains karma, jñāna and bhakti yōgam, with Nārāyaṇa as the highest truth.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Gita_Bhashya" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
-<li><div><b>Vēdārtha Saṅgraham</b> <span lang="te">వేదార్థ సంగ్రహం</span><p>“Summary of the meaning of the Vēdas”, probably his first work.</p><p><strong>Why it matters:</strong> It sets out his whole philosophy in one book.</p><small>Source: <a href="https://iep.utm.edu/ramanuja/" target="_blank" rel="noopener">Internet Encyclopedia of Philosophy</a></small></div></li>
-<li><div><b>Gadya Trayam</b> <span lang="te">గద్య త్రయం</span><p>Three prose prayers. In Śaraṇāgati Gadyam he surrenders to Śrī and Nārāyaṇa. Śrīraṅga Gadyam asks to serve Lord Raṅganātha for ever. Vaikuṇṭha Gadyam describes the Lord’s eternal home.</p><p><strong>Why it matters:</strong> It unfolds the meaning of the Dvayam and shows how to surrender, in Śrī Rāmānuja’s own words. By tradition he spoke it before the Lord at Śrīraṅgam on Paṅguni Uttiram.</p><small>Source: <a href="https://www.ibiblio.org/sripedia/ramanuja/archives/apr06/msg00029.html" target="_blank" rel="noopener">Gadya Trayam, SriPedia</a>, <a href="https://en.wikipedia.org/wiki/Sharanagati_Gadyam" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://iep.utm.edu/ramanuja/" target="_blank" rel="noopener">Internet Encyclopedia of Philosophy</a></small><p class="go"><a href="#gadyams">Gadyams</a></p></div></li>
-<li><div><b>Nitya Grantham</b> <span lang="te">నిత్య గ్రంథం</span><p>His short guide to the daily worship of the Lord.</p><p><strong>Why it matters:</strong> It is a basis for the tiruvārādhanam done at home. Swami Dēśikan wrote a commentary on it.</p><small>Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/sri_vaishnava_dinachari/index.html" target="_blank" rel="noopener">SriPedia, Dinacarī</a>, <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small><p class="go"><a href="#aradhanam">Tiruvārādhanam</a></p></div></li>
-</ul>
-<h2>Parāśara Bhaṭṭar</h2>
-<ul class="meanings">
-<li><div><b>Śrī Guṇa Ratna Kōśam</b> <span lang="te">శ్రీ గుణ రత్న కోశం</span><p>“The treasury of the jewels of Śrī’s qualities”: a hymn to her.</p><p><strong>Why it matters:</strong> It tells how she pleads with the Lord to be gracious to us.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Parasara_Bhattar" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
-<li><div><b>Bhagavad Guṇa Darpaṇam</b> <span lang="te">భగవద్గుణ దర్పణం</span><p>“The mirror of the Lord’s qualities”: his commentary on the Viṣṇu Sahasranāmam.</p><p><strong>Why it matters:</strong> It explains the thousand names from the Śrīvaiṣṇava point of view.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Parasara_Bhattar" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
-</ul>
-<h2>Swami Dēśikan</h2>
-<ul class="meanings">
-<li><div><b>Rahasya Traya Sāram</b> <span lang="te">రహస్య త్రయ సారం</span><p>His greatest work, in 32 chapters, on the Tirumantram, Dvayam and Carama ślōkam.</p><p><strong>Why it matters:</strong> It is the main guide to Vaḍagalai teaching on prapatti: why, how and what comes after. It is one of the four great books studied with an ācārya.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small></div></li>
-<li><div><b>Nyāsa Daśakam</b> <span lang="te">న్యాస దశకం</span><p>Ten verses of surrender to Lord Varadarāja.</p><p><strong>Why it matters:</strong> It holds the whole of prapatti, with its five parts and sāttvika tyāgam, in a form short enough to recite daily. Nyāsa Tilakam, Nyāsa Viṃśati and Śaraṇāgati Dīpikā say more on the same subject.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a>, <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/nyasa_tilakam/index.html" target="_blank" rel="noopener">SriPedia, Nyāsa Tilakam</a></small><p class="go"><a href="#nyasa">Nyāsa Daśakam</a></p></div></li>
-<li><div><b>Dayā Śatakam</b> <span lang="te">దయా శతకం</span><p>A hundred verses on the mercy of Lord Śrīnivāsa of Tirumala.</p><p><strong>Why it matters:</strong> It speaks of the Lord’s mercy, dayā, as the empress among all his qualities.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a>, <a href="https://en.wikipedia.org/wiki/Dayashataka" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
-<li><div><b>Pādukā Sahasram</b> <span lang="te">పాదుకా సహస్రం</span><p>Over a thousand verses on the sandals of Lord Raṅganātha.</p><p><strong>Why it matters:</strong> It honours the Lord’s feet, and with them Nammāzhvār, whom the śaṭhāri stands for.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small></div></li>
-<li><div><b>Hayagrīva Stōtram</b> <span lang="te">హయగ్రీవ స్తోత్రం</span><p>33 verses to Lord Hayagrīva, the Lord of learning.</p><p><strong>Why it matters:</strong> It is a prayer for knowledge and clear speech, and is regarded as his first stōtram.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a>, <a href="https://en.wikipedia.org/wiki/Hayagriva_Stotra" target="_blank" rel="noopener">Wikipedia</a></small></div></li>
-<li><div><b>Abhīti Stavam</b> <span lang="te">అభీతి స్తవం</span><p>29 verses to Lord Raṅganātha, asking for freedom from fear.</p><p><strong>Why it matters:</strong> It recalls devotees such as Prahlāda, Gajēndra and Draupadī, who lost all fear at the Lord’s feet.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small></div></li>
-<li><div><b>Śrī Stuti</b> <span lang="te">శ్రీ స్తుతి</span><p>25 verses in praise of Śrī Mahālakṣmī.</p><p><strong>Why it matters:</strong> It teaches her place as equal to the Lord. By tradition gold rained down when he sang it to help a poor young man.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a>, <a href="https://en.wikipedia.org/wiki/Sri_Stuti" target="_blank" rel="noopener">Wikipedia</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=yvgBnrm98Jo" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/yvgBnrm98Jo/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Śrī Stuti</b><span>Nagai Veeraraghavachariar</span></span><span class="len">10:24</span>
-</a></li></ul></div></li>
-<li><div><b>Gōdā Stuti</b> <span lang="te">గోదా స్తుతి</span><p>29 verses in praise of Āṇḍāḷ.</p><p><strong>Why it matters:</strong> It honours her both as an Āzhvār and as the Lord’s consort.</p><small>Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/goda_stuti/index.html" target="_blank" rel="noopener">SriPedia, Gōdā Stuti</a>, <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small></div></li>
-<li><div><b>Raghuvīra Gadyam</b> <span lang="te">రఘువీర గద్యం</span><p>A prose hymn on Śrī Rāma, also called Mahāvīra Vaibhavam.</p><p><strong>Why it matters:</strong> It retells events of the Rāmāyaṇam, praising Śrī Rāma as the great hero.</p><small>Source: <a href="https://en.wikipedia.org/wiki/Raghuvira_Gadyam" target="_blank" rel="noopener">Wikipedia</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=8h94UMdzlRM" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/8h94UMdzlRM/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Raghuvīra Gadyam</b><span>Nagai Veeraraghavachariar</span></span><span class="len">20:46</span>
-</a></li></ul><p class="go"><a href="#gadyams">Gadyams</a></p></div></li>
-<li><div><b>Yatirāja Saptati</b> <span lang="te">యతిరాజ సప్తతి</span><p>A hymn on Śrī Rāmānuja, the king among sannyāsīs.</p><p><strong>Why it matters:</strong> It shows Swami Dēśikan’s deep devotion to his ācārya.</p><small>Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/yatiraja_saptati/index.html" target="_blank" rel="noopener">SriPedia, Yatirāja Saptati</a></small></div></li>
-<li><div><b>Śrī Vaiṣṇava Dinacarī</b> <span lang="te">శ్రీ వైష్ణవ దినచరీ</span><p>Ten Tamil verses on the five parts of a Śrīvaiṣṇava’s day.</p><p><strong>Why it matters:</strong> It is a simple picture of how to live each day for the Lord.</p><small>Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/sri_vaishnava_dinachari/index.html" target="_blank" rel="noopener">SriPedia, Dinacarī</a>, <a href="https://sadagopan.org/ebook/pdf/Sri%20Suktis%20of%20Swamy%20Desikan.pdf" target="_blank" rel="noopener">Works of Swami Dēśikan, sadagopan.org</a></small><p class="go"><a href="#rituals">Rituals &amp; traditions</a></p></div></li>
-</ul>
+<div class="pick groups" role="group" aria-label="Choose a section"></div>
+<div class="pick" role="group" aria-label="Choose a work"></div>
+<div class="reader recital one" id="work">
+<div class="screen">
+<div class="tube"><div id="work-video"></div></div>
+<div class="follow">
+<p role="status"></p>
+<div class="btns"></div>
+</div>
+</div>
+<div class="lines">
+<h2 id="work-name"></h2>
+<p class="lead" id="work-by"></p>
+<div class="doc about" id="work-about"></div>
+<div id="work-verses"></div>
+<div class="doc" id="work-links"><div class="what"><b id="work-doc"></b><span>prapatti.com</span></div>
+<div class="links"><a id="work-te" target="_blank" rel="noopener" lang="te">తెలుగు</a><a id="work-en" target="_blank" rel="noopener">English</a><a id="work-yt" target="_blank" rel="noopener">YouTube</a></div></div>
+</div>
+</div>
 </section>
 <section id="words" data-title="Common Words" hidden>
 <p class="lead">Words often heard in the Śrīvaiṣṇava sampradāyam, with short, plain meanings. Your ācārya can explain them fully.</p>
@@ -1691,6 +1658,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <script src="hymns.js"></script>
 <script src="suktams.js"></script>
 <script src="gadyams.js"></script>
+<script src="works.js"></script>
 <script src="mantras.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -1787,7 +1755,7 @@ const loadYouTube = () => youtube ??= new Promise((yes, no) => {
 });
 function recital(tab, root, videoId){
   const say = root.querySelector(".follow p"), btns = root.querySelector(".btns");
-  let item, cards = [], times = null, marks = null, yt = null, ready = false, opened = null, cur = -1, timer, asked = false, ended = false;
+  let item, cards = [], times = null, marks = null, yt = null, ready = false, opened = null, cur = -1, timer, asked = false, ended = false, busy = 0, wantPlay = false;
   const ok = t => Array.isArray(t) && t.length === cards.length && t.some(x => x != null);
   const key = () => item.id + "-times";
   const button = (label, act, main) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = act; if (main) b.className = "main"; return b; };
@@ -1799,7 +1767,17 @@ function recital(tab, root, videoId){
     const top = side ? m.getBoundingClientRect().top + 20 : v.bottom + 10;
     m.scrollBy({top: c.top - top, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
   }
-  function start(from){ if (!ready) return; ended = false; if (from != null) yt.seekTo(from, true); yt.playVideo(); }
+  function choose(play){ // YouTube ignores a choice made while it is still fetching the one before
+    if (play) wantPlay = true;
+    if (busy || !item.video) return;
+    if (opened !== item.video) {
+      opened = item.video; busy = setTimeout(settled, 4000);
+      wantPlay ? yt.loadVideoById(opened) : yt.cueVideoById(opened);
+    } else if (wantPlay) yt.playVideo();
+    wantPlay = false;
+  }
+  function settled(){ clearTimeout(busy); busy = 0; if (opened !== item.video || wantPlay) choose(); }
+  function start(from){ if (!ready) return; ended = false; if (busy) { wantPlay = true; return; } if (from != null) yt.seekTo(from, true); yt.playVideo(); }
   function setTimes(){ marks = cards.map(() => null); light(-1); start(0); draw(); }
   function take(i){ // the listener says verse i begins now; allow for the time it takes to tap
     marks[i] = Math.max(0, Math.round((yt.getCurrentTime() - .4) * 10) / 10);
@@ -1826,14 +1804,14 @@ function recital(tab, root, videoId){
         const b = e.currentTarget, t = item.name + " timing: " + JSON.stringify(times);
         try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { prompt("Copy this:", t); }
       }));
-    } else if (cards.length === 1) {
-      say.textContent = "Press play and recite along.";
+    } else if (cards.length < 2) {
+      say.textContent = cards.length ? "Press play and recite along." : "Press play to listen.";
       btns.replaceChildren();
     } else {
       say.textContent = "First time: listen once and tap as each verse begins. After that the page follows by itself.";
       btns.replaceChildren(button("Set timing", setTimes, true));
     }
-    if (ended && !marks && item.next) { const b = button("Next hymn", item.next, true); btns.prepend(b); }
+    if (ended && !marks && item.next) { const b = button(item.nextName || "Next hymn", item.next, true); btns.prepend(b); }
     btns.querySelectorAll("button").forEach(b => b.disabled = !ready);
     cards.forEach((c, i) => {
       const b = c.querySelector(".from");
@@ -1848,14 +1826,15 @@ function recital(tab, root, videoId){
     light(i);
   }
   async function load(){
-    if (asked || location.protocol === "file:") return; asked = true;
+    if (asked || !item.video || location.protocol === "file:") return; asked = true;
     try { await loadYouTube(); } catch { asked = false; say.textContent = "The video needs an internet connection."; return; }
     opened = item.video;
     yt = new YT.Player(videoId, {videoId: opened, width: "100%", height: "100%", playerVars: {playsinline: 1, rel: 0}, events: {
-      onReady: () => { ready = true; if (opened !== item.video) yt.cueVideoById(opened = item.video); draw(); },
+      onReady: () => { ready = true; choose(); draw(); },
       onError: () => { say.textContent = "The video could not play here. Use the YouTube link below."; },
       onStateChange: e => {
         clearInterval(timer);
+        if (busy && (e.data === 1 || e.data === 5)) settled();
         if (e.data === 1) { ended = false; timer = setInterval(tick, 250); tick(); }
         if (e.data === 0) { ended = true; finish(); }
       }
@@ -1866,7 +1845,11 @@ function recital(tab, root, videoId){
     item = it; cards = it.cards; marks = null; ended = false; cur = -1;
     times = TIMES[it.id] || null; try { const t = JSON.parse(store.get(key())); if (ok(t)) times = t; } catch {}
     cards.forEach((c, i) => { const b = button("▶", () => marks ? take(i) : start(times[i])); b.className = "from"; c.append(b); });
-    if (ready && opened !== it.video) { opened = it.video; play ? yt.loadVideoById(opened) : yt.cueVideoById(opened); }
+    root.classList.toggle("no-video", !it.video);
+    wantPlay = false;
+    if (!it.video) { if (ready) yt.pauseVideo(); }
+    else if (!asked && !$("#" + tab).hidden) load();
+    if (ready && opened !== it.video) choose(play);
     draw();
   }
   // Only one video on the page: opening a recital closes the player, leaving it pauses the recital.
@@ -1889,7 +1872,7 @@ function recital(tab, root, videoId){
     label: i => i === 0 ? "the taniyan" : i === cards.length - 1 ? "the closing verse" : "verse " + i});
 }
 
-let openHymn, openSuktam, openGadyam, openSloka; // for the search: each shows one passage
+let openHymn, openSuktam, openGadyam, openWork, openSloka; // for the search: each shows one passage
 const mantraSteps = {names: [], open: null};
 
 // Sandhyavandanam mantras: stages and steps come from the overview, the text from mantras.js
@@ -1947,26 +1930,30 @@ function verseLabels(verses, kinds){
   return verses.map(([k]) => (count[k] = (count[k] || 0) + 1, kinds[k](count[k], total[k])));
 }
 function chooser({tab, id, items, latin, by, doc, pdf, kinds, more}){
-  const pick = $("#" + tab + " .pick"), part = p => $("#" + id + "-" + p), show = recital(tab, $("#" + id), id + "-video");
+  const pick = $("#" + tab + " .pick:not(.groups)"), part = p => $("#" + id + "-" + p), show = recital(tab, $("#" + id), id + "-video");
   const line = (lang, lines) => { const p = document.createElement("p"); p.lang = lang; lines.forEach(l => { const s = document.createElement("span"); s.append(...tones(l)); p.append(s); }); return p; };
   function open(n, play){
-    const h = items[n], labels = verseLabels(h.verses, kinds);
+    const h = items[n], labels = verseLabels(h.verses, typeof kinds === "function" ? kinds(h) : kinds);
     const cards = h.verses.map(([, te, en], i) => {
       const c = document.createElement("div"), no = document.createElement("p");
       c.className = "verse"; no.className = "no"; no.textContent = labels[i].replace("the ", "").replace(/^./, x => x.toUpperCase());
       if (h.verses.length > 1) c.append(no);
-      c.append(line("te", te), line(latin, en)); return c;
+      c.append(line("te", te), line(h.lang || latin, en)); return c;
     });
     part("verses").replaceChildren(...cards);
     [...pick.children].forEach((b, i) => b.setAttribute("aria-pressed", i === n));
     part("name").textContent = h.name; part("by").textContent = by(h, n); part("doc").textContent = doc(h);
-    part("te").href = pdf(h, "telugu"); part("en").href = pdf(h, "english"); part("yt").href = "https://www.youtube.com/watch?v=" + h.video;
+    const link = (p, url) => { part(p).hidden = !url; if (url) part(p).href = url; };
+    link("te", pdf(h, "telugu")); link("en", pdf(h, "english")); link("yt", h.video && "https://www.youtube.com/watch?v=" + h.video);
     more?.(h);
-    show({id: h.id, name: h.name, video: h.video, cards, label: i => labels[i], next: n + 1 < items.length ? () => { open(n + 1, true); $("#main").scrollTo({top: pick.offsetTop - 16}); } : null}, play);
+    if (groups) { [...groups.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === h.group)); [...pick.children].forEach((b, i) => b.hidden = items[i].group !== h.group); }
+    show({id: h.id, name: h.name, video: h.video, cards, label: i => labels[i], nextName: items === WORKS && "Next work", next: items[n + 1]?.group === h.group && items[n + 1]?.video ? () => { open(n + 1, true); $("#main").scrollTo({top: pick.offsetTop - 16}); } : null}, play);
     store.set(id, h.id);
     return cards;
   }
   pick.append(...items.map((h, n) => { const b = document.createElement("button"); b.type = "button"; b.textContent = h.name; b.onclick = () => open(n); return b; }));
+  const groups = $("#" + tab + " .groups");
+  groups?.append(...[...new Set(items.map(h => h.group))].map(g => { const b = document.createElement("button"); b.type = "button"; b.textContent = g; b.onclick = () => open(items.findIndex(h => h.group === g)); return b; }));
   open(Math.max(0, items.findIndex(h => h.id === store.get(id))));
   return open;
 }
@@ -1987,6 +1974,24 @@ openGadyam = chooser({tab: "gadyams", id: "gadyam", items: GADYAMS, latin: "sa-L
   doc: h => h.name, pdf: (h, l) => "https://www.prapatti.com/slokas/" + l + "/" + h.pdf + ".pdf",
   kinds: GADYAM_KINDS,
   more: h => about("gadyam", h)});
+for (const h of WORKS) { // some works take their verses from another page
+  const from = h.share && (h.share === "hymn" ? HYMNS.find(x => x.id === h.id) : GADYAMS.find(x => x.pdf === h.pdf));
+  if (h.share === "hymn") Object.assign(h, {verses: from.verses, video: from.video, len: from.len, by: "Malola Kannan and N.S. Ranganathan", pdf: "naalaayiram/" + from.pdf, lang: "ta-Latn"});
+  else h.verses = from ? from.verses : h.verses || [];
+}
+const workKinds = h => h.share === "gadyam" ? GADYAM_KINDS : {t: GADYAM_KINDS.t, v: i => "verse " + i, c: GADYAM_KINDS.c,
+  ...Object.fromEntries(Object.entries(h.parts || {}).map(([k, name]) => [k, (i, all) => name + (all > 1 ? (/^\d|Paddhati/.test(name) ? ", " : " ") + i : "")]))};
+openWork = chooser({tab: "works", id: "work", items: WORKS, latin: "sa-Latn", kinds: workKinds,
+  by: h => h.talk ? "A talk by Sri. Dr. Venkatesh, " + h.len + ": " + h.talk + "." : h.by ? "Recited by " + h.by + ", " + h.len + "." : h.verses.length ? "The verses to read, without a recital." : "",
+  doc: h => h.pdf ? h.doc || h.name : "Video", pdf: (h, l) => h.pdf && "https://www.prapatti.com/slokas/" + l + "/" + h.pdf + ".pdf",
+  more: h => {
+    about("work", h);
+    const box = $("#work-about");
+    box.insertAdjacentHTML("afterbegin", `<p lang="te" class="name">${h.te}</p>`);
+    if (h.note) box.querySelector(".src").insertAdjacentHTML("beforebegin", `<p>${h.note}</p>`);
+    if (h.go) box.insertAdjacentHTML("beforeend", `<p class="go"><a href="${h.go[0]}">${h.go[1]}</a></p>`);
+    $("#work-by").hidden = !$("#work-by").textContent; $("#work-links").hidden = !h.pdf && !h.video; $("#work-links .what span").hidden = !h.pdf;
+  }});
 
 // Telugu script to English letters, in the same spelling as the other pages
 function latin(text, tamil){
@@ -2219,7 +2224,7 @@ window.addEventListener('hashchange', () => who.close());
       add(page, name.at(-1), [s.querySelector(".lead")?.textContent || ""], () => $("#main").scrollTop = 0, true);
       const taken = [...s.querySelectorAll(".lead")].slice(0, 1);
       s.querySelectorAll("li, .verse, .doc, .gist > *, details, p").forEach(e => {
-        if (taken.some(t => t.contains(e)) || e.closest(".src, .switch, #acharyas .tree:not(#stories), #mantra-stages, #hymn, #suktam, #gadyam, #reader, .follow, .btns, [role=group]") || (s.id === "acharyas" && e.closest(".prabandham-story"))) return;
+        if (taken.some(t => t.contains(e)) || e.closest(".src, .switch, #acharyas .tree:not(#stories), #mantra-stages, #hymn, #suktam, #gadyam, #work, #reader, .follow, .btns, [role=group]") || (s.id === "acharyas" && e.closest(".prabandham-story"))) return;
         taken.push(e);
         let h = e.querySelector("b, h2, h3, dt");
         if (!h || e.matches(".verse, p")) { let p = e; while (p && p !== s && !h?.matches?.("h2, h3")) { p = p.previousElementSibling || p.parentElement; if (p && p.matches("h2, h3")) h = p; } }
@@ -2240,6 +2245,12 @@ window.addEventListener('hashchange', () => who.close());
       add("Gadyams", h.name, [h.te, h.by, h.about, h.why], () => openGadyam(n), true);
       const labels = verseLabels(h.verses, GADYAM_KINDS);
       h.verses.forEach(([, te, en], i) => add("Gadyams", h.name + ", " + labels[i].replace("the ", ""), [te.join(" "), en.join(" ")], () => reveal(openGadyam(n)[i])));
+    });
+    WORKS.forEach((h, n) => {
+      add("Important Works › " + h.group, h.name, [h.te, h.about, h.why, h.note || ""], () => openWork(n), true);
+      if (h.share) return;
+      const labels = verseLabels(h.verses, workKinds(h));
+      h.verses.forEach(([, te, en], i) => add("Important Works", h.name + ", " + labels[i].replace("the ", ""), [te.join(" "), en.join(" ")], () => reveal(openWork(n)[i])));
     });
     const seen = new Set();
     mantraSteps.names.forEach((name, i) => (Array.isArray(MANTRAS[i]) ? [["m", MANTRAS[i]]] : Object.entries(MANTRAS[i])).forEach(([t, lines]) => {
@@ -2266,7 +2277,7 @@ window.addEventListener('hashchange', () => who.close());
     for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
     if (!e.offsetParent && other) e = other;
     if (!e.offsetParent && e.nextElementSibling?.offsetParent) e = e.nextElementSibling;
-    const m = $("#main"), screen = e.closest("#hymn, #suktam, #gadyam, #recital, #reader")?.querySelector(".screen"), v = screen?.getBoundingClientRect(), r = e.getBoundingClientRect();
+    const m = $("#main"), screen = e.closest("#hymn, #suktam, #gadyam, #work, #recital, #reader")?.querySelector(".screen"), v = screen?.getBoundingClientRect(), r = e.getBoundingClientRect();
     m.scrollTop += r.top - m.getBoundingClientRect().top - (v && v.width && v.right > r.left ? v.height + 12 : 16);
     e.classList.add("hit"); setTimeout(() => e.classList.remove("hit"), 2600);
   }
