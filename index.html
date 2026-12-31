@@ -229,6 +229,9 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 symbol .n{fill:none}
 .of{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .of i{font-style:normal;font-size:.85rem;line-height:1.2;color:var(--soft)}
+.tale-film{margin:0 0 14px}
+.tale-film video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#fff}
+.tale-film figcaption{padding:8px 0 0;font-size:.85rem}
 .story summary .syms{display:flex;gap:10px;margin-bottom:6px}
 #who-sym .sym{width:72px;height:72px;margin-bottom:6px}
 #who-sym:empty{display:none}
@@ -1497,6 +1500,8 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <p class="lead">How their hymns reached us, then all 12 Āzhvārs in 10 stories; the first three share one. Tap to read.</p>
 <div id="prabandham-copy"></div>
 <details class="story" id="s-three"><summary><span class="syms"><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-conch"/></svg><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mace"/></svg><svg class="sym" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sword"/></svg></span><b>Poygai, Bhūtam and Pēy</b><span lang="te">పొయ్‌గై, పూదత్తు, పేయ్ ఆళ్వార్లు</span><small>Three strangers, one dark passage</small></summary>
+<figure class="tale-film"><video id="three-film" controls playsinline preload="none" poster="three-azhvars.webp" src="three-azhvars.mp4" aria-label="Story of the three Āzhvārs, video"></video>
+<figcaption>Cartoon video, 7 minutes. Made with AI in Google’s NotebookLM from the story below, so some details may be wrong.</figcaption></figure>
 <p>The first three Āzhvārs were born on three days in a row, each in a flower: Poygai in a pond at Kāñcī, Bhūtam at Kaḍalmallai by the sea, and Pēy in a well at Mylapore. None knew of the others. Each wandered from temple to temple, lost in the Lord.</p>
 <p>The Lord wanted to see them together, so he brought all three to Tirukkōvalūr on a night of heavy rain. They took shelter, one after another, in a small shed. There was just room for the three of them to stand. They began to talk, and found they loved the same Lord.</p>
 <p>Then the dark space grew tighter. Someone else had pushed in. To see who it was, Poygai lit a lamp in song: the world was the lamp, the ocean its oil and the sun its flame. Bhūtam lit another: love was the lamp, longing the oil and his mind the wick.</p>
@@ -1765,7 +1770,7 @@ function mark(link){
 }
 function stop(){ const was = playing; mark(null); box.replaceChildren(); box.hidden = true; document.body.classList.remove("playing"); return was; }
 function play(link){
-  $("#film").pause();
+  $("#film").pause(); $("#three-film").pause();
   const url = new URL(link.href), title = link.querySelector("b").textContent;
   mark(link);
   const frame = document.createElement("iframe");
@@ -2261,6 +2266,20 @@ who.addEventListener('click', e => {
   }
   if (e.target === who || e.target.closest('.shut, a[href^="#"]')) who.close(); });
 window.addEventListener('hashchange', () => who.close());
+
+// The three Āzhvārs' video: one thing plays at a time, and it stops when the story is closed or the page changes
+{
+  const film = $("#three-film"), story = $("#s-three");
+  film.onplay = () => { if (playing) stop(); };
+  addEventListener("tab", () => film.pause());
+  story.addEventListener("toggle", () => {
+    if (!story.open) return film.pause();
+    // The small server on a Mac cannot skip within a video, so load it whole there
+    if (["localhost", "127.0.0.1"].includes(location.hostname) && !film.src.startsWith("blob:"))
+      fetch("three-azhvars.mp4").then(r => r.ok ? r.blob() : Promise.reject()).then(b => film.src = URL.createObjectURL(b)).catch(() => {});
+  });
+  $$(".views button").forEach(b => b.addEventListener("click", () => film.pause()));
+}
 
 // Calendar of tirunakṣatrams and festivals
 const KINDS = {a: ["Āzhvārs", "Āzhvār"], c: ["Ācāryas", "Ācārya"], m: ["Ahōbila Maṭha", ""], e: ["Ēkādaśī", ""], f: ["Festivals", "Festival"]};
