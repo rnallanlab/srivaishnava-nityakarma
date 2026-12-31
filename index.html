@@ -88,6 +88,7 @@ section{scroll-margin-top:60px}
 .meanings .listen{margin:12px 0 0;background:var(--bg);border-radius:12px}
 .meanings .listen li{display:block;padding:0;border:0}
 .meanings .links a{margin:0}
+#suktam-about p{margin:0 0 8px}#suktam-about .src{margin:0}
 @media(max-width:480px){.listen .video{gap:10px;padding-right:10px}.listen .video img{width:56px}.listen .what span,.listen .len{font-size:.85rem}}
 .list li+li{border-top:1px solid var(--line)}
 .video{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;min-height:68px}
@@ -134,8 +135,8 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 #player button,#player a{background:none;border:0;color:#fff;font-size:.9rem;font-weight:600;padding:0 10px;min-height:44px;display:inline-flex;align-items:center}
 
 /* Tree of teachers */
-#nyasa,#hymns{max-width:1120px;container-type:inline-size}
-#nyasa>:not(.reader),#hymns>.tree{max-width:640px;margin-left:auto;margin-right:auto}
+#nyasa,#hymns,#suktams{max-width:1120px;container-type:inline-size}
+#nyasa>:not(.reader),#hymns>.tree,#suktams>.tree{max-width:640px;margin-left:auto;margin-right:auto}
 .tube{aspect-ratio:16/9;min-height:200px;max-height:42dvh;width:100%;background:#000}
 .tube iframe{display:block;width:100%;height:100%;border:0}
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -151,11 +152,19 @@ figcaption b{display:block;color:var(--ink);font-size:1.05rem}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .pick button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card);color:var(--ink);font-size:.95rem;font-weight:600}
 .pick button[aria-pressed=true]{background:var(--accent);color:var(--on)}
-#hymn .screen{margin-bottom:16px}
-#hymn h2{margin-top:0}
-#hymn .no{margin:0 0 4px;color:var(--soft);font-size:.9rem;font-weight:600}
-#hymn .verse{margin-bottom:12px}
-#hymn .verse span{display:block;padding-left:1.1em;text-indent:-1.1em}
+.one .screen{margin-bottom:16px}
+.one h2{margin-top:0}
+.one .no{margin:0 0 4px;color:var(--soft);font-size:.9rem;font-weight:600}
+.one .verse{margin-bottom:12px}
+.one .verse p>span{display:block;padding-left:1.1em;text-indent:-1.1em;overflow-wrap:anywhere}
+#suktam-verses .verse p{line-height:2.1}
+.tone{position:relative;font-style:normal;white-space:nowrap;text-indent:0}
+.tone::after{content:"";position:absolute;left:50%;box-sizing:border-box}
+.tone.up::after,.tone.long::after{top:-.1em;height:.32em;width:.09em;margin-left:-.045em;background:currentColor}
+.tone.long::after{width:.27em;margin-left:-.135em;background:none;border:solid currentColor;border-width:0 .085em}
+.tone.low::after{bottom:-.12em;left:10%;right:10%;height:.08em;background:currentColor}
+.tone.coda::after{left:34%}
+.tone.low.coda::after{left:5%;right:38%}
 .from{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:var(--tint);color:var(--accent);font-size:.85rem}
 #acharyas{max-width:900px;container-type:inline-size}
 .stage{margin-bottom:28px}
@@ -836,7 +845,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </details>
 </div>
 <div class="pick" role="group" aria-label="Choose a hymn"></div>
-<div class="reader recital" id="hymn">
+<div class="reader recital one" id="hymn">
 <div class="screen">
 <div class="tube"><div id="hymn-video"></div></div>
 <div class="follow">
@@ -855,64 +864,32 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </section>
 
 <section id="suktams" data-title="Sūktams" hidden>
-<p class="lead">A sūktam, “well said”, is a Vedic hymn of praise. Vedic hymns have fixed tones, so learn to recite them from a teacher. Here you can listen and follow the text.</p>
-<h2>Pañca Sūktam</h2>
-<p class="lead">In our sampradāyam the five are Puruṣa, Nārāyaṇa, Śrī, Bhū and Nīḷā, recited during the Lord’s tirumañjanam and on other auspicious occasions. The prapatti.com book adds Viṣṇu Sūktam to them.</p>
-<ul class="meanings">
-<li><div><b>Puruṣa Sūktam</b> <span lang="te">పురుష సూక్తం</span><p>The hymn of the Supreme Person, from whom the whole universe came.</p><p><strong>Why it matters:</strong> It is found in all four Vēdas and is honoured as their essence. For us, that Person is Śrīman Nārāyaṇa. It says that to know him is the way to mōkṣam, and that there is no other.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=ga0cKR93P6w" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/ga0cKR93P6w/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Puruṣa Sūktam</b><span>Malola Kannan</span></span><span class="len">7:29</span>
-</a></li></ul>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/purushasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Puruṣa Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/purushasuuktam.pdf" target="_blank" rel="noopener" aria-label="Puruṣa Sūktam, English PDF">English</a></div></div></li>
-<li><div><b>Nārāyaṇa Sūktam</b> <span lang="te">నారాయణ సూక్తం</span><p>A hymn that names Nārāyaṇa as the Supreme, from the Mahā Nārāyaṇa Upaniṣad.</p><p><strong>Why it matters:</strong> It teaches that he pervades everything seen and unseen, within and without, and lives in every heart.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a>, <a href="https://ebooks.inflibnet.ac.in/icp05/chapter/pancha-suktas-and-its-importance" target="_blank" rel="noopener">Pañca Sūktas, INFLIBNET</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=8OJWvbkjedQ" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/8OJWvbkjedQ/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Nārāyaṇa Sūktam</b><span>Malola Kannan</span></span><span class="len">3:08</span>
-</a></li></ul>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/naaraayanasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Nārāyaṇa Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/naaraayanasuuktam.pdf" target="_blank" rel="noopener" aria-label="Nārāyaṇa Sūktam, English PDF">English</a></div></div></li>
-<li><div><b>Viṣṇu Sūktam</b> <span lang="te">విష్ణు సూక్తం</span><p>Praise of Viṣṇu’s great deeds: he measured the worlds with three strides and holds up the heavens.</p><p><strong>Why it matters:</strong> Its opening verses are the Vēda’s own praise of the Lord we know as Trivikrama.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Vishnu%20Suktam.pdf" target="_blank" rel="noopener">Viṣṇu Sūktam, sadagopan.org</a>, <a href="https://shlokam.org/shloka/vishnu-suktam.htm" target="_blank" rel="noopener">shlokam.org</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=RiPlUn47R7U" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/RiPlUn47R7U/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Viṣṇu Sūktam</b><span>Malola Kannan</span></span><span class="len">3:53</span>
-</a></li></ul>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/vishnusuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Viṣṇu Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/vishnusuuktam.pdf" target="_blank" rel="noopener" aria-label="Viṣṇu Sūktam, English PDF">English</a></div></div></li>
-<li><div><b>Śrī Sūktam</b> <span lang="te">శ్రీ సూక్తం</span><p>A prayer to Śrī Mahālakṣmī, who gives every kind of well-being.</p><p><strong>Why it matters:</strong> She is the Lord’s own compassion, and stands at his right side in Paramapadam.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a>, <a href="https://ebooks.inflibnet.ac.in/icp05/chapter/pancha-suktas-and-its-importance" target="_blank" rel="noopener">Pañca Sūktas, INFLIBNET</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=kX1zmwj5NrQ" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/kX1zmwj5NrQ/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Śrī Sūktam</b><span>Malola Kannan</span></span><span class="len">5:25</span>
-</a></li></ul>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/sriisuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Śrī Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/sriisuuktam.pdf" target="_blank" rel="noopener" aria-label="Śrī Sūktam, English PDF">English</a></div></div></li>
-<li><div><b>Bhū Sūktam</b> <span lang="te">భూ సూక్తం</span><p>A hymn to Bhūmi Dēvī, the Earth, whom the Lord lifted from the ocean as Varāha.</p><p><strong>Why it matters:</strong> She is his patience, which forgives our wrongs. She asked Varāha for an easy way to save us, and he replied with his carama ślōkam.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=YCuo85TkFEA" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/YCuo85TkFEA/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Bhū Sūktam</b><span>Malola Kannan</span></span><span class="len">3:48</span>
-</a></li></ul>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/bhuusuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Bhū Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/bhuusuuktam.pdf" target="_blank" rel="noopener" aria-label="Bhū Sūktam, English PDF">English</a></div></div></li>
-<li><div><b>Nīḷā Sūktam</b> <span lang="te">నీళా సూక్తం</span><p>A short hymn to Nīḷā Dēvī, the Lord’s third consort. The Āzhvārs know her as Nappinnai.</p><p><strong>Why it matters:</strong> She is his generosity. The hymn opens by taking refuge in her.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=ePOc-Pn1bpY" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/ePOc-Pn1bpY/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Nīḷā Sūktam</b><span>Malola Kannan</span></span><span class="len">0:43</span>
-</a></li></ul>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/niilaasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Nīḷā Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/niilaasuuktam.pdf" target="_blank" rel="noopener" aria-label="Nīḷā Sūktam, English PDF">English</a></div></div></li>
-</ul>
-<div class="doc"><div class="what"><b>Pañca Sūktam</b><span>All six above in one book, Sunder Kidambi, prapatti.com</span></div>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/panchasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Pañca Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/panchasuuktam.pdf" target="_blank" rel="noopener" aria-label="Pañca Sūktam, English PDF">English</a></div></div>
-<h2>Two more</h2>
-<ul class="meanings">
-<li><div><b>Bhāgya Sūktam</b> <span lang="te">భాగ్య సూక్తం</span><p>A morning prayer to Bhaga, who gives each one a share of good fortune.</p><p><strong>Why it matters:</strong> It begins the day by asking for blessings at dawn. <i>Bhāgyam</i> means good fortune.</p><small>Source: <a href="https://shlokam.org/shloka/bhagya-suktam.htm" target="_blank" rel="noopener">shlokam.org</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=X7quYaIGRw4" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/X7quYaIGRw4/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Bhāgya Sūktam</b><span>Malola Kannan</span></span><span class="len">2:14</span>
-</a></li></ul>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/bhaagyasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Bhāgya Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/bhaagyasuuktam.pdf" target="_blank" rel="noopener" aria-label="Bhāgya Sūktam, English PDF">English</a></div></div></li>
-<li><div><b>Pavamāna Sūktam</b> <span lang="te">పవమాన సూక్తం</span><p>A prayer to the sacred waters. <i>Pavamāna</i> means “that which purifies”.</p><p><strong>Why it matters:</strong> It is recited in purifying rites, such as puṇyāhavācanam.</p><small>Source: <a href="https://shlokam.org/shloka/pavamana-suktam.htm" target="_blank" rel="noopener">shlokam.org</a>, <a href="https://ebooks.inflibnet.ac.in/icp05/chapter/pancha-suktas-and-its-importance" target="_blank" rel="noopener">Pañca Sūktas, INFLIBNET</a></small>
-<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=RcSZd01bE9M" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/RcSZd01bE9M/mqdefault.jpg" alt="" loading="lazy">
-<span class="what"><b>Pavamāna Sūktam</b><span>Malola Kannan</span></span><span class="len">3:33</span>
-</a></li></ul>
-<div class="links"><a href="https://www.prapatti.com/slokas/telugu/pavamaanasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Pavamāna Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/pavamaanasuuktam.pdf" target="_blank" rel="noopener" aria-label="Pavamāna Sūktam, English PDF">English</a></div></div></li>
-</ul>
+<div class="tree">
+<details class="story prabandham-story"><summary><b>What is a sūktam?</b><span lang="te">సూక్తం</span><small>And the five we call Pañca Sūktam</small></summary>
+<p>A sūktam, “well said”, is a Vedic hymn of praise.</p>
+<p>In our sampradāyam the Pañca Sūktam, “five sūktams”, are Puruṣa, Nārāyaṇa, Śrī, Bhū and Nīḷā. They are recited during the Lord’s tirumañjanam and on other auspicious occasions. The prapatti.com book adds Viṣṇu Sūktam to them.</p>
+<p><b>The marks on the verses</b> show the Vedic tones. A line below means a lower tone, a line above a raised tone, and two lines above a long raised tone. Learn to recite them from a teacher; the marks only help you remember.</p>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/panchasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Pañca Sūktam book, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/panchasuuktam.pdf" target="_blank" rel="noopener" aria-label="Pañca Sūktam book, English PDF">English</a></div>
+</details>
+</div>
+<div class="pick" role="group" aria-label="Choose a sūktam"></div>
+<div class="reader recital one" id="suktam">
+<div class="screen">
+<div class="tube"><div id="suktam-video"></div></div>
+<div class="follow">
+<p role="status"></p>
+<div class="btns"></div>
+</div>
+</div>
+<div class="lines">
+<h2 id="suktam-name"></h2>
+<p class="lead" id="suktam-by"></p>
+<div class="doc" id="suktam-about"></div>
+<div id="suktam-verses"></div>
+<div class="doc"><div class="what"><b id="suktam-doc"></b><span>prapatti.com</span></div>
+<div class="links"><a id="suktam-te" target="_blank" rel="noopener" lang="te">తెలుగు</a><a id="suktam-en" target="_blank" rel="noopener">English</a><a id="suktam-yt" target="_blank" rel="noopener">YouTube</a></div></div>
+</div>
+</div>
 </section>
 <section id="aradhanam" data-title="Tiruvārādhanam" hidden>
 <div class="switch">
@@ -1682,6 +1659,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </section>
 </main>
 <script src="hymns.js"></script>
+<script src="suktams.js"></script>
 <script src="mantras.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -1880,7 +1858,7 @@ function recital(tab, root, videoId){
     label: i => i === 0 ? "the taniyan" : i === cards.length - 1 ? "the closing verse" : "verse " + i});
 }
 
-let openHymn, openSloka; // for the search: each shows one passage
+let openHymn, openSuktam, openSloka; // for the search: each shows one passage
 const mantraSteps = {names: [], open: null};
 
 // Sandhyavandanam mantras: stages and steps come from the overview, the text from mantras.js
@@ -1920,33 +1898,52 @@ const mantraSteps = {names: [], open: null};
   mantraSteps.open = (i, t, k) => { fill(t); bodies[i].parentElement.open = true; return k < 0 ? bodies[i] : bodies[i].querySelectorAll(".mantra[lang=te]")[k]; };
 }
 
-// Nityanusandhanam: one hymn and one video at a time
-{
-  const pick = $("#hymns .pick"), list = $("#hymn-verses"), show = recital("hymns", $("#hymn"), "hymn-video");
-  const line = (lang, lines) => { const p = document.createElement("p"); p.lang = lang; lines.forEach(l => { const s = document.createElement("span"); s.textContent = l; p.append(s); }); return p; };
+// Few fonts carry the Vedic tone marks, so draw each one over or under its syllable
+const TONE = {"\u0951": "up", "\u030d": "up", "\u1cda": "long", "\u030e": "long", "\u0952": "low", "\u0331": "low"};
+function tones(text){
+  const out = []; let from = 0;
+  for (const m of text.matchAll(/((?:[క-హ]్)*(?:[క-హ][ా-ౌ]?|[అ-ఔ])|[క-హ]్\u200c|ఽ|[a-zāīūēōṛṃḥṇ])([ంః]?)([\u0951\u0952\u1cda\u030d\u030e\u0331])/gu)) {
+    const i = document.createElement("i"); i.className = "tone " + TONE[m[3]] + (m[2] && " coda"); i.textContent = m[1] + m[2];
+    out.push(text.slice(from, m.index), i); from = m.index + m[0].length;
+  }
+  return [...out, text.slice(from)];
+}
+// Nityanusandhanam and Suktams: one hymn and one video at a time
+function chooser({tab, id, items, latin, by, doc, pdf, kinds, more}){
+  const pick = $("#" + tab + " .pick"), part = p => $("#" + id + "-" + p), show = recital(tab, $("#" + id), id + "-video");
+  const line = (lang, lines) => { const p = document.createElement("p"); p.lang = lang; lines.forEach(l => { const s = document.createElement("span"); s.append(...tones(l)); p.append(s); }); return p; };
   function open(n, play){
-    const h = HYMNS[n], count = {t: 0, v: 0}, tan = h.verses.filter(v => v[0] === "t").length;
-    const labels = h.verses.map(([k]) => (count[k]++, k === "v" ? "verse " + count.v : tan > 1 ? "taniyan " + count.t : "the taniyan"));
+    const h = items[n], count = {}, total = {};
+    h.verses.forEach(([k]) => total[k] = (total[k] || 0) + 1);
+    const labels = h.verses.map(([k]) => (count[k] = (count[k] || 0) + 1, kinds[k](count[k], total[k])));
     const cards = h.verses.map(([, te, en], i) => {
       const c = document.createElement("div"), no = document.createElement("p");
       c.className = "verse"; no.className = "no"; no.textContent = labels[i].replace("the ", "").replace(/^./, x => x.toUpperCase());
       if (h.verses.length > 1) c.append(no);
-      c.append(line("te", te), line("ta-Latn", en)); return c;
+      c.append(line("te", te), line(latin, en)); return c;
     });
-    list.replaceChildren(...cards);
+    part("verses").replaceChildren(...cards);
     [...pick.children].forEach((b, i) => b.setAttribute("aria-pressed", i === n));
-    $("#hymn-name").textContent = h.name; $("#hymn-by").textContent = h.by + ", " + h.len + (n ? ". Recited by Malola Kannan and N.S. Ranganathan." : "");
-    const pdf = l => "https://www.prapatti.com/slokas/" + l + (h.pdf ? "/naalaayiram/" + h.pdf : "/naalaayirattaniyangal_vad") + ".pdf";
-    $("#hymn-doc").textContent = !h.pdf ? "All Vaḍagalai taniyans" : h.pdf.endsWith("tirumozi") ? "Periyāzhvār Tirumozhi, with " + h.name : h.name;
-    $("#hymn-te").href = pdf("telugu"); $("#hymn-en").href = pdf("english"); $("#hymn-yt").href = "https://www.youtube.com/watch?v=" + h.video;
-    show({id: h.id, name: h.name, video: h.video, cards, label: i => labels[i], next: n + 1 < HYMNS.length ? () => { open(n + 1, true); $("#main").scrollTo({top: pick.offsetTop - 16}); } : null}, play);
-    store.set("hymn", h.id);
+    part("name").textContent = h.name; part("by").textContent = by(h, n); part("doc").textContent = doc(h);
+    part("te").href = pdf(h, "telugu"); part("en").href = pdf(h, "english"); part("yt").href = "https://www.youtube.com/watch?v=" + h.video;
+    more?.(h);
+    show({id: h.id, name: h.name, video: h.video, cards, label: i => labels[i], next: n + 1 < items.length ? () => { open(n + 1, true); $("#main").scrollTo({top: pick.offsetTop - 16}); } : null}, play);
+    store.set(id, h.id);
     return cards;
   }
-  openHymn = n => open(n);
-  pick.append(...HYMNS.map((h, n) => { const b = document.createElement("button"); b.type = "button"; b.textContent = h.name; b.onclick = () => open(n); return b; }));
-  open(Math.max(0, HYMNS.findIndex(h => h.id === store.get("hymn"))));
+  pick.append(...items.map((h, n) => { const b = document.createElement("button"); b.type = "button"; b.textContent = h.name; b.onclick = () => open(n); return b; }));
+  open(Math.max(0, items.findIndex(h => h.id === store.get(id))));
+  return open;
 }
+openHymn = chooser({tab: "hymns", id: "hymn", items: HYMNS, latin: "ta-Latn",
+  by: (h, n) => h.by + ", " + h.len + (n ? ". Recited by Malola Kannan and N.S. Ranganathan." : ""),
+  doc: h => !h.pdf ? "All Vaḍagalai taniyans" : h.pdf.endsWith("tirumozi") ? "Periyāzhvār Tirumozhi, with " + h.name : h.name,
+  pdf: (h, l) => "https://www.prapatti.com/slokas/" + l + (h.pdf ? "/naalaayiram/" + h.pdf : "/naalaayirattaniyangal_vad") + ".pdf",
+  kinds: {t: (i, all) => all > 1 ? "taniyan " + i : "the taniyan", v: i => "verse " + i}});
+openSuktam = chooser({tab: "suktams", id: "suktam", items: SUKTAMS, latin: "sa-Latn",
+  by: h => h.len + ". Recited by Malola Kannan.", doc: h => h.name, pdf: (h, l) => "https://www.prapatti.com/slokas/" + l + "/" + h.pdf + ".pdf",
+  kinds: {v: i => "verse " + i, p: i => "prōkṣaṇa mantra " + i},
+  more: h => $("#suktam-about").innerHTML = `<p>${h.about}</p><p><strong>Why it matters:</strong> ${h.why}</p><p class="src">Source: ${h.src}</p>`});
 
 // Telugu script to English letters, in the same spelling as the other pages
 function latin(text, tamil){
@@ -2160,7 +2157,7 @@ window.addEventListener('hashchange', () => who.close());
 {
   const ask = $("#q"), out = $("#found"), say = $("#found-count"), letters = /[\p{L}\p{M}\p{N}’']+/gu;
   // One spelling for all: no accents, and sh = s, th = t, zh = l, w = v, ch = c and so on, so "azhwar" finds Āzhvār.
-  const fold = s => s.toLowerCase().normalize("NFC").replace(/ṛ/g, "ri").normalize("NFD").replace(/[\u0300-\u036f\u200b-\u200d’']/g, "")
+  const fold = s => s.toLowerCase().normalize("NFC").replace(/ṛ/g, "ri").normalize("NFD").replace(/[\u0300-\u036f\u0951\u0952\u1cda\u200b-\u200d’']/g, "")
     .replace(/zh/g, "l").replace(/x/g, "ks").replace(/([bcdgjkpst])h/g, "$1").replace(/w/g, "v").replace(/ee/g, "i").replace(/oo/g, "u").replace(/gn/g, "jn")
     .replace(/m(?=[cdgjkt])/g, "n").replace(/([a-z])\1+/g, "$1").replace(/[ఙఞణనమ]్(?=[క-హ])/g, "ం");
   const words = s => (s.match(letters) || []).map(fold).filter(Boolean);
@@ -2179,7 +2176,7 @@ window.addEventListener('hashchange', () => who.close());
       add(page, name.at(-1), [s.querySelector(".lead")?.textContent || ""], () => $("#main").scrollTop = 0, true);
       const taken = [...s.querySelectorAll(".lead")].slice(0, 1);
       s.querySelectorAll("li, .verse, .doc, .gist > *, details, p").forEach(e => {
-        if (taken.some(t => t.contains(e)) || e.closest(".src, .switch, #acharyas .tree:not(#stories), #mantra-stages, #hymn, #reader, .follow, .btns, [role=group]") || (s.id === "acharyas" && e.closest(".prabandham-story"))) return;
+        if (taken.some(t => t.contains(e)) || e.closest(".src, .switch, #acharyas .tree:not(#stories), #mantra-stages, #hymn, #suktam, #reader, .follow, .btns, [role=group]") || (s.id === "acharyas" && e.closest(".prabandham-story"))) return;
         taken.push(e);
         let h = e.querySelector("b, h2, h3, dt");
         if (!h || e.matches(".verse, p")) { let p = e; while (p && p !== s && !h?.matches?.("h2, h3")) { p = p.previousElementSibling || p.parentElement; if (p && p.matches("h2, h3")) h = p; } }
@@ -2191,6 +2188,10 @@ window.addEventListener('hashchange', () => who.close());
     HYMNS.forEach((h, n) => {
       add(hymnPage, h.name, [h.by], () => openHymn(n), true);
       let v = 0; h.verses.forEach(([k, te, en], i) => add(hymnPage, h.name + (k === "t" ? ", taniyan" : ", verse " + ++v), [te.join(" "), en.join(" ")], () => reveal(openHymn(n)[i])));
+    });
+    SUKTAMS.forEach((h, n) => {
+      add("Sūktams", h.name, [h.te, h.about, h.why], () => openSuktam(n), true);
+      let v = 0; h.verses.forEach(([k, te, en], i) => add("Sūktams", h.name + ", " + (k === "p" ? "prōkṣaṇa mantra" : "verse " + ++v), [te.join(" "), en.join(" ")], () => reveal(openSuktam(n)[i])));
     });
     const seen = new Set();
     mantraSteps.names.forEach((name, i) => (Array.isArray(MANTRAS[i]) ? [["m", MANTRAS[i]]] : Object.entries(MANTRAS[i])).forEach(([t, lines]) => {
@@ -2217,7 +2218,7 @@ window.addEventListener('hashchange', () => who.close());
     for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
     if (!e.offsetParent && other) e = other;
     if (!e.offsetParent && e.nextElementSibling?.offsetParent) e = e.nextElementSibling;
-    const m = $("#main"), screen = e.closest("#hymn, #recital, #reader")?.querySelector(".screen"), v = screen?.getBoundingClientRect(), r = e.getBoundingClientRect();
+    const m = $("#main"), screen = e.closest("#hymn, #suktam, #recital, #reader")?.querySelector(".screen"), v = screen?.getBoundingClientRect(), r = e.getBoundingClientRect();
     m.scrollTop += r.top - m.getBoundingClientRect().top - (v && v.width && v.right > r.left ? v.height + 12 : 16);
     e.classList.add("hit"); setTimeout(() => e.classList.remove("hit"), 2600);
   }
