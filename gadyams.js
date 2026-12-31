@@ -88,7 +88,9 @@ const GADYAMS = [
 ["v", ["లక్ష్మీపతేర్యతిపతేశ్చ దయైకధామ్నోః", "యోఽసౌ పురా సమజనిష్ట జగద్ధితార్థం", "ప్రాచ్యం ప్రకాశయతు నః పరమం రహస్యం", "సంవాద ఏష శరణాగతిమంత్రసారః"], ["lakṣmīpatēryatipatēśca dayaikadhāmnōḥ", "yō’sau purā samajaniṣṭa jagaddhitārtham", "prācyaṃ prakāśayatu naḥ paramaṃ rahasyaṃ", "saṃvāda ēṣa śaraṇāgatimantrasāraḥ"]],
 ["c", ["కవితార్కికసింహాయ కల్యాణగుణశాలినే", "శ్రీమతే వేంకటేశాయ వేదాంతగురవే నమః"], ["kavitārkikasiṃhāya kalyāṇaguṇaśālinē", "śrīmatē vēṅkaṭēśāya vēdāntaguravē namaḥ"]]
 ]},
-{"id": "raghuviiragadyam", "name": "Raghuvīra Gadyam", "te": "రఘువీర గద్యం", "by": "Swami Dēśikan", "video": "pz_T4_MqNOc", "len": "10:44", "pdf": "desika-stotramaala/raghuviiragadyam",
+{"id": "raghuviiragadyam", "name": "Raghuvīra Gadyam", "te": "రఘువీర గద్యం", "by": "Swami Dēśikan", "video": "pz_T4_MqNOc", "len": "10:44",
+"takes": [{"label": "Malola Kannan, 10:44", "reciter": "Malola Kannan and N.S. Ranganathan"},
+ {"label": "Nagai Veeraraghavachariar, 21:53", "id": "raghuvira-nagai-full", "reciter": "Nagai Veeraraghavachariar, full version", "video": "2XzbZjj17Rk", "len": "21:53"}], "pdf": "desika-stotramaala/raghuviiragadyam",
 "about": "Praise of Śrī Rāma as the great hero, going through the Rāmāyaṇam kāṇḍam by kāṇḍam. Swami Dēśikan named it Mahāvīra Vaibhavam. He composed it at Tiruvahīndrapuram, inspired by Śrī Rāma there, who stands as the bow-bearer, Kōdaṇḍa Rāma.",
 "why": "It follows the style of Śrī Rāmānuja’s gadyams. It is recited at Tiruvahīndrapuram during the temple’s brahmōtsavam.",
 "src": "<a href=\"https://www.ibiblio.org/sripedia/ebooks/vdesikan/raghuveera_gadyam/\" target=\"_blank\" rel=\"noopener\">SriPedia, Raghuvīra Gadyam</a>, <a href=\"https://en.wikipedia.org/wiki/Raghuvira_Gadyam\" target=\"_blank\" rel=\"noopener\">Wikipedia</a>, <a href=\"https://sadagopan.org/ebook/pdf/Raghuveera%20Gadyam.pdf\" target=\"_blank\" rel=\"noopener\">Raghuvīra Gadyam, sadagopan.org</a>",

@@ -1,0 +1,140 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Srivaishnava Nityakarma//2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Śrīvaiṣṇava 2027\, India\, Āzhvārs
+BEGIN:VEVENT
+UID:in-2027-01-05-tondaradi@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Toṇḍaraḍippoḍi Āzhvār Tirunakṣatram
+DESCRIPTION:Mārgazhi 21. Star: Jyēṣṭhā. Tithi at sunrise: Kṛṣ
+ ṇa Trayōdaśī. Dates for India. Please confirm with your ācārya or
+  temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-01-24-tirumazhisai@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Tirumazhisai Āzhvār Tirunakṣatram
+DESCRIPTION:Tai 10. Star: Makhā. Tithi at sunrise: Kṛṣṇa Dvitīyā
+ . Dates for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-02-18-kulasekhara@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Kulaśēkhara Āzhvār Tirunakṣatram
+DESCRIPTION:Māsi 6. Star: Punarvasu. Tithi at sunrise: Śukla Dvādaśī
+ . Dates for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-04-20-madhurakavi@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Madhurakavi Āzhvār Tirunakṣatram
+DESCRIPTION:Cittirai 7. Star: Citrā. Tithi at sunrise: Paurṇamī. Date
+ s for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-05-20-nammazhvar@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Nammāzhvār Tirunakṣatram
+DESCRIPTION:Vaikāsi 6. Star: Viśākhā. Tithi at sunrise: Paurṇamī. 
+ Vaikāsi Viśākham Dates for India. Please confirm with your ācārya o
+ r temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-07-12-periyazhvar@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:Periyāzhvār Tirunakṣatram
+DESCRIPTION:Āni 27. Star: Svātī. Tithi at sunrise: Śukla Navamī. Dat
+ es for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-08-05-andal@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:Āṇḍāḷ Tirunakṣatram
+DESCRIPTION:Āḍi 20. Star: Pūrva Phalgunī. Tithi at sunrise: Śukla 
+ Tṛtīyā. Tiruvāḍippūram Dates for India. Please confirm with your
+  ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-11-06-poygai@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:Poygai Āzhvār Tirunakṣatram
+DESCRIPTION:Aippasi 20. Star: Śravaṇam. Tithi at sunrise: Śukla Aṣ
+ ṭamī. Dates for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-11-07-bhutam@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271107
+DTEND;VALUE=DATE:20271108
+SUMMARY:Bhūtattāzhvār Tirunakṣatram
+DESCRIPTION:Aippasi 21. Star: Dhaniṣṭhā. Tithi at sunrise: Śukla Na
+ vamī. Dates for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-11-08-pey@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271108
+DTEND;VALUE=DATE:20271109
+SUMMARY:Pēyāzhvār Tirunakṣatram
+DESCRIPTION:Aippasi 22. Star: Śatabhiṣā. Tithi at sunrise: Śukla Da
+ śamī. Dates for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-12-12-tirumangai@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:Tirumaṅgai Āzhvār Tirunakṣatram
+DESCRIPTION:Kārttigai 26. Star: Kṛttikā. Tithi at sunrise: Śukla Cat
+ urdaśī. Dates for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-12-13-tiruppan@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Tiruppāṇ Āzhvār Tirunakṣatram
+DESCRIPTION:Kārttigai 27. Star: Rōhiṇī. Tithi at sunrise: Paurṇam
+ ī. Dates for India. Please confirm with your ācārya or temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:in-2027-12-26-tondaradi@srivaishnava-nityakarma
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:Toṇḍaraḍippoḍi Āzhvār Tirunakṣatram
+DESCRIPTION:Mārgazhi 10. Star: Jyēṣṭhā. Tithi at sunrise: Kṛṣ
+ ṇa Caturdaśī. Dates for India. Please confirm with your ācārya or 
+ temple.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
