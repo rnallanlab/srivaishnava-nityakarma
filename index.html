@@ -87,6 +87,7 @@ section{scroll-margin-top:60px}
 .list{list-style:none;margin:0 0 14px;padding:0;background:var(--card);border-radius:16px;overflow:hidden}
 .meanings .listen{margin:12px 0 0;background:var(--bg);border-radius:12px}
 .meanings .listen li{display:block;padding:0;border:0}
+.meanings .links a{margin:0}
 @media(max-width:480px){.listen .video{gap:10px;padding-right:10px}.listen .video img{width:56px}.listen .what span,.listen .len{font-size:.85rem}}
 .list li+li{border-top:1px solid var(--line)}
 .video{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;min-height:68px}
@@ -398,6 +399,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <a href="#sandhya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 0 1 10 0M3 16h18M7 20h10M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2"/></svg><span>Sandhyāvandanam</span></a>
 <a href="#upavitam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c-4 5-3 11 3 13.500M7 4c5 1 10 6 9 11.500M16 15.500c-1.500 2.500-4 3-6 2"/><circle cx="11.500" cy="18" r="1.800"/><path d="M11 20l-1 2M12.500 20l1 2"/></svg><span>Yajñōpavītam</span></a>
 <a href="#hymns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><span>Nityānusandhānam</span></a>
+<a href="#suktams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5H3zM3 14h18v5H3zM7 7.500h.01M11 7.500h6M7 16.500h.01M11 16.500h6"/></svg><span>Sūktams</span></a>
 <a href="#aradhanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 2.300 2.500 4 0 6.500C9.500 7 10 5.300 12 3zM4 12h16c0 3.500-3.500 5-8 5s-8-1.500-8-5zM12 17v3M8 21h8"/></svg><span>Tiruvārādhanam</span></a>
 <a href="#nyasa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-2 3-5 8-5 12l2 3h6l2-3c0-4-3-9-5-12zM12 3v12M9 18v3h6v-3"/></svg><span>Nyāsa Daśakam</span></a>
 <a href="#rahasyam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4.500"/><path d="M11.200 11.200L20 20M17 17l2.500-2.500M14 14l2-2"/></svg><span>Rahasya Trayam</span></a>
@@ -426,7 +428,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </div>
 <div class="credits">
 <h2>With thanks to</h2>
-<p><b>Malola Kannan</b> for the sandhyāvandanam, nityānusandhānam and Rāmānuja Nūṟṟandādi recitations, the last two with <b>N.S. Ranganathan</b></p>
+<p><b>Malola Kannan</b> for the sandhyāvandanam, sūktam, nityānusandhānam and Rāmānuja Nūṟṟandādi recitations, the last two with <b>N.S. Ranganathan</b></p>
 <p><b>Nagai Veeraraghavachariar</b> for the Nyāsa Daśakam, Śrī Stuti and Raghuvīra Gadyam recitals, the last from <a href="https://www.youtube.com/@RanganathanSrinivasan" target="_blank" rel="noopener">Ranganathan Srinivasan</a> on YouTube</p>
 <p><a href="https://www.youtube.com/@AmuthamMusic" target="_blank" rel="noopener">Amutham Music</a> and its <a href="https://www.youtube.com/@AmuthamMusicSanskritSeries" target="_blank" rel="noopener">Sanskrit Series</a>, the YouTube channels these recitations play from</p>
 <p><a href="https://www.youtube.com/watch?v=hWKAFeOZZfY" target="_blank" rel="noopener">V.G. Seshadri</a> and <a href="https://www.youtube.com/@malajayaram5743" target="_blank" rel="noopener">Mala Jayaram</a> on YouTube, for the tiruvārādhanam videos</p>
@@ -530,7 +532,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li><span class="n">4</span><div><b>Gather what worship needs</b> <span lang="te">ఉపాదానం</span><p>Upādānam. Collect tuḷasī, flowers and water, always by honest means, and recite the hymns as you do so.</p></div></li>
 <li><span class="n">5</span><div><b>Do tiruvārādhanam</b> <span lang="te">ఇజ్యా</span><p>Ijyā, worship of the Lord at home. Welcome him as your dearest guest, and offer what you are able to.</p><p class="go"><a href="#aradhanam">Tiruvārādhanam</a></p></div></li>
 <li><span class="n">6</span><div><b>Eat only what he has been offered</b><p>Offer the food and water to the Lord first, then take it as his prasādam with the family.</p><p class="go"><a href="#bhojanam">Bhojana Mantras</a></p></div></li>
-<li><span class="n">7</span><div><b>Study and recite</b> <span lang="te">స్వాధ్యాయం</span><p>Svādhyāyam. Recite the Divya Prabandham and the ācāryas’ stōtrams, and learn what they mean.</p><p class="go"><a href="#hymns">Nityānusandhānam</a><a href="#nyasa">Nyāsa Daśakam</a><a href="#works">Important Works</a></p></div></li>
+<li><span class="n">7</span><div><b>Study and recite</b> <span lang="te">స్వాధ్యాయం</span><p>Svādhyāyam. Recite the Divya Prabandham and the ācāryas’ stōtrams, and learn what they mean.</p><p class="go"><a href="#hymns">Nityānusandhānam</a><a href="#suktams">Sūktams</a><a href="#nyasa">Nyāsa Daśakam</a><a href="#works">Important Works</a></p></div></li>
 <li><span class="n">8</span><div><b>End the day at his feet</b> <span lang="te">యోగం</span><p>Yōgam. Think of the Lord’s feet, and go to sleep as if your head were resting on them.</p><p class="go"><a href="#meditation">What is dhyānam?</a></p></div></li>
 </ul>
 <p class="src">Source: <a href="https://ibiblio.org/sripedia/ebooks/vdesikan/sri_vaishnava_dinachari/index.html" target="_blank" rel="noopener">Śrī Vaiṣṇava Dinacarī of Swami Dēśikan</a>, <a href="https://ibiblio.org/sripedia/oppiliappan/archives/apr04/msg00052.html" target="_blank" rel="noopener">The five parts of the day</a>, <a href="https://granthams.koyil.org/2026/03/30/srivaishnava-daily-routine-english/" target="_blank" rel="noopener">koyil.org, daily routine</a></p>
@@ -852,6 +854,66 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </div>
 </section>
 
+<section id="suktams" data-title="Sūktams" hidden>
+<p class="lead">A sūktam, “well said”, is a Vedic hymn of praise. Vedic hymns have fixed tones, so learn to recite them from a teacher. Here you can listen and follow the text.</p>
+<h2>Pañca Sūktam</h2>
+<p class="lead">In our sampradāyam the five are Puruṣa, Nārāyaṇa, Śrī, Bhū and Nīḷā, recited during the Lord’s tirumañjanam and on other auspicious occasions. The prapatti.com book adds Viṣṇu Sūktam to them.</p>
+<ul class="meanings">
+<li><div><b>Puruṣa Sūktam</b> <span lang="te">పురుష సూక్తం</span><p>The hymn of the Supreme Person, from whom the whole universe came.</p><p><strong>Why it matters:</strong> It is found in all four Vēdas and is honoured as their essence. For us, that Person is Śrīman Nārāyaṇa. It says that to know him is the way to mōkṣam, and that there is no other.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=ga0cKR93P6w" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/ga0cKR93P6w/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Puruṣa Sūktam</b><span>Malola Kannan</span></span><span class="len">7:29</span>
+</a></li></ul>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/purushasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Puruṣa Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/purushasuuktam.pdf" target="_blank" rel="noopener" aria-label="Puruṣa Sūktam, English PDF">English</a></div></div></li>
+<li><div><b>Nārāyaṇa Sūktam</b> <span lang="te">నారాయణ సూక్తం</span><p>A hymn that names Nārāyaṇa as the Supreme, from the Mahā Nārāyaṇa Upaniṣad.</p><p><strong>Why it matters:</strong> It teaches that he pervades everything seen and unseen, within and without, and lives in every heart.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a>, <a href="https://ebooks.inflibnet.ac.in/icp05/chapter/pancha-suktas-and-its-importance" target="_blank" rel="noopener">Pañca Sūktas, INFLIBNET</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=8OJWvbkjedQ" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/8OJWvbkjedQ/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Nārāyaṇa Sūktam</b><span>Malola Kannan</span></span><span class="len">3:08</span>
+</a></li></ul>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/naaraayanasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Nārāyaṇa Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/naaraayanasuuktam.pdf" target="_blank" rel="noopener" aria-label="Nārāyaṇa Sūktam, English PDF">English</a></div></div></li>
+<li><div><b>Viṣṇu Sūktam</b> <span lang="te">విష్ణు సూక్తం</span><p>Praise of Viṣṇu’s great deeds: he measured the worlds with three strides and holds up the heavens.</p><p><strong>Why it matters:</strong> Its opening verses are the Vēda’s own praise of the Lord we know as Trivikrama.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Vishnu%20Suktam.pdf" target="_blank" rel="noopener">Viṣṇu Sūktam, sadagopan.org</a>, <a href="https://shlokam.org/shloka/vishnu-suktam.htm" target="_blank" rel="noopener">shlokam.org</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=RiPlUn47R7U" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/RiPlUn47R7U/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Viṣṇu Sūktam</b><span>Malola Kannan</span></span><span class="len">3:53</span>
+</a></li></ul>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/vishnusuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Viṣṇu Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/vishnusuuktam.pdf" target="_blank" rel="noopener" aria-label="Viṣṇu Sūktam, English PDF">English</a></div></div></li>
+<li><div><b>Śrī Sūktam</b> <span lang="te">శ్రీ సూక్తం</span><p>A prayer to Śrī Mahālakṣmī, who gives every kind of well-being.</p><p><strong>Why it matters:</strong> She is the Lord’s own compassion, and stands at his right side in Paramapadam.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a>, <a href="https://ebooks.inflibnet.ac.in/icp05/chapter/pancha-suktas-and-its-importance" target="_blank" rel="noopener">Pañca Sūktas, INFLIBNET</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=kX1zmwj5NrQ" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/kX1zmwj5NrQ/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Śrī Sūktam</b><span>Malola Kannan</span></span><span class="len">5:25</span>
+</a></li></ul>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/sriisuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Śrī Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/sriisuuktam.pdf" target="_blank" rel="noopener" aria-label="Śrī Sūktam, English PDF">English</a></div></div></li>
+<li><div><b>Bhū Sūktam</b> <span lang="te">భూ సూక్తం</span><p>A hymn to Bhūmi Dēvī, the Earth, whom the Lord lifted from the ocean as Varāha.</p><p><strong>Why it matters:</strong> She is his patience, which forgives our wrongs. She asked Varāha for an easy way to save us, and he replied with his carama ślōkam.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=YCuo85TkFEA" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/YCuo85TkFEA/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Bhū Sūktam</b><span>Malola Kannan</span></span><span class="len">3:48</span>
+</a></li></ul>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/bhuusuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Bhū Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/bhuusuuktam.pdf" target="_blank" rel="noopener" aria-label="Bhū Sūktam, English PDF">English</a></div></div></li>
+<li><div><b>Nīḷā Sūktam</b> <span lang="te">నీళా సూక్తం</span><p>A short hymn to Nīḷā Dēvī, the Lord’s third consort. The Āzhvārs know her as Nappinnai.</p><p><strong>Why it matters:</strong> She is his generosity. The hymn opens by taking refuge in her.</p><small>Source: <a href="https://sadagopan.org/ebook/pdf/Pancha%20Suktam.pdf" target="_blank" rel="noopener">Pañca Sūktam, sadagopan.org</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=ePOc-Pn1bpY" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/ePOc-Pn1bpY/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Nīḷā Sūktam</b><span>Malola Kannan</span></span><span class="len">0:43</span>
+</a></li></ul>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/niilaasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Nīḷā Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/niilaasuuktam.pdf" target="_blank" rel="noopener" aria-label="Nīḷā Sūktam, English PDF">English</a></div></div></li>
+</ul>
+<div class="doc"><div class="what"><b>Pañca Sūktam</b><span>All six above in one book, Sunder Kidambi, prapatti.com</span></div>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/panchasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Pañca Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/panchasuuktam.pdf" target="_blank" rel="noopener" aria-label="Pañca Sūktam, English PDF">English</a></div></div>
+<h2>Two more</h2>
+<ul class="meanings">
+<li><div><b>Bhāgya Sūktam</b> <span lang="te">భాగ్య సూక్తం</span><p>A morning prayer to Bhaga, who gives each one a share of good fortune.</p><p><strong>Why it matters:</strong> It begins the day by asking for blessings at dawn. <i>Bhāgyam</i> means good fortune.</p><small>Source: <a href="https://shlokam.org/shloka/bhagya-suktam.htm" target="_blank" rel="noopener">shlokam.org</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=X7quYaIGRw4" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/X7quYaIGRw4/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Bhāgya Sūktam</b><span>Malola Kannan</span></span><span class="len">2:14</span>
+</a></li></ul>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/bhaagyasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Bhāgya Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/bhaagyasuuktam.pdf" target="_blank" rel="noopener" aria-label="Bhāgya Sūktam, English PDF">English</a></div></div></li>
+<li><div><b>Pavamāna Sūktam</b> <span lang="te">పవమాన సూక్తం</span><p>A prayer to the sacred waters. <i>Pavamāna</i> means “that which purifies”.</p><p><strong>Why it matters:</strong> It is recited in purifying rites, such as puṇyāhavācanam.</p><small>Source: <a href="https://shlokam.org/shloka/pavamana-suktam.htm" target="_blank" rel="noopener">shlokam.org</a>, <a href="https://ebooks.inflibnet.ac.in/icp05/chapter/pancha-suktas-and-its-importance" target="_blank" rel="noopener">Pañca Sūktas, INFLIBNET</a></small>
+<ul class="list listen"><li><a class="video" href="https://www.youtube.com/watch?v=RcSZd01bE9M" target="_blank" rel="noopener">
+<img src="https://i.ytimg.com/vi/RcSZd01bE9M/mqdefault.jpg" alt="" loading="lazy">
+<span class="what"><b>Pavamāna Sūktam</b><span>Malola Kannan</span></span><span class="len">3:33</span>
+</a></li></ul>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/pavamaanasuuktam.pdf" target="_blank" rel="noopener" lang=te aria-label="Pavamāna Sūktam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/slokas/english/pavamaanasuuktam.pdf" target="_blank" rel="noopener" aria-label="Pavamāna Sūktam, English PDF">English</a></div></div></li>
+</ul>
+</section>
 <section id="aradhanam" data-title="Tiruvārādhanam" hidden>
 <div class="switch">
 <span aria-current="page">Tiruvārādhanam</span>
