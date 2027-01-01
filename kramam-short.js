@@ -1,4 +1,4 @@
-// The 10 to 15 minute ārādhanam for the Short version tab of Tiruvārādhanam.
+// The 10 to 15 minute ārādhanam for the Ahōbilam tab of Tiruvārādhanam.
 // It follows the Laghu Ārādhanam in "SaaLagrAma AarAdhanam" by Oppiliappan Koil Varadachari Sadagopan, sadagopan.org;
 // the instructions are written in our own words. Same layout as KRAMAM in kramam.js.
 const KRAMAM_SHORT = [

@@ -434,6 +434,18 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .kstage h3 span span{font-size:1rem}
 .kstage h3 small{color:var(--soft);font-size:.95rem}
 .kstage .do{font-style:italic}
+.kstage summary{display:block;list-style:none;cursor:pointer}.kstage summary::-webkit-details-marker{display:none}
+.kstage summary h2{position:relative;padding-right:48px}
+.kstage summary h2::after{content:"";position:absolute;right:20px;top:24px;width:10px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.kstage[open] summary h2::after{transform:rotate(225deg);top:28px}
+.kstage summary:focus-visible h2{outline:2px solid var(--gold);outline-offset:-4px}
+.kstage:not([open]){margin-bottom:10px}
+.shut,.foldall{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--tint);color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+.shut{display:block;width:100%;margin:16px 0}
+.foldall{display:block;margin:0 0 14px auto;padding:0 16px}
+#sattu-mantras .kstage{scroll-margin-top:150px}
+#sattu-mantras .foldall{margin-top:14px}
+.kstage>.lead{margin:14px 0 0}.kstage>.verse{margin:0;padding:16px 0;border-radius:0}.kstage>.verse+.verse{border-top:1px solid var(--line)}
 .kstage h2:has(img){display:flex;align-items:center;gap:14px}
 .kstage h2 img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover}
 .kstage h2 img+span{color:inherit;font-size:inherit;font-weight:inherit}
@@ -1012,8 +1024,8 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <section id="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
 <span aria-current="page">Śrīpati Stutimāla</span>
+<a href="#kramam-short">Ahōbilam</a>
 <a href="#kramam">Mantras expanded</a>
-<a href="#kramam-short">Short version</a>
 <a href="#aradhanam">References</a>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
@@ -1026,8 +1038,8 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <section id="aradhanam" data-nav="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
 <a href="#kramam-simple">Śrīpati Stutimāla</a>
+<a href="#kramam-short">Ahōbilam</a>
 <a href="#kramam">Mantras expanded</a>
-<a href="#kramam-short">Short version</a>
 <span aria-current="page">References</span>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
@@ -1072,8 +1084,8 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <section id="kramam" data-nav="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
 <a href="#kramam-simple">Śrīpati Stutimāla</a>
+<a href="#kramam-short">Ahōbilam</a>
 <span aria-current="page">Mantras expanded</span>
-<a href="#kramam-short">Short version</a>
 <a href="#aradhanam">References</a>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
@@ -1086,12 +1098,12 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <section id="kramam-short" data-nav="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
 <a href="#kramam-simple">Śrīpati Stutimāla</a>
+<span aria-current="page">Ahōbilam</span>
 <a href="#kramam">Mantras expanded</a>
-<span aria-current="page">Short version</span>
 <a href="#aradhanam">References</a>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
-<p class="lead">A shorter tiruvārādhanam for working days, in 22 steps. The guide it follows says it takes 10 to 15 minutes.</p>
+<p class="lead">A shorter tiruvārādhanam for working days, in 22 steps. It takes 10 to 15 minutes. The guide follows “Sri Matam” practice, which we take to mean Ahōbila Maṭham. The maṭham itself has not checked this page.</p>
 <div id="short-stages"></div>
 <div class="doc"><div class="what"><b>No time even for this?</b><span>The guide says to offer at least a seat and some food. Its author also feels that the six verses of step 8, recited with devotion, can be enough on such a day, and says this is a personal view.</span></div></div>
 <div class="doc"><div class="what"><b>Sāḷagrāma Ārādhanam</b><span>The guide these steps come from, Oppiliappan Koil Sri Varadachari Sadagopan, sadagopan.org, pages 32 to 68</span></div>
@@ -1101,8 +1113,8 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <section id="sattumurai" data-nav="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
 <a href="#kramam-simple">Śrīpati Stutimāla</a>
+<a href="#kramam-short">Ahōbilam</a>
 <a href="#kramam">Mantras expanded</a>
-<a href="#kramam-short">Short version</a>
 <a href="#aradhanam">References</a>
 <span aria-current="page">Sāttumuṟai</span>
 </div>
@@ -2152,6 +2164,35 @@ const mantraSteps = {names: [], open: null};
   mantraSteps.open = (i, t, k) => { fill(t); return k < 0 ? bodies[i] : bodies[i].querySelectorAll(".mantra[lang=te]")[k]; };
 }
 
+// A section that starts open, and folds from its heading or from the button at its end
+function fold(h2, ...body){
+  const d = document.createElement("details"), top = document.createElement("summary"), end = document.createElement("button");
+  d.className = "kstage"; d.open = true; top.append(h2);
+  end.type = "button"; end.className = "shut"; end.textContent = "Collapse " + h2.firstChild.textContent;
+  end.onclick = () => { d.open = false; d.scrollIntoView({block: "nearest"}); top.focus({preventScroll: true}); };
+  d.append(top, ...body, end);
+  return d;
+}
+// "Collapse all" above and below the sections in a box
+function foldAll(box){
+  const all = [...box.querySelectorAll(".kstage")], buttons = [0, 1].map(() => document.createElement("button"));
+  const label = () => buttons.forEach(b => b.textContent = all.some(d => d.open) ? "Collapse all" : "Expand all");
+  buttons.forEach(b => { b.type = "button"; b.className = "foldall"; b.onclick = () => {
+    const open = !all.some(d => d.open); all.forEach(d => d.open = open); label();
+    buttons[0].scrollIntoView({block: "nearest"});
+  }; });
+  all.forEach(d => d.addEventListener("toggle", label));
+  all[0].before(buttons[0]); all.at(-1).after(buttons[1]); label();
+}
+{
+  const box = $("#sattu-mantras");
+  box.querySelectorAll("h2").forEach(h => {
+    const body = []; for (let e = h.nextElementSibling; e && e.tagName !== "H2"; e = e.nextElementSibling) body.push(e);
+    const mark = document.createComment(""); h.before(mark); mark.replaceWith(fold(h, ...body));
+  });
+  foldAll(box);
+}
+
 // Tiruvārādhanam mantras, stage by stage: the whole worship from kramam.js, the shorter ones from kramam-short.js and kramam-simple.js
 const kramam = {parts: []};
 function drawKramam(data, box, page){
@@ -2173,9 +2214,10 @@ function drawKramam(data, box, page){
     return body;
   };
   // The repeated parts (steps with a letter) are written out inside each step that needs them
-  box.append(...data.filter(s => !isNaN(s[3][0][0])).map(([name, te, gloss, steps]) => make("div", "kstage",
+  box.append(...data.filter(s => !isNaN(s[3][0][0])).map(([name, te, gloss, steps]) => fold(
     make("h2", "", name, telugu(te), make("small", "", gloss)),
     ...steps.map(s => make("div", "step", make("h3", "", make("span", "n", s[0]), make("span", "", s[1], telugu(s[2]), make("small", "", s[3]))), fill(s))))));
+  foldAll(box);
 }
 
 // Few fonts carry the Vedic tone marks, so draw each one over or under its syllable
@@ -2189,7 +2231,7 @@ function tones(text){
   return [...out, text.slice(from)];
 }
 drawKramam(KRAMAM, $("#kramam-stages"), "Tiruvārādhanam › Mantras expanded");
-drawKramam(KRAMAM_SHORT, $("#short-stages"), "Tiruvārādhanam › Short version");
+drawKramam(KRAMAM_SHORT, $("#short-stages"), "Tiruvārādhanam › Ahōbilam");
 drawKramam(KRAMAM_SIMPLE, $("#simple-stages"), "Tiruvārādhanam");
 
 // Nityanusandhanam and Suktams: one hymn and one video at a time
@@ -2633,11 +2675,11 @@ desams.draw();
       const name = pageName(s), page = name.join(" › ");
       add(page, name.at(-1), [s.querySelector(".lead")?.textContent || ""], () => $("#main").scrollTop = 0, true);
       const taken = [...s.querySelectorAll(".lead")].slice(0, 1);
-      s.querySelectorAll("li, .verse, .doc, .gist > *, details, p").forEach(e => {
+      s.querySelectorAll("li, .verse, .doc, .gist > *, details:not(.kstage), p").forEach(e => {
         if (taken.some(t => t.contains(e)) || e.closest(".src, .switch, #acharyas .tree:not(#stories), #mantra-stages, #kramam-stages, #short-stages, #simple-stages, #hymn, #suktam, #gadyam, #work, #dates-next, #dates-out, #desam-list, #reader, .follow, .btns, [role=group]") || (s.id === "acharyas" && e.closest(".prabandham-story"))) return;
         taken.push(e);
         let h = e.querySelector("b, h2, h3, dt");
-        if (!h || e.matches(".verse, p")) { let p = e; while (p && p !== s && !h?.matches?.("h2, h3")) { p = p.previousElementSibling || p.parentElement; if (p && p.matches("h2, h3")) h = p; } }
+        if (!h || e.matches(".verse, p")) { let p = e; while (p && p !== s && !h?.matches?.("h2, h3")) { p = p.previousElementSibling || p.parentElement; if (p?.matches("summary")) p = p.querySelector("h2") || p; if (p && p.matches("h2, h3")) h = p; } }
         const blocks = [...e.querySelectorAll("p, dd, li, small")].filter(b => !b.querySelector("p, li") && !/^\s*Source/.test(b.textContent));
         add(page, h && h !== s ? text(h) : name.at(-1), (blocks.length ? [...(e.querySelector("[lang=te]")?.closest("p") ? [] : [...e.querySelectorAll("[lang=te]")]), ...blocks] : [e]).map(text), () => reveal(e));
       });
