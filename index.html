@@ -411,20 +411,9 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .theme{border-left:4px solid var(--gold);font-size:1.15rem;font-weight:600;line-height:1.5}
 .meanings strong{color:var(--ink)}
 /* Mantras: stage, then step */
-.stage>summary{display:flex;align-items:center;gap:14px}
-.stage>summary img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover}
-.stage>summary::after{top:50%!important;margin-top:-7px}
-.stage{padding:0 16px}
-.stage>summary{padding:12px 32px 12px 0}
 .step{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
 .gloss{font-style:normal;font-weight:400;color:var(--soft)}
-.step summary{padding:12px 32px 12px 0}
-.story .step:not([open])>summary::after{transform:rotate(45deg)}
-.stage:not([open])>summary::after{transform:rotate(45deg)}
 .step>div{padding-bottom:16px}
-.step summary{display:flex;align-items:center;gap:12px;padding-left:0!important}
-.step summary .n{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--tint);color:var(--accent);font-weight:700;font-size:.9rem}
-.step summary::after{top:50%!important;margin-top:-7px}
 .step .do{margin:16px 0 4px;color:var(--soft);font-size:.95rem}
 .step .do:first-child{margin-top:0}
 .step .mantra{margin:0 0 4px;font-size:1.1rem;line-height:1.7}
@@ -445,6 +434,12 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .kstage h3 span span{font-size:1rem}
 .kstage h3 small{color:var(--soft);font-size:.95rem}
 .kstage .do{font-style:italic}
+.kstage h2:has(img){display:flex;align-items:center;gap:14px}
+.kstage h2 img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover}
+.kstage h2 img+span{color:inherit;font-size:inherit;font-weight:inherit}
+.kstage .mean{margin:6px 0 16px;padding:0 0 0 12px;border:0;border-left:3px solid var(--tint);color:var(--soft);font-size:1rem}
+#mantra-time{position:sticky;top:-18px;z-index:2;border:1px solid var(--line)}
+@media(min-width:900px){#mantra-time{top:-26px}}
 .step .note{padding:10px 14px;border-radius:12px;background:var(--tint);font-size:.95rem}
 #mantras mark{padding:0 3px;border-radius:4px;background:var(--tint);color:var(--accent);font-weight:600}
 .go{display:flex;flex-wrap:wrap;gap:8px}
@@ -834,7 +829,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <span aria-current="page">Mantras</span>
 <a href="sandhyavandanam/">Practice</a>
 </div>
-<p class="lead">Open a stage, then a step, to see its mantras and what to do with each.</p>
+<p class="lead">Every mantra of the 20 steps, with what to do and what it means. Choose the time of day, then scroll.</p>
 <div class="switch three" id="mantra-time" role="group" aria-label="Time of day"><button type="button" data-time="m">Morning</button><button type="button" data-time="n">Madhyāhnika</button><button type="button" data-time="e">Evening</button></div>
 <p class="lead"><mark>Marked words</mark> change with the time of day. In prāśanam (at noon) and upasthānam, the whole mantra changes.</p>
 <div id="mantra-stages"></div>
@@ -2056,10 +2051,10 @@ const mantraSteps = {names: [], open: null};
   const html = s => s.replace(/\{/g, "<mark>").replace(/\}/g, "</mark>").replace(/([|।]) /g, "$1<br>");
   const el = (tag, cls, inner) => { const e = document.createElement(tag); e.className = cls; e.innerHTML = inner; return e; };
   document.querySelectorAll("#sv-overview .path button").forEach(b => {
-    const head = $("#" + b.dataset.stage), stage = el("details", "story stage", `<summary>${b.querySelector("img").outerHTML}<span><b>${head.textContent}</b><small>${b.querySelector("span").textContent}</small></span></summary>`);
+    const head = $("#" + b.dataset.stage), stage = el("div", "kstage", `<h2>${b.querySelector("img").outerHTML}<span>${head.textContent}<small>${b.querySelector("span").textContent}</small></span></h2>`);
     let list = head; while (list.tagName !== "OL") list = list.nextElementSibling;
     [...list.children].forEach(li => {
-      const step = el("details", "story step", `<summary>${li.querySelector(".n").outerHTML}<span><b>${li.querySelector("b").textContent}</b> ${li.querySelector(".gloss").outerHTML} ${li.querySelector("[lang=te]").outerHTML}</span></summary>`), body = el("div", "", "");
+      const step = el("div", "step", `<h3>${li.querySelector(".n").outerHTML}<span>${li.querySelector("b").textContent}<span lang="te">${li.querySelector("[lang=te]").textContent}</span><small>${li.querySelector(".gloss").textContent}</small></span></h3>`), body = el("div", "", "");
       mantraSteps.names.push(li.querySelector("b").textContent); bodies.push(body); step.append(body); stage.append(step);
     });
     box.append(stage);
@@ -2073,14 +2068,18 @@ const mantraSteps = {names: [], open: null};
         if (act !== last) out += `<p class="do">${act}</p>`;
         last = act;
         if (te) out += `<p class="mantra" lang="te">${html(te)}</p><p class="mantra" lang="sa-Latn">${html(en)}</p>`;
-        if (means) out += `<p>${means}</p>`;
+        if (means) out += `<p class="mean">${means}</p>`;
       });
       body.innerHTML = (text ? `<p class="note">${text}</p>` : "") + out;
     });
   };
-  times.forEach(b => b.onclick = () => fill(b.dataset.time));
+  times.forEach(b => b.onclick = () => { // stay at the same step
+    const m = $("#main"), low = b.getBoundingClientRect().bottom, at = bodies.map(x => x.parentElement).find(s => s.getBoundingClientRect().bottom > low), y = at.getBoundingClientRect().top;
+    fill(b.dataset.time);
+    if (y < low) m.scrollTop += at.getBoundingClientRect().top - low;
+  });
   fill("m"); // always start on Morning
-  mantraSteps.open = (i, t, k) => { fill(t); bodies[i].parentElement.open = true; return k < 0 ? bodies[i] : bodies[i].querySelectorAll(".mantra[lang=te]")[k]; };
+  mantraSteps.open = (i, t, k) => { fill(t); return k < 0 ? bodies[i] : bodies[i].querySelectorAll(".mantra[lang=te]")[k]; };
 }
 
 // Tiruvārādhanam mantras, stage by stage: the whole worship from kramam.js, the shorter ones from kramam-short.js and kramam-simple.js
@@ -2620,7 +2619,7 @@ desams.draw();
     for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
     if (!e.offsetParent && other) e = other;
     if (!e.offsetParent && e.nextElementSibling?.offsetParent) e = e.nextElementSibling;
-    const m = $("#main"), screen = e.closest("#hymn, #suktam, #gadyam, #work, #recital, #reader")?.querySelector(".screen"), v = screen?.getBoundingClientRect(), r = e.getBoundingClientRect();
+    const m = $("#main"), screen = e.closest("#hymn, #suktam, #gadyam, #work, #recital, #reader, #mantras")?.querySelector(".screen, #mantra-time"), v = screen?.getBoundingClientRect(), r = e.getBoundingClientRect();
     m.scrollTop += r.top - m.getBoundingClientRect().top - (v && v.width && v.right > r.left ? v.height + 12 : 16);
     e.classList.add("hit"); setTimeout(() => e.classList.remove("hit"), 2600);
   }
