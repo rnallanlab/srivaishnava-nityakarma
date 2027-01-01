@@ -435,7 +435,10 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .kstage h3 small{color:var(--soft);font-size:.95rem}
 .kstage .do{font-style:italic}
 .before{display:block;border-left:4px solid var(--gold);margin-bottom:16px;line-height:1.55}
-.before h2{margin:0 0 8px}.before ul{margin:0;padding-left:20px}.before li{margin-bottom:8px}.before>p{margin:10px 0 0}
+.before summary{position:relative;list-style:none;padding-right:32px;cursor:pointer}.before summary::-webkit-details-marker{display:none}
+.before summary::after{content:"";position:absolute;right:6px;top:6px;width:9px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.before[open] summary::after{transform:rotate(225deg);top:10px}
+.before h2{margin:0}.before[open] h2{margin-bottom:8px}.before ul{margin:0;padding-left:20px}.before li{margin-bottom:8px}.before>p{margin:10px 0 0}
 p.before a{color:var(--accent);font-weight:600;text-decoration:underline}
 .kstage summary{display:block;list-style:none;cursor:pointer}.kstage summary::-webkit-details-marker{display:none}
 .kstage summary h2{position:relative;padding-right:48px}
@@ -1033,8 +1036,8 @@ p.before a{color:var(--accent);font-weight:600;text-decoration:underline}
 <a href="#aradhanam">References</a>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
-<div class="doc before" role="note">
-<h2>Please read first: who may do this worship</h2>
+<details class="doc before" id="who-may" open>
+<summary><h2>Please read first: who may do this worship</h2></summary>
 <ul>
 <li><b>After samāśrayaṇam.</b> Tiruvārādhanam at home is for those who have received samāśrayaṇam (pañca saṃskāram) from an ācārya. Learn it from your ācārya or from elders who do it.</li>
 <li><b>If you have not had it yet,</b> use these pages to read and learn, not to do the full worship. You can still offer the Lord flowers, incense, water and food simply, with the ślokams you know.</li>
@@ -1043,7 +1046,7 @@ p.before a{color:var(--accent);font-weight:600;text-decoration:underline}
 </ul>
 <p>Customs differ between maṭhams and families. What your ācārya says comes before anything written here.</p>
 <p class="src">Source: <a href="https://www.prapatti.com/ebooks/english/laghvaaraadhanam.pdf" target="_blank" rel="noopener">Laghu Bhagavad Ārādhana Kramam, page 2, prapatti.com</a>, <a href="https://sadagopan.org/ebook/pdf/Salagrama%20Aradana.pdf" target="_blank" rel="noopener">Sāḷagrāma Ārādhanam, pages 10 and 11, sadagopan.org</a>, <a href="https://ask.koyil.org/thiruvaradhanam-puja-worship-english/" target="_blank" rel="noopener">Questions on tiruvārādhanam, koyil.org</a></p>
-</div>
+</details>
 <p class="lead">A simple tiruvārādhanam in 21 steps, from the Telugu prayer book Śrīpati Stutimāla. Each offering is a line or two.</p>
 <div id="simple-stages"></div>
 <div class="doc"><div class="what"><b>శ్రీపతి స్తుతిమాల</b><span>Śrīpati Stutimāla, the Telugu book these steps come from. Jeeyar Educational Trust, Sītānagaram, pages 31 to 43.</span></div></div>
@@ -2186,6 +2189,13 @@ const mantraSteps = {names: [], open: null};
   mantraSteps.open = (i, t, k) => { fill(t); return k < 0 ? bodies[i] : bodies[i].querySelectorAll(".mantra[lang=te]")[k]; };
 }
 
+// The note on who may do the worship starts open, and stays closed once the reader closes it
+{
+  const note = $("#who-may");
+  note.open = store.get("who-may") !== "closed";
+  note.querySelector("summary").addEventListener("click", () => store.set("who-may", note.open ? "closed" : "open"));
+  $$('p.before a').forEach(a => a.addEventListener("click", () => note.open = true));
+}
 // A section that starts open, and folds from its heading or from the button at its end
 function fold(h2, ...body){
   const d = document.createElement("details"), top = document.createElement("summary"), end = document.createElement("button");
