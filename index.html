@@ -753,7 +753,7 @@ p.before a{color:var(--accent);font-weight:600;text-decoration:underline}
 <p class="src">Source: <a href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety" target="_blank" rel="noopener">US National Institutes of Health</a>, <a href="https://sadagopan.org/ebook/pdf/Rahasyatraya%20Saram%20100%20gems.pdf" target="_blank" rel="noopener">Rahasya Traya Sāram, sadagopan.org</a></p>
 <h2>Where you already do it</h2>
 <ol class="meanings">
-<li><span class="n" aria-hidden="true">1</span><div><b>In Gāyatrī japam</b> <span lang="te">గాయత్రీ జపం</span><p>You repeat Gāyatrī silently, meditating on Nārāyaṇa within the sun.</p><p class="go"><a href="#mantras">Sandhyāvandanam mantras</a></p></div></li>
+<li><span class="n" aria-hidden="true">1</span><div><b>In Gāyatrī japam</b> <span lang="te">గాయత్రీ జపం</span><p>You repeat Gāyatrī silently, meditating on Nārāyaṇa within the sun.</p><p class="go"><a href="#mantras">Sandhyāvandana kramam</a></p></div></li>
 <li><span class="n" aria-hidden="true">2</span><div><b>With the dhyāna ślokams</b> <span lang="te">ధ్యాన శ్లోకాలు</span><p>Each one paints the Lord’s form in words, so that you can see him in your mind.</p><p class="go"><a href="#dhyanam">Dhyāna Ślokams</a></p></div></li>
 <li><span class="n" aria-hidden="true">3</span><div><b>With the Dvayam</b> <span lang="te">ద్వయం</span><p>One who has surrendered dwells on its meaning always. Learn it from your ācārya.</p></div></li>
 <li><span class="n" aria-hidden="true">4</span><div><b>As you fall asleep</b> <span lang="te">యోగం</span><p>Yōgam, the last of the day’s five parts: think of the Lord’s feet, and pray that your head may rest on them.</p><p class="go"><a href="#rituals">Rituals &amp; traditions</a></p></div></li>
@@ -779,7 +779,7 @@ p.before a{color:var(--accent);font-weight:600;text-decoration:underline}
 <section id="sandhya" data-title="Sandhyāvandanam" hidden>
 <div class="switch three">
 <span aria-current="page">Overview</span>
-<a href="#mantras">Mantras</a>
+<a href="#mantras"><span><b>Kramam</b> (procedure)</span></a>
 <a href="sandhyavandanam/">Practice</a>
 </div>
 <div id="sv-overview">
@@ -851,16 +851,16 @@ p.before a{color:var(--accent);font-weight:600;text-decoration:underline}
 </div>
 <p class="lead">Mitra, Savitā and Varuṇa are praised here as names of the Lord within the sun.</p>
 <p class="src">Word meanings in brackets: Sanskrit dictionaries at wisdomlib.org, for example <a href="https://www.wisdomlib.org/definition/acamana" target="_blank" rel="noopener">ācamana</a>, <a href="https://www.wisdomlib.org/definition/prashana" target="_blank" rel="noopener">prāśana</a> (literally “eating, tasting”), <a href="https://www.wisdomlib.org/definition/arghya" target="_blank" rel="noopener">arghya</a>, <a href="https://www.wisdomlib.org/definition/tarpana" target="_blank" rel="noopener">tarpaṇa</a> and <a href="https://www.wisdomlib.org/definition/upasthana" target="_blank" rel="noopener">upasthāna</a>. Sāttvika tyāgam: <a href="https://www.ibiblio.org/sripedia/srirangasri/archives/dec04/msg00012.html" target="_blank" rel="noopener">SriPedia</a>.</p>
-<div class="links"><a href="#mantras">Read the mantras</a><a href="sandhyavandanam/">Start the guided practice</a></div>
+<div class="links"><a href="#mantras">Read the kramam</a><a href="sandhyavandanam/">Start the guided practice</a></div>
 </div>
 </section>
 <section id="mantras" data-nav="sandhya" data-title="Sandhyāvandanam" hidden>
 <div class="switch three">
 <a href="#sandhya">Overview</a>
-<span aria-current="page">Mantras</span>
+<span aria-current="page"><span><b>Kramam</b> (procedure)</span></span>
 <a href="sandhyavandanam/">Practice</a>
 </div>
-<p class="lead">Every mantra of the 20 steps, with what to do and what it means. Choose the time of day, then scroll.</p>
+<p class="lead"><i>Kramam</i> means order or procedure. These are the 20 steps in order, with what to do, every mantra and what it means. Choose the time of day, then scroll.</p>
 <div class="switch three" id="mantra-time" role="group" aria-label="Time of day"><button type="button" data-time="m">Morning</button><button type="button" data-time="n">Madhyāhnika</button><button type="button" data-time="e">Evening</button></div>
 <p class="lead"><mark>Marked words</mark> change with the time of day. In prāśanam (at noon) and upasthānam, the whole mantra changes.</p>
 <div id="mantra-stages"></div>
@@ -2780,7 +2780,7 @@ desams.draw();
       let k = -1; lines.forEach(([act, te, en, means]) => {
         if (te) k++;
         const at = k, id = i + te + act; if (seen.has(id)) return; seen.add(id);
-        add("Sandhyāvandanam › Mantras", name, [te, en, means, act], () => reveal(mantraSteps.open(i, t, te ? at : -1)));
+        add("Sandhyāvandanam › Kramam", name, [te, en, means, act], () => reveal(mantraSteps.open(i, t, te ? at : -1)));
       });
     }));
     Object.entries(people).forEach(([name, d]) => add("Guru Paramparā", name, [...d.about, ...d.rows.filter(r => r[0] !== "Source").map(r => r.join(": ")), d.hymn || ""],
