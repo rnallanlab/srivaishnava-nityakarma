@@ -1,6 +1,6 @@
 # Śrīvaiṣṇava Nityakarma
 
-A small app for daily Srivaishnava (Vaḍagalai) practice: dhyāna ślokams, sandhyāvandanam, yajñōpavītam, nityānusandhānam, sūktams, gadyams, ārādhanam, bhōjanam, the guru paramparā, a calendar of tirunakṣatrams and festivals for 2027, the 108 divya dēśams, and the important works of the sampradāyam.
+A small app for daily Srivaishnava (Vaḍagalai) practice: stutis (dhyāna ślokams, sūktams, gadyams and Nyāsa Daśakam), sandhyāvandanam, yajñōpavītam, nityānusandhānam, ārādhanam, bhōjanam, the guru paramparā, a calendar of tirunakṣatrams and festivals for 2027, the 108 divya dēśams, and the important works of the sampradāyam.
 
 On a Mac, double-click `Srivaishnava Nityakarma.command`. Anywhere else, run `python3 -m http.server 8791` in this folder and open http://localhost:8791/
 
