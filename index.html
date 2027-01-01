@@ -423,11 +423,11 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .proc{margin:16px 0;padding:10px 14px 4px;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;background:var(--bg)}
 .proc h4{margin:0 0 8px;font-size:1rem;line-height:1.4;color:var(--ink)}
 .kstage{margin-bottom:28px;padding:0 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.kstage h2{margin:0 -16px;padding:14px 16px;background:var(--bar);color:#fff;font-size:1.35rem;line-height:1.35}
-.kstage h2 span,.kstage h2 small,.kstage h3 small,.kstage h3 span span{display:block;font-weight:400}
-@media(prefers-color-scheme:dark){.kstage h2{background:var(--tint)}}
-.kstage h2 span{color:var(--gold);font-size:1.1rem}
-.kstage h2 small{color:#d9ebe5;font-size:.95rem}
+.kstage summary h2{margin:0 -16px;padding:14px 16px;background:var(--bar);color:#fff;font-size:1.35rem;line-height:1.35}
+.kstage summary h2 span,.kstage summary h2 small,.kstage h3 small,.kstage h3 span span{display:block;font-weight:400}
+@media(prefers-color-scheme:dark){.kstage summary h2{background:var(--tint)}}
+.kstage summary h2 span{color:var(--gold);font-size:1.1rem}
+.kstage summary h2 small{color:#d9ebe5;font-size:.95rem}
 .kstage .step:nth-child(2){border-top:0}
 .kstage h3{display:flex;gap:12px;margin:0;padding:18px 0 12px;color:var(--accent);font-size:1.15rem;line-height:1.4}
 .kstage h3 .n{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--gold);color:#12302b;font-weight:700;font-size:.95rem}
@@ -451,10 +451,13 @@ p.before a{color:var(--accent);font-weight:600;text-decoration:underline}
 .foldall{display:block;margin:0 0 14px auto;padding:0 16px}
 #sattu-mantras .kstage{scroll-margin-top:150px}
 #sattu-mantras .foldall{margin-top:14px}
+.kstage>.gist,.kstage>.meanings{margin:0;padding:12px 0 0;border-radius:0;background:none}
+.kstage>.times{margin-top:14px}.kstage>.times .doc{border:1px solid var(--line)}
+#mantra-stages .kstage,#mantra-stages .foldall{scroll-margin-top:80px}
 .kstage>.lead{margin:14px 0 0}.kstage>.verse{margin:0;padding:16px 0;border-radius:0}.kstage>.verse+.verse{border-top:1px solid var(--line)}
-.kstage h2:has(img){display:flex;align-items:center;gap:14px}
-.kstage h2 img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover}
-.kstage h2 img+span{color:inherit;font-size:inherit;font-weight:inherit}
+.kstage summary h2:has(img){display:flex;align-items:center;gap:14px}
+.kstage summary h2 img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover}
+.kstage summary h2 img+span{color:inherit;font-size:inherit;font-weight:inherit}
 .kstage .mean{margin:6px 0 16px;padding:0 0 0 12px;border:0;border-left:3px solid var(--tint);color:var(--soft);font-size:1rem}
 #sattu-meaning>h2{margin-top:30px;font-size:1.35rem}
 #sattu-meaning>h3{margin:24px 0 4px;font-size:1.1rem;color:var(--accent)}
@@ -790,6 +793,7 @@ p.before a{color:var(--accent);font-weight:600;text-decoration:underline}
 <li class=core><button type="button" data-stage="st-meditate"><img src="images/stages/meditate.webp" alt="" width="104" height="104"><b>Meditate</b><span><i>Steps </i>12–16</span></button></li>
 <li><button type="button" data-stage="st-salute"><img src="images/stages/salute.webp" alt="" width="104" height="104"><b>Salute</b><span><i>Steps </i>17–20</span></button></li>
 </ol>
+<h2>What, why and essence</h2>
 <div class="gist">
 <div><h2>What</h2>
 <p>Sandhyā means a joining: night with day, morning with afternoon, day with night. At these three times we worship Nārāyaṇa within the sun.</p></div>
@@ -2192,14 +2196,15 @@ const mantraSteps = {names: [], open: null};
   const html = s => s.replace(/\{/g, "<mark>").replace(/\}/g, "</mark>").replace(/([|।]) /g, "$1<br>");
   const el = (tag, cls, inner) => { const e = document.createElement(tag); e.className = cls; e.innerHTML = inner; return e; };
   document.querySelectorAll("#sv-overview .path button").forEach(b => {
-    const head = $("#" + b.dataset.stage), stage = el("div", "kstage", `<h2>${b.querySelector("img").outerHTML}<span>${head.textContent}<small>${b.querySelector("span").textContent}</small></span></h2>`);
+    const head = $("#" + b.dataset.stage), title = el("h2", "", `${b.querySelector("img").outerHTML}<span>${head.textContent}<small>${b.querySelector("span").textContent}</small></span>`), steps = [];
     let list = head; while (list.tagName !== "OL") list = list.nextElementSibling;
     [...list.children].forEach(li => {
       const step = el("div", "step", `<h3>${li.querySelector(".n").outerHTML}<span>${li.querySelector("b").textContent}<span lang="te">${li.querySelector("[lang=te]").textContent}</span><small>${li.querySelector(".gloss").textContent}</small></span></h3>`), body = el("div", "", "");
-      mantraSteps.names.push(li.querySelector("b").textContent); bodies.push(body); step.append(body); stage.append(step);
+      mantraSteps.names.push(li.querySelector("b").textContent); bodies.push(body); step.append(body); steps.push(step);
     });
-    box.append(stage);
+    box.append(fold(title, ...steps));
   });
+  foldAll(box);
   const fill = t => {
     times.forEach(b => b.setAttribute("aria-pressed", b.dataset.time === t));
     bodies.forEach((body, i) => {
@@ -2215,7 +2220,7 @@ const mantraSteps = {names: [], open: null};
     });
   };
   times.forEach(b => b.onclick = () => { // stay at the same step
-    const m = $("#main"), low = b.getBoundingClientRect().bottom, at = bodies.map(x => x.parentElement).find(s => s.getBoundingClientRect().bottom > low), y = at.getBoundingClientRect().top;
+    const m = $("#main"), low = b.getBoundingClientRect().bottom, at = bodies.map(x => x.parentElement).find(s => s.closest("details").open && s.getBoundingClientRect().bottom > low), y = at?.getBoundingClientRect().top;
     fill(b.dataset.time);
     if (y < low) m.scrollTop += at.getBoundingClientRect().top - low;
   });
@@ -2234,7 +2239,7 @@ const mantraSteps = {names: [], open: null};
 function fold(h2, ...body){
   const d = document.createElement("details"), top = document.createElement("summary"), end = document.createElement("button");
   d.className = "kstage"; d.open = true; top.append(h2);
-  end.type = "button"; end.className = "shut"; end.textContent = "Collapse " + h2.firstChild.textContent;
+  end.type = "button"; end.className = "shut"; end.textContent = "Collapse " + (h2.querySelector("img+span") || h2).firstChild.textContent;
   end.onclick = () => { d.open = false; d.scrollIntoView({block: "nearest"}); top.focus({preventScroll: true}); };
   d.append(top, ...body, end);
   return d;
@@ -2250,10 +2255,9 @@ function foldAll(box){
   all.forEach(d => d.addEventListener("toggle", label));
   all[0].before(buttons[0]); all.at(-1).after(buttons[1]); label();
 }
-{
-  const box = $("#sattu-mantras");
-  box.querySelectorAll("h2").forEach(h => {
-    const body = []; for (let e = h.nextElementSibling; e && e.tagName !== "H2"; e = e.nextElementSibling) body.push(e);
+for (const box of [$("#sattu-mantras"), $("#sv-overview")]) {
+  box.querySelectorAll(":scope > h2").forEach(h => {
+    const body = []; for (let e = h.nextElementSibling; e && !e.matches(box.id === "sv-overview" ? "h2, .src, .links" : "h2"); e = e.nextElementSibling) body.push(e);
     const mark = document.createComment(""); h.before(mark); mark.replaceWith(fold(h, ...body));
   });
   foldAll(box);
@@ -2551,7 +2555,7 @@ const symbols = {"Poygai Āzhvār": "conch", "Bhūtattāzhvār": "mace", "Pēyā
 const tales = {"Poygai Āzhvār": "three", "Bhūtattāzhvār": "three", "Pēyāzhvār": "three", "Tirumazhisai Āzhvār": "mazhisai", "Nammāzhvār": "namm", "Madhurakavi Āzhvār": "madhura", "Kulaśēkhara Āzhvār": "kula", "Periyāzhvār": "periya", "Āṇḍāḷ": "andal", "Toṇḍaraḍippoḍi Āzhvār": "tondar", "Tiruppāṇ Āzhvār": "pan", "Tirumaṅgai Āzhvār": "mangai"};
 // The Divya Prabandham story is written once, in the Nityānusandhānam tab, and shown here too
 document.getElementById('prabandham-copy').replaceWith(document.querySelector('.prabandham-story').cloneNode(true));
-document.querySelectorAll('.path button').forEach(b => b.onclick = () => document.getElementById(b.dataset.stage).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}));
+document.querySelectorAll('.path button').forEach(b => b.onclick = () => { const h = document.getElementById(b.dataset.stage); h.closest('details').open = true; h.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); });
 const views = document.querySelectorAll('.views button');
 const view = id => document.querySelectorAll(`.views:has([data-view="${id}"]) button`).forEach(b => {
   const on = b.dataset.view === id;
