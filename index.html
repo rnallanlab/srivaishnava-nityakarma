@@ -419,7 +419,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .step{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
 .gloss{font-style:normal;font-weight:400;color:var(--soft)}
 .step summary{padding:12px 32px 12px 0}
-.story .proc:not([open])>summary::after,.story .step:not([open])>summary::after{transform:rotate(45deg)}
+.story .step:not([open])>summary::after{transform:rotate(45deg)}
 .stage:not([open])>summary::after{transform:rotate(45deg)}
 .step>div{padding-bottom:16px}
 .step summary{display:flex;align-items:center;gap:12px;padding-left:0!important}
@@ -431,10 +431,20 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .step .mantra[lang=te]{font-size:1.25rem}
 .step .mantra>span{display:block;padding-left:1em;text-indent:-1em}.step .mantra>span .tone{text-indent:0}
 .step .mantra+.mantra{margin-top:12px}.step figure{margin:12px 0}
-.proc{margin:14px 0;padding:0 14px;border:1px solid var(--line);border-radius:12px}
-.proc>summary{display:block!important;padding:10px 24px 10px 0!important;font-size:.95rem;line-height:1.45;cursor:pointer}
-.proc>div{padding-bottom:10px}
-#kramam .stage>summary span span,#kramam-short .stage>summary span span,#kramam-simple .stage>summary span span{display:block}
+.proc{margin:16px 0;padding:10px 14px 4px;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;background:var(--bg)}
+.proc h4{margin:0 0 8px;font-size:1rem;line-height:1.4;color:var(--ink)}
+.kstage{margin-bottom:28px;padding:0 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kstage h2{margin:0 -16px;padding:14px 16px;background:var(--bar);color:#fff;font-size:1.35rem;line-height:1.35}
+.kstage h2 span,.kstage h2 small,.kstage h3 small,.kstage h3 span span{display:block;font-weight:400}
+@media(prefers-color-scheme:dark){.kstage h2{background:var(--tint)}}
+.kstage h2 span{color:var(--gold);font-size:1.1rem}
+.kstage h2 small{color:#d9ebe5;font-size:.95rem}
+.kstage .step:nth-child(2){border-top:0}
+.kstage h3{display:flex;gap:12px;margin:0;padding:18px 0 12px;color:var(--accent);font-size:1.15rem;line-height:1.4}
+.kstage h3 .n{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--gold);color:#12302b;font-weight:700;font-size:.95rem}
+.kstage h3 span span{font-size:1rem}
+.kstage h3 small{color:var(--soft);font-size:.95rem}
+.kstage .do{font-style:italic}
 .step .note{padding:10px 14px;border-radius:12px;background:var(--tint);font-size:.95rem}
 #mantras mark{padding:0 3px;border-radius:4px;background:var(--tint);color:var(--accent);font-weight:600}
 .go{display:flex;flex-wrap:wrap;gap:8px}
@@ -462,7 +472,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <a href="#dhyanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c2.6 2.6 3.6 5.400 0 11-3.600-5.600-2.600-8.400 0-11zM12 15c-1-4-4-6-8-6 0 5 3 8 8 8s8-3 8-8c-4 0-7 2-8 6M7 20h10"/></svg><span>Dhyānam</span></a>
 <a href="#sandhya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 0 1 10 0M3 16h18M7 20h10M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2"/></svg><span>Sandhyāvandanam</span></a>
 <a href="#hymns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><span>Nityānusandhānam</span></a>
-<a href="#aradhanam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 2.300 2.500 4 0 6.500C9.500 7 10 5.300 12 3zM4 12h16c0 3.500-3.500 5-8 5s-8-1.500-8-5zM12 17v3M8 21h8"/></svg><span>Tiruvārādhanam</span></a>
+<a href="#kramam-simple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 2.300 2.500 4 0 6.500C9.500 7 10 5.300 12 3zM4 12h16c0 3.500-3.500 5-8 5s-8-1.500-8-5zM12 17v3M8 21h8"/></svg><span>Tiruvārādhanam</span></a>
 <a href="#acharyas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.500" r="2.200"/><circle cx="6" cy="19" r="2.200"/><circle cx="18" cy="19" r="2.200"/><path d="M12 6.700v5.300M6 16.800V12h12v4.800"/></svg><span>Guru Paramparā</span></a>
 <a href="#suktams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5H3zM3 14h18v5H3zM7 7.500h.01M11 7.500h6M7 16.500h.01M11 16.500h6"/></svg><span>Sūktams</span></a>
 <a href="#gadyams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8.500 9h7M8.500 13h7M8.500 17h4"/></svg><span>Gadyams</span></a>
@@ -600,7 +610,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li><span class="n">2</span><div><b>Bathe and wear the tirumaṇ</b><p>Bathe, then wear the ūrdhvapuṇḍrams, saying the twelve names of the Lord and of Śrī.</p><p class="go"><a href="#words">Tirumaṇ and other words</a></p></div></li>
 <li><span class="n">3</span><div><b>Do sandhyāvandanam</b><p>Morning, noon and evening, for those who have the yajñōpavītam.</p><p class="go"><a href="#sandhya">Steps and meaning</a><a href="sandhyavandanam/">Guided practice</a></p></div></li>
 <li><span class="n">4</span><div><b>Gather what worship needs</b> <span lang="te">ఉపాదానం</span><p>Upādānam. Collect tuḷasī, flowers and water, always by honest means, and recite the hymns as you do so.</p></div></li>
-<li><span class="n">5</span><div><b>Do tiruvārādhanam</b> <span lang="te">ఇజ్యా</span><p>Ijyā, worship of the Lord at home. Welcome him as your dearest guest, and offer what you are able to.</p><p class="go"><a href="#aradhanam">Tiruvārādhanam</a></p></div></li>
+<li><span class="n">5</span><div><b>Do tiruvārādhanam</b> <span lang="te">ఇజ్యా</span><p>Ijyā, worship of the Lord at home. Welcome him as your dearest guest, and offer what you are able to.</p><p class="go"><a href="#kramam-simple">Tiruvārādhanam</a></p></div></li>
 <li><span class="n">6</span><div><b>Eat only what he has been offered</b><p>Offer the food and water to the Lord first, then take it as his prasādam with the family.</p><p class="go"><a href="#bhojanam">Bhojana Mantras</a></p></div></li>
 <li><span class="n">7</span><div><b>Study and recite</b> <span lang="te">స్వాధ్యాయం</span><p>Svādhyāyam. Recite the Divya Prabandham and the ācāryas’ stōtrams, and learn what they mean.</p><p class="go"><a href="#hymns">Nityānusandhānam</a><a href="#suktams">Sūktams</a><a href="#gadyams">Gadyams</a><a href="#nyasa">Nyāsa Daśakam</a><a href="#works">Important Works</a></p></div></li>
 <li><span class="n">8</span><div><b>End the day at his feet</b> <span lang="te">యోగం</span><p>Yōgam. Think of the Lord’s feet, and go to sleep as if your head were resting on them.</p><p class="go"><a href="#meditation">What is dhyānam?</a></p></div></li>
@@ -1001,12 +1011,26 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </div>
 </div>
 </section>
-<section id="aradhanam" data-title="Tiruvārādhanam" hidden>
+<section id="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
-<span aria-current="page">Video guide</span>
-<a href="#kramam">Mantras</a>
+<span aria-current="page">Śrīpati Stutimāla</span>
+<a href="#kramam">Mantras expanded</a>
 <a href="#kramam-short">Short version</a>
-<a href="#kramam-simple">Simple version</a>
+<a href="#aradhanam">References</a>
+<a href="#sattumurai">Sāttumuṟai</a>
+</div>
+<p class="lead">A simple tiruvārādhanam in 21 steps, from the Telugu prayer book Śrīpati Stutimāla. Each offering is a line or two.</p>
+<div id="simple-stages"></div>
+<div class="doc"><div class="what"><b>శ్రీపతి స్తుతిమాల</b><span>Śrīpati Stutimāla, the Telugu book these steps come from. Jeeyar Educational Trust, Sītānagaram, pages 31 to 43.</span></div></div>
+<div class="doc"><div class="what"><b>What we changed</b><span>The book is Teṅgalai. Its verses on Maṇavāḷa Māmunigaḷ are replaced here by the Vaḍagalai taniyans and vāzhi verses on Swami Dēśikan (steps 11, 13 and 17), or left out (steps 6, 16 and 17). Āṇḍāḷ’s vāzhi verses at the end of the sāttumuṟai are also left out, as they are not in the Vaḍagalai order we follow. The rest is as in the book.</span></div></div>
+<p class="src">The instructions are in plain words. Learn the worship from your ācārya and follow your maṭham.</p>
+</section>
+<section id="aradhanam" data-nav="kramam-simple" data-title="Tiruvārādhanam" hidden>
+<div class="switch five">
+<a href="#kramam-simple">Śrīpati Stutimāla</a>
+<a href="#kramam">Mantras expanded</a>
+<a href="#kramam-short">Short version</a>
+<span aria-current="page">References</span>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
 <!-- Video with its slokas. The text and step times come from slokas.json. -->
@@ -1047,26 +1071,26 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div class="doc"><div class="what"><b>Laghu Bhagavad Ārādhana Kramam</b><span>Short form in 36 steps, Sunder Kidambi, prapatti.com</span></div>
 <div class="links"><a href="https://www.prapatti.com/ebooks/telugu/laghvaaraadhanam.pdf" target="_blank" rel="noopener" lang=te aria-label="Laghu Bhagavad Ārādhana Kramam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/ebooks/english/laghvaaraadhanam.pdf" target="_blank" rel="noopener" aria-label="Laghu Bhagavad Ārādhana Kramam, English PDF">English</a></div></div>
 </section>
-<section id="kramam" data-nav="aradhanam" data-title="Tiruvārādhanam" hidden>
+<section id="kramam" data-nav="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
-<a href="#aradhanam">Video guide</a>
-<span aria-current="page">Mantras</span>
+<a href="#kramam-simple">Śrīpati Stutimāla</a>
+<span aria-current="page">Mantras expanded</span>
 <a href="#kramam-short">Short version</a>
-<a href="#kramam-simple">Simple version</a>
+<a href="#aradhanam">References</a>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
-<p class="lead">The whole tiruvārādhanam in 36 steps. Open a stage, then a step, to see what to do and what to recite.</p>
+<p class="lead">The whole tiruvārādhanam in 36 steps, with every mantra written out where it is recited.</p>
 <div id="kramam-stages"></div>
 <div class="doc"><div class="what"><b>Laghu Bhagavad Ārādhana Kramam</b><span>The book these mantras come from, Sunder Kidambi, prapatti.com</span></div>
 <div class="links"><a href="https://www.prapatti.com/ebooks/telugu/laghvaaraadhanam.pdf" target="_blank" rel="noopener" lang=te aria-label="Laghu Bhagavad Ārādhana Kramam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/ebooks/english/laghvaaraadhanam.pdf" target="_blank" rel="noopener" aria-label="Laghu Bhagavad Ārādhana Kramam, English PDF">English</a></div></div>
 <p class="src">The instructions are shortened and in plain words; the book has the full ones, with pictures of the mudrās. It is a short form of the worship, prepared with the blessings of Śrīmad Āṇḍavan, Śrīraṅgam. The book says worship with Vēda mantras is for those who have had pañca saṃskāram. Learn it from your ācārya and follow your maṭham.</p>
 </section>
-<section id="kramam-short" data-nav="aradhanam" data-title="Tiruvārādhanam" hidden>
+<section id="kramam-short" data-nav="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
-<a href="#aradhanam">Video guide</a>
-<a href="#kramam">Mantras</a>
+<a href="#kramam-simple">Śrīpati Stutimāla</a>
+<a href="#kramam">Mantras expanded</a>
 <span aria-current="page">Short version</span>
-<a href="#kramam-simple">Simple version</a>
+<a href="#aradhanam">References</a>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
 <p class="lead">A shorter tiruvārādhanam for working days, in 22 steps. The guide it follows says it takes 10 to 15 minutes.</p>
@@ -1076,26 +1100,12 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div class="links"><a href="https://sadagopan.org/ebook/pdf/Salagrama%20Aradana.pdf" target="_blank" rel="noopener" aria-label="Sāḷagrāma Ārādhanam, English PDF">English</a></div></div>
 <p class="src">The guide says it follows the practice of Sri Matam. We take that to mean Ahōbila Maṭham, since it names Śrīmad Azhagiya Siṅgar. It also says practice differs between ācārya families. The instructions are shortened and in plain words. Learn the worship from your ācārya and follow your maṭham.</p>
 </section>
-<section id="kramam-simple" data-nav="aradhanam" data-title="Tiruvārādhanam" hidden>
+<section id="sattumurai" data-nav="kramam-simple" data-title="Tiruvārādhanam" hidden>
 <div class="switch five">
-<a href="#aradhanam">Video guide</a>
-<a href="#kramam">Mantras</a>
+<a href="#kramam-simple">Śrīpati Stutimāla</a>
+<a href="#kramam">Mantras expanded</a>
 <a href="#kramam-short">Short version</a>
-<span aria-current="page">Simple version</span>
-<a href="#sattumurai">Sāttumuṟai</a>
-</div>
-<p class="lead">A simple tiruvārādhanam in 21 steps, from a Telugu prayer book. Each offering is a line or two.</p>
-<div id="simple-stages"></div>
-<div class="doc"><div class="what"><b>శ్రీపతి స్తుతిమాల</b><span>Śrīpati Stutimāla, the Telugu book these steps come from. Jeeyar Educational Trust, Sītānagaram, pages 31 to 43.</span></div></div>
-<div class="doc"><div class="what"><b>What we changed</b><span>The book is Teṅgalai. Its verses on Maṇavāḷa Māmunigaḷ are replaced here by the Vaḍagalai taniyans and vāzhi verses on Swami Dēśikan (steps 11, 13 and 17), or left out (steps 6, 16 and 17). Āṇḍāḷ’s vāzhi verses at the end of the sāttumuṟai are also left out, as they are not in the Vaḍagalai order we follow. The rest is as in the book.</span></div></div>
-<p class="src">The instructions are in plain words. Learn the worship from your ācārya and follow your maṭham.</p>
-</section>
-<section id="sattumurai" data-nav="aradhanam" data-title="Tiruvārādhanam" hidden>
-<div class="switch five">
-<a href="#aradhanam">Video guide</a>
-<a href="#kramam">Mantras</a>
-<a href="#kramam-short">Short version</a>
-<a href="#kramam-simple">Simple version</a>
+<a href="#aradhanam">References</a>
 <span aria-current="page">Sāttumuṟai</span>
 </div>
 <p class="doc theme">The closing verses of the worship. We ask to serve the Lord for ever, sing “long live” to him out of love, and pray that our ācāryas and their teaching may flourish.</p>
@@ -2078,27 +2088,25 @@ const kramam = {parts: []};
 function drawKramam(data, box, page){
   const make = (tag, cls, ...inner) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inner); return e; };
   const telugu = text => { const e = make("span", "", text); e.lang = "te"; return e; };
-  const fold = (cls, head, body) => make("details", cls, make("summary", "", ...head), body);
   const verse = (lang, lines) => { const p = make("p", "mantra", ...lines.map(l => make("span", "", ...tones(l)))); p.lang = lang; return p; };
-  const all = data.flatMap(s => s[3]), bath = SUKTAMS.find(s => s.id === "suktam-purusha").verses;
-  const fill = ([, name, te, gloss, parts], found) => {
-    const body = make("div", "");
-    const recite = (lang, a, b) => { const el = [verse("te", a), verse(lang, b)]; body.append(...el); if (found) kramam.parts.push({page, name, te, gloss, items: [{lines: [a, b], el}]}); };
+  const all = data.flatMap(s => s[3]), bath = SUKTAMS.find(s => s.id === "suktam-purusha").verses, found = new Set();
+  const fill = ([id, name, te, gloss, parts]) => {
+    const body = make("div", ""), first = !found.has(id); found.add(id); // search finds a repeated part at its first place
+    const recite = (lang, a, b) => { const el = [verse("te", a), verse(lang, b)]; body.append(...el); if (first) kramam.parts.push({page, name, te, gloss, items: [{lines: [a, b], el}]}); };
     for (const [kind, a, b] of parts) {
       if (kind === "do") body.append(make("p", "do", a));
       else if (kind === "note") { const p = make("p", "note"); p.innerHTML = a; body.append(p); }
-      else if (kind === "as") body.append(fold("proc", [make("b", "", a === "A" ? "Purify " + b : "Offer arghyam, pādyam" + (a === "W" ? " and ācamanīyam" : ", ācamanīyam and the cloth"))], fill(all.find(s => s[0] === a))));
+      else if (kind === "as") body.append(make("div", "proc", make("h4", "", a === "A" ? "Purify " + b : "Offer arghyam, pādyam" + (a === "W" ? " and ācamanīyam" : ", ācamanīyam and the cloth")), fill(all.find(s => s[0] === a))));
       else if (kind === "vessels") { const f = $("#aradhanam figure").cloneNode(true); f.hidden = false; f.querySelector("img").loading = "lazy"; body.append(f); }
       else if (kind === "purusha") bath.forEach(([, t, e]) => { const from = /^hari/.test(e[0]) ? 1 : 0; recite("sa-Latn", t.slice(from), e.slice(from)); });
       else recite(kind + "-Latn", a, b);
     }
     return body;
   };
-  box.append(...data.map(([name, te, gloss, steps]) => {
-    const ids = steps.map(s => s[0]), range = isNaN(ids[0]) ? "" : ids.length > 1 ? `Steps ${ids[0]} ${ids.length > 2 ? "to" : "and"} ${ids.at(-1)}. ` : `Step ${ids[0]}. `;
-    return fold("story stage", [make("span", "", make("b", "", name), telugu(te), make("small", "", range + gloss))],
-      make("div", "", ...steps.map(s => fold("story step", [make("span", "n", s[0]), make("span", "", make("b", "", s[1]), telugu(s[2]), make("small", "", s[3]))], fill(s, true)))));
-  }));
+  // The repeated parts (steps with a letter) are written out inside each step that needs them
+  box.append(...data.filter(s => !isNaN(s[3][0][0])).map(([name, te, gloss, steps]) => make("div", "kstage",
+    make("h2", "", name, telugu(te), make("small", "", gloss)),
+    ...steps.map(s => make("div", "step", make("h3", "", make("span", "n", s[0]), make("span", "", s[1], telugu(s[2]), make("small", "", s[3]))), fill(s))))));
 }
 
 // Few fonts carry the Vedic tone marks, so draw each one over or under its syllable
@@ -2111,9 +2119,9 @@ function tones(text){
   }
   return [...out, text.slice(from)];
 }
-drawKramam(KRAMAM, $("#kramam-stages"), "Mantras");
-drawKramam(KRAMAM_SHORT, $("#short-stages"), "Short version");
-drawKramam(KRAMAM_SIMPLE, $("#simple-stages"), "Simple version");
+drawKramam(KRAMAM, $("#kramam-stages"), "Tiruvārādhanam › Mantras expanded");
+drawKramam(KRAMAM_SHORT, $("#short-stages"), "Tiruvārādhanam › Short version");
+drawKramam(KRAMAM_SIMPLE, $("#simple-stages"), "Tiruvārādhanam");
 
 // Nityanusandhanam and Suktams: one hymn and one video at a time
 const about = (id, h) => $("#" + id + "-about").innerHTML = `<p>${h.about}</p><p><strong>Why it matters:</strong> ${h.why}</p><p class="src">Source: ${h.src}</p>`;
@@ -2600,7 +2608,7 @@ desams.draw();
     Object.entries(people).forEach(([name, d]) => add("Guru Paramparā", name, [...d.about, ...d.rows.filter(r => r[0] !== "Source").map(r => r.join(": ")), d.hymn || ""],
       () => { view("family"); const b = [...$$("button.who")].find(b => b.textContent === name); b?.scrollIntoView({block: "center"}); b?.click(); }));
     kramam.parts.forEach(({page, name, te, gloss, items}) => items.forEach(({lines, el}) =>
-      add("Tiruvārādhanam › " + page, name, [lines[0].join(" "), lines[1].join(" "), te, gloss], () => reveal(el[0], el[1]))));
+      add(page, name, [lines[0].join(" "), lines[1].join(" "), te, gloss], () => reveal(el[0], el[1]))));
     return all;
   }
 

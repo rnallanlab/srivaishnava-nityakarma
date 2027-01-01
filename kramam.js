@@ -1,4 +1,4 @@
-// The full Laghu Bhagavad Ārādhana Kramam for the Mantras tab of Tiruvārādhanam.
+// The full Laghu Bhagavad Ārādhana Kramam for the Mantras expanded tab of Tiruvārādhanam.
 // Mantras follow the book by Sunder Kidambi, prapatti.com; the instructions are written in our own words.
 // Stage: name, Telugu, gloss, steps. Step: number, name, Telugu, gloss, parts. Parts:
 // ["do", text], ["note", text], ["sa" or "ta", Telugu lines, English-letter lines], ["as", step A or B, for what], ["vessels"], ["purusha"]
