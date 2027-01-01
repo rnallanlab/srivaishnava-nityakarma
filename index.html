@@ -101,8 +101,10 @@ section{scroll-margin-top:60px}
 .video[aria-current] .len{color:var(--accent);font-weight:600}
 
 .doc{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px}
+.recite{position:sticky;top:-18px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0}
+.recite small{color:var(--soft);font-size:.9rem;white-space:nowrap}.recite audio{display:block;width:100%;height:44px;margin-top:8px}.recite p{margin:8px 0 0}
 .links{display:flex;gap:10px;margin-top:12px}
-.links a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600}
+.links a{flex:1;text-align:center;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--tint);color:var(--accent);font-weight:600}
 
 figure{margin:0 0 14px;background:var(--card);border-radius:16px;overflow:hidden}
 figure img{display:block;width:100%;height:auto}
@@ -381,7 +383,7 @@ body{grid-template:"nav head" auto "nav player" auto "nav main" minmax(0,1fr) / 
 nav,body.menu nav{grid-area:nav;display:flex;flex-direction:column;gap:4px;align-self:stretch;justify-self:stretch;width:auto;max-height:none;margin:0;padding:0 12px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none}
 .brand{display:block;font-weight:700;font-size:.98rem;color:var(--accent);padding:16px 12px;white-space:nowrap}
 header{padding:16px 28px}
-main{padding:26px 28px 36px}
+main{padding:26px 28px 36px}.recite{top:-26px}
 .screen{top:-26px;margin:-26px -28px 12px}
 .wait{padding:0 28px}
 }
@@ -417,7 +419,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .step{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
 .gloss{font-style:normal;font-weight:400;color:var(--soft)}
 .step summary{padding:12px 32px 12px 0}
-.story .step:not([open])>summary::after{transform:rotate(45deg)}
+.story .proc:not([open])>summary::after,.story .step:not([open])>summary::after{transform:rotate(45deg)}
 .stage:not([open])>summary::after{transform:rotate(45deg)}
 .step>div{padding-bottom:16px}
 .step summary{display:flex;align-items:center;gap:12px;padding-left:0!important}
@@ -427,6 +429,12 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 .step .do:first-child{margin-top:0}
 .step .mantra{margin:0 0 4px;font-size:1.1rem;line-height:1.7}
 .step .mantra[lang=te]{font-size:1.25rem}
+.step .mantra>span{display:block;padding-left:1em;text-indent:-1em}.step .mantra>span .tone{text-indent:0}
+.step .mantra+.mantra{margin-top:12px}.step figure{margin:12px 0}
+.proc{margin:14px 0;padding:0 14px;border:1px solid var(--line);border-radius:12px}
+.proc>summary{display:block!important;padding:10px 24px 10px 0!important;font-size:.95rem;line-height:1.45;cursor:pointer}
+.proc>div{padding-bottom:10px}
+#kramam .stage>summary span span{display:block}
 .step .note{padding:10px 14px;border-radius:12px;background:var(--tint);font-size:.95rem}
 #mantras mark{padding:0 3px;border-radius:4px;background:var(--tint);color:var(--accent);font-weight:600}
 .go{display:flex;flex-wrap:wrap;gap:8px}
@@ -494,7 +502,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <p><b>Sri. Dr. Venkatesh</b> and the YouTube channel <a href="https://www.youtube.com/@DrVenkateshUpanyasams" target="_blank" rel="noopener">Dr VENKATESH Upanyasams</a>, for the simple tiruvārādhanam video and the talks in Important Works</p>
 <p><b>Sri Dushyanth Sridhar</b> and the <a href="https://www.youtube.com/@RamayanaForUs" target="_blank" rel="noopener">Dushyanth Sridhar</a> channel on YouTube, with gratitude for the talk on the lives and works of the Āzhvārs, linked in every Āzhvār’s story. Sri Dushyanth Sridhar also manages the <a href="https://desikadaya.org/" target="_blank" rel="noopener">Desika Daya</a> charitable trust, with a group of volunteers</p>
 <p><a href="https://www.youtube.com/@DevanathanR" target="_blank" rel="noopener">Devanathan Renganathan</a> on YouTube and <b>Anudhinam.org</b>, for the tiruvārādhanam demonstration</p>
-<p><a href="https://www.prapatti.com/" target="_blank" rel="noopener">prapatti.com</a> and Sunder Kidāmbi, for the Telugu and English texts and PDFs</p>
+<p><a href="https://www.prapatti.com/" target="_blank" rel="noopener">prapatti.com</a> and Sunder Kidāmbi, for the Telugu and English texts and PDFs, and for the sāttumuṟai recording</p>
 <p><a href="https://ahobilamutt.org/online-calendar/" target="_blank" rel="noopener">Sri Ahobila Mutt</a>, for the online calendar and the birth stars of the ācāryas</p>
 <p><a href="https://koyil.org/index.php/dhivya-dhesams/" target="_blank" rel="noopener">koyil.org</a>, <a href="http://acharya.org/dd/index.html" target="_blank" rel="noopener">acharya.org</a> and <a href="https://www.sadagopan.org/" target="_blank" rel="noopener">sadagopan.org</a>, for the 108 divya dēśams</p>
 </div>
@@ -994,8 +1002,9 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 </div>
 </section>
 <section id="aradhanam" data-title="Tiruvārādhanam" hidden>
-<div class="switch">
-<span aria-current="page">Tiruvārādhanam</span>
+<div class="switch three">
+<span aria-current="page">Video guide</span>
+<a href="#kramam">Mantras</a>
 <a href="#sattumurai">Sāttumuṟai</a>
 </div>
 <!-- Video with its slokas. The text and step times come from slokas.json. -->
@@ -1036,9 +1045,22 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <div class="doc"><div class="what"><b>Laghu Bhagavad Ārādhana Kramam</b><span>Short form in 36 steps, Sunder Kidambi, prapatti.com</span></div>
 <div class="links"><a href="https://www.prapatti.com/ebooks/telugu/laghvaaraadhanam.pdf" target="_blank" rel="noopener" lang=te aria-label="Laghu Bhagavad Ārādhana Kramam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/ebooks/english/laghvaaraadhanam.pdf" target="_blank" rel="noopener" aria-label="Laghu Bhagavad Ārādhana Kramam, English PDF">English</a></div></div>
 </section>
+<section id="kramam" data-nav="aradhanam" data-title="Tiruvārādhanam" hidden>
+<div class="switch three">
+<a href="#aradhanam">Video guide</a>
+<span aria-current="page">Mantras</span>
+<a href="#sattumurai">Sāttumuṟai</a>
+</div>
+<p class="lead">The whole tiruvārādhanam in 36 steps. Open a stage, then a step, to see what to do and what to recite.</p>
+<div id="kramam-stages"></div>
+<div class="doc"><div class="what"><b>Laghu Bhagavad Ārādhana Kramam</b><span>The book these mantras come from, Sunder Kidambi, prapatti.com</span></div>
+<div class="links"><a href="https://www.prapatti.com/ebooks/telugu/laghvaaraadhanam.pdf" target="_blank" rel="noopener" lang=te aria-label="Laghu Bhagavad Ārādhana Kramam, Telugu PDF">తెలుగు</a><a href="https://www.prapatti.com/ebooks/english/laghvaaraadhanam.pdf" target="_blank" rel="noopener" aria-label="Laghu Bhagavad Ārādhana Kramam, English PDF">English</a></div></div>
+<p class="src">The instructions are shortened and in plain words; the book has the full ones, with pictures of the mudrās. It is a short form of the worship, prepared with the blessings of Śrīmad Āṇḍavan, Śrīraṅgam. The book says worship with Vēda mantras is for those who have had pañca saṃskāram. Learn it from your ācārya and follow your maṭham.</p>
+</section>
 <section id="sattumurai" data-nav="aradhanam" data-title="Tiruvārādhanam" hidden>
-<div class="switch">
-<a href="#aradhanam">Tiruvārādhanam</a>
+<div class="switch three">
+<a href="#aradhanam">Video guide</a>
+<a href="#kramam">Mantras</a>
 <span aria-current="page">Sāttumuṟai</span>
 </div>
 <p class="doc theme">The closing verses of the worship. We ask to serve the Lord for ever, sing “long live” to him out of love, and pray that our ācāryas and their teaching may flourish.</p>
@@ -1059,7 +1081,10 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <li><span class="n" aria-hidden="true">4</span><div><b>Taniyans</b><p>We bow to the ācāryas.</p></div></li>
 <li><span class="n" aria-hidden="true">5</span><div><b>Vāzhi tirunāmam</b><p>We wish Swami Dēśikan long life.</p></div></li>
 </ol>
-<div class="links"><a href="https://www.prapatti.com/slokas/mp3/saattrumurai_vad.mp3" target="_blank" rel="noopener">Listen on prapatti.com</a><a href="https://www.prapatti.com/slokas/telugu/saattrumurai_vad.pdf" target="_blank" rel="noopener">Longer version, Telugu PDF</a><a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Longer version, English PDF</a></div>
+<div class="recite"><b>Listen to the sāttumuṟai</b> <small>8:28, from prapatti.com</small>
+<audio id="sattu-audio" controls preload="none" src="https://www.prapatti.com/slokas/mp3/saattrumurai_vad.mp3" aria-label="Sāttumuṟai recitation"></audio>
+<p role="status" hidden>It could not play. Check your internet connection, or <a href="https://www.prapatti.com/slokas/mp3/saattrumurai_vad.mp3" target="_blank" rel="noopener">open it at prapatti.com</a>.</p></div>
+<div class="links"><a href="https://www.prapatti.com/slokas/telugu/saattrumurai_vad.pdf" target="_blank" rel="noopener">Longer version, Telugu PDF</a><a href="https://www.prapatti.com/slokas/english/saattrumurai_vad.pdf" target="_blank" rel="noopener">Longer version, English PDF</a></div>
 <h2>Śiṭram śiṟugālē</h2>
 <p class="lead">Tiruppāvai 29, by Āṇḍāḷ. Recite it twice.</p>
 <div class="verse big">
@@ -1758,6 +1783,7 @@ body.playing{grid-template:"nav head head" auto "nav main player" minmax(0,1fr) 
 <script src="calendar.js"></script>
 <script src="desams.js"></script>
 <script src="mantras.js"></script>
+<script src="kramam.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -1810,7 +1836,7 @@ function mark(link){
 }
 function stop(){ const was = playing; mark(null); box.replaceChildren(); box.hidden = true; document.body.classList.remove("playing"); return was; }
 function play(link){
-  $("#film").pause(); $("#three-film").pause();
+  $("#film").pause(); $("#three-film").pause(); $("#sattu-audio").pause();
   const url = new URL(link.href), title = link.querySelector("b").textContent;
   mark(link);
   const frame = document.createElement("iframe");
@@ -1970,7 +1996,7 @@ function recital(tab, root, videoId){
     label: i => i === 0 ? "the taniyan" : i === cards.length - 1 ? "the closing verse" : "verse " + i});
 }
 
-let openHymn, openSuktam, openGadyam, openWork, openSloka; // for the search: each shows one passage
+let openHymn, openSuktam, openGadyam, openWork; // for the search: each shows one passage
 const mantraSteps = {names: [], open: null};
 
 // Sandhyavandanam mantras: stages and steps come from the overview, the text from mantras.js
@@ -2010,6 +2036,34 @@ const mantraSteps = {names: [], open: null};
   mantraSteps.open = (i, t, k) => { fill(t); bodies[i].parentElement.open = true; return k < 0 ? bodies[i] : bodies[i].querySelectorAll(".mantra[lang=te]")[k]; };
 }
 
+// Tiruvārādhanam mantras: the whole worship, stage by stage, from kramam.js
+const kramam = {parts: []};
+function drawKramam(){
+  const make = (tag, cls, ...inner) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inner); return e; };
+  const telugu = text => { const e = make("span", "", text); e.lang = "te"; return e; };
+  const fold = (cls, head, body) => make("details", cls, make("summary", "", ...head), body);
+  const verse = (lang, lines) => { const p = make("p", "mantra", ...lines.map(l => make("span", "", ...tones(l)))); p.lang = lang; return p; };
+  const all = KRAMAM.flatMap(s => s[3]), bath = SUKTAMS.find(s => s.id === "suktam-purusha").verses;
+  const fill = ([, name, te, gloss, parts], found) => {
+    const body = make("div", "");
+    const recite = (lang, a, b) => { const el = [verse("te", a), verse(lang, b)]; body.append(...el); if (found) kramam.parts.push({name, te, gloss, items: [{lines: [a, b], el}]}); };
+    for (const [kind, a, b] of parts) {
+      if (kind === "do") body.append(make("p", "do", a));
+      else if (kind === "note") { const p = make("p", "note"); p.innerHTML = a; body.append(p); }
+      else if (kind === "as") body.append(fold("proc", [make("b", "", a === "A" ? "Purify " + b : "Offer arghyam, pādyam, ācamanīyam and the cloth")], fill(all.find(s => s[0] === a))));
+      else if (kind === "vessels") { const f = $("#aradhanam figure").cloneNode(true); f.hidden = false; f.querySelector("img").loading = "lazy"; body.append(f); }
+      else if (kind === "purusha") bath.forEach(([, t, e]) => { const from = /^hari/.test(e[0]) ? 1 : 0; recite("sa-Latn", t.slice(from), e.slice(from)); });
+      else recite(kind + "-Latn", a, b);
+    }
+    return body;
+  };
+  $("#kramam-stages").append(...KRAMAM.map(([name, te, gloss, steps]) => {
+    const ids = steps.map(s => s[0]), range = ids[0] === "A" ? "" : ids.length > 1 ? `Steps ${ids[0]} ${ids.length > 2 ? "to" : "and"} ${ids.at(-1)}. ` : `Step ${ids[0]}. `;
+    return fold("story stage", [make("span", "", make("b", "", name), telugu(te), make("small", "", range + gloss))],
+      make("div", "", ...steps.map(s => fold("story step", [make("span", "n", s[0]), make("span", "", make("b", "", s[1]), telugu(s[2]), make("small", "", s[3]))], fill(s, true)))));
+  }));
+}
+
 // Few fonts carry the Vedic tone marks, so draw each one over or under its syllable
 const TONE = {"\u0951": "up", "\u030d": "up", "\u1cda": "long", "\u030e": "long", "\u0952": "low", "\u0331": "low"};
 function tones(text){
@@ -2020,6 +2074,8 @@ function tones(text){
   }
   return [...out, text.slice(from)];
 }
+drawKramam();
+
 // Nityanusandhanam and Suktams: one hymn and one video at a time
 const about = (id, h) => $("#" + id + "-about").innerHTML = `<p>${h.about}</p><p><strong>Why it matters:</strong> ${h.why}</p><p class="src">Source: ${h.src}</p>`;
 function verseLabels(verses, kinds){
@@ -2170,8 +2226,6 @@ function latin(text, tamil){
   next.onclick = () => go((cur + 1) % steps.length);
   back.onclick = () => go(cur - 1);
 
-  let ready; const slokas = new Promise(yes => ready = yes);
-  openSloka = async i => { await slokas; go(i); };
   addEventListener("tab", async e => {
     if (e.detail !== "aradhanam") { film.pause(); return; }
     if (loaded) return;
@@ -2181,7 +2235,7 @@ function latin(text, tamil){
     try {
       steps = (await (await fetch("slokas.json")).json()).sections;
       jump.replaceChildren(...steps.map((s,i) => new Option(`${i + 1}. ${s.title_en}`, i)));
-      draw(); ready();
+      draw();
     } catch { text.replaceChildren(make("p", "The slokas could not be loaded. Open the app with Srivaishnava Nityakarma.command.")); }
   });
 }
@@ -2321,6 +2375,14 @@ window.addEventListener('hashchange', () => who.close());
   $$(".views button").forEach(b => b.addEventListener("click", () => film.pause()));
 }
 
+// The sāttumuṟai recording, played from prapatti.com. It stops when the page changes.
+{
+  const sound = $("#sattu-audio"), sorry = sound.nextElementSibling;
+  sound.onplay = () => { sorry.hidden = true; if (playing) stop(); };
+  sound.onerror = () => sorry.hidden = false;
+  addEventListener("tab", () => sound.pause());
+}
+
 // Calendar of tirunakṣatrams and festivals
 const KINDS = {a: ["Āzhvārs", "Āzhvār"], c: ["Ācāryas", "Ācārya"], m: ["Ahōbila Maṭha", ""], e: ["Ēkādaśī", ""], f: ["Festivals", "Festival"]};
 const dates = {
@@ -2455,7 +2517,7 @@ desams.draw();
       add(page, name.at(-1), [s.querySelector(".lead")?.textContent || ""], () => $("#main").scrollTop = 0, true);
       const taken = [...s.querySelectorAll(".lead")].slice(0, 1);
       s.querySelectorAll("li, .verse, .doc, .gist > *, details, p").forEach(e => {
-        if (taken.some(t => t.contains(e)) || e.closest(".src, .switch, #acharyas .tree:not(#stories), #mantra-stages, #hymn, #suktam, #gadyam, #work, #dates-next, #dates-out, #desam-list, #reader, .follow, .btns, [role=group]") || (s.id === "acharyas" && e.closest(".prabandham-story"))) return;
+        if (taken.some(t => t.contains(e)) || e.closest(".src, .switch, #acharyas .tree:not(#stories), #mantra-stages, #kramam-stages, #hymn, #suktam, #gadyam, #work, #dates-next, #dates-out, #desam-list, #reader, .follow, .btns, [role=group]") || (s.id === "acharyas" && e.closest(".prabandham-story"))) return;
         taken.push(e);
         let h = e.querySelector("b, h2, h3, dt");
         if (!h || e.matches(".verse, p")) { let p = e; while (p && p !== s && !h?.matches?.("h2, h3")) { p = p.previousElementSibling || p.parentElement; if (p && p.matches("h2, h3")) h = p; } }
@@ -2498,10 +2560,8 @@ desams.draw();
     }));
     Object.entries(people).forEach(([name, d]) => add("Guru Paramparā", name, [...d.about, ...d.rows.filter(r => r[0] !== "Source").map(r => r.join(": ")), d.hymn || ""],
       () => { view("family"); const b = [...$$("button.who")].find(b => b.textContent === name); b?.scrollIntoView({block: "center"}); b?.click(); }));
-    try {
-      (await (await fetch("slokas.json")).json()).sections.forEach((s, i) => s.cards.forEach((c, k) =>
-        add("Tiruvārādhanam", s.title_en, [c.lines.join(" "), latin(c.lines.join(" "), /Tamil/.test(s.title_en)), c.part || "", s.title_te], async () => { await openSloka(i); reveal($$("#slokas p.card[lang=te]")[k], $$("#slokas p.card:not([lang=te])")[k]); })));
-    } catch { index = null; }
+    kramam.parts.forEach(({name, te, gloss, items}) => items.forEach(({lines, el}) =>
+      add("Tiruvārādhanam › Mantras", name, [lines[0].join(" "), lines[1].join(" "), te, gloss], () => reveal(el[0], el[1]))));
     return all;
   }
 
@@ -2545,7 +2605,8 @@ desams.draw();
     const mine = ++turn, q = [...new Set(words(ask.value))].filter(w => w.length > 1).map(w => w.length > 4 ? w.replace(/(a)[nm]$/, "$1") : w); // Dēśikan and Dēśika, mantram and mantra
     if (!q.length) { out.replaceChildren(); say.textContent = ""; return; }
     index ??= build();
-    const got = (await index).map(e => [score(e, q), e]).filter(x => x[0]).sort((a, b) => b[0] - a[0]);
+    let got = (await index).map(e => [score(e, q), e]).filter(x => x[0]).sort((a, b) => b[0] - a[0]);
+    if (!got.length && q.join("").length > 6) got = (await index).filter(e => (e.head + e.body).replace(/ /g, "").includes(q.join(""))).map(e => [1, e]); // words joined or split differently
     if (mine !== turn) return;
     say.textContent = !got.length ? "Nothing found. Try a shorter word, or another spelling." : got.length > 40 ? `First 40 of ${got.length} results` : got.length + (got.length === 1 ? " result" : " results");
     out.replaceChildren(...got.slice(0, 40).map(([, e]) => {
